@@ -18,7 +18,7 @@ export function Footer() {
 
           <div className="flex justify-center gap-6">
             <a
-              href="https://github.com/Sy2force"
+              href="https://github.com/shay-acoca"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted hover:text-accent transition-colors"

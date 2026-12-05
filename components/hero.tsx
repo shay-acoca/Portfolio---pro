@@ -63,7 +63,7 @@ export function Hero() {
 
           <div className="flex justify-center gap-4 md:gap-6 mb-6 md:mb-8">
             <a
-              href="https://github.com/Sy2force"
+              href="https://github.com/shay-acoca"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors p-2 md:p-2 rounded-lg hover:bg-gray-800/50 touch-manipulation active:scale-95"

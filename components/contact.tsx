@@ -110,7 +110,7 @@ export function Contact() {
                     LinkedIn
                   </a>
                   <a
-                    href="https://github.com/Sy2force"
+                    href="https://github.com/shay-acoca"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-muted hover:text-accent transition-colors"
