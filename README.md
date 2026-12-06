@@ -1,3 +1,28 @@
+# Shay Acoca — Full Stack Developer Portfolio
+
+**Live site:** https://portfolio-pro-1-27wk.onrender.com
+(free hosting: the first visit after a quiet period can take up to a minute)
+
+Next.js 14 · TypeScript · Tailwind CSS · Framer Motion · MongoDB Atlas (contact form and comments)
+
+## Projects shown
+
+| Project | Live demo | Code |
+| --- | --- | --- |
+| FitWell, sport and nutrition platform (Django) | https://app-fitwell.onrender.com | [App-Fitwell](https://github.com/shay-acoca/App-Fitwell) |
+| Flavors of Israel, restaurant guide (React + Express) | https://flavors-of-israel.onrender.com | [restaurant_app](https://github.com/shay-acoca/restaurant_app) |
+| FuturistCards, 3D digital business cards (React + Express) | https://futuristcards-web.onrender.com | [FuturistCards](https://github.com/shay-acoca/FuturistCards) |
+| OpticGlass, eyewear e-commerce (React + Express) | https://opticglass-web.onrender.com | [OpticGlass](https://github.com/shay-acoca/OpticGlass) |
+| Body Institut, beauty institute site (Next.js) | https://bodyinstitut.onrender.com | private (client project) |
+
+## Hosting, at no cost
+
+- Render free web service, deployed automatically from `main`.
+- Projects on a free server that sleeps (FitWell, Body Institut) open through `/launch/<app>`. That page wakes the server, shows progress, and redirects as soon as it answers.
+- Card screenshots come from the live sites. `.github/workflows/screenshots.yml` recaptures them (`scripts/capture-live.mjs`).
+
+---
+
 # Structure du Projet Portfolio
 
 ## Racine du Projet
