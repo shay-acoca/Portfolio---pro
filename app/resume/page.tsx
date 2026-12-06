@@ -70,7 +70,7 @@ export default function ResumePage() {
     }
   }
 
-  const t = translations[language] || translations.en
+  const t = translations[language === "fr" ? "fr" : "en"]
 
   return (
     <>

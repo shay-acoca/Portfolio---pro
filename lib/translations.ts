@@ -1,6 +1,6 @@
-export type Language = "en" | "fr"
+export type Language = "en" | "fr" | "he" | "ru"
 
-export const translations = {
+const base = {
   en: {
     // Navbar
     nav: {
@@ -260,7 +260,37 @@ export const translations = {
       github: "GitHub",
       basedIn: "Basé à Jérusalem, Israël · Ouvert aux opportunités Full Stack, Frontend et startup"
     }
-  }
+  },
+}
+
+// Hebrew and Russian reuse the English base for the legacy pages, with their
+// own strings where those pages show text (the waiting screen).
+export const translations = {
+  ...base,
+  he: {
+    ...base.en,
+    launch: {
+      eyebrow: "מפעילים את הדמו",
+      waking: "הפרויקט רץ על שרת חינמי שנרדם כשאף אחד לא משתמש בו. הוא מתעורר עכשיו, בדרך כלל תוך 30 עד 60 שניות.",
+      ready: "השרת מוכן.",
+      opening: "פותח…",
+      openNow: "לפתוח עכשיו",
+      back: "חזרה לתיק העבודות",
+      why: "האחסון החינמי שומר על הדמו באוויר בלי עלות. אחרי שהוא מתעורר, הוא נשאר מהיר במשך 15 דקות.",
+    },
+  },
+  ru: {
+    ...base.en,
+    launch: {
+      eyebrow: "Запуск демо",
+      waking: "Проект работает на бесплатном сервере, который засыпает без посетителей. Сейчас он просыпается — обычно это 30–60 секунд.",
+      ready: "Сервер готов.",
+      opening: "Открываем…",
+      openNow: "Открыть сейчас",
+      back: "Назад в портфолио",
+      why: "Бесплатный хостинг держит демо онлайн без затрат. После пробуждения он работает быстро ещё 15 минут.",
+    },
+  },
 }
 
 export function getTranslation(lang: Language, key: string): string {

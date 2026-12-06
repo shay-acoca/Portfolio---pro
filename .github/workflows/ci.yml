@@ -1,0 +1,40 @@
+name: CI
+
+# Build, end-to-end tests at 9 widths and 4 languages, Lighthouse, and
+# screenshots committed back to feature branches (docs/screenshots).
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+    paths-ignore: ["public/projects/**", "docs/screenshots/**", "lighthouse/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: SHOTS_DIR=docs/screenshots npx playwright test
+      - name: Lighthouse (desktop)
+        if: always()
+        run: npx lhci collect && npx lhci upload && node -e "const fs=require('fs');for(const f of fs.readdirSync('lighthouse').filter(f=>f.endsWith('.json')&&f!=='manifest.json')){const r=JSON.parse(fs.readFileSync('lighthouse/'+f));console.log('LH',r.finalUrl,Object.entries(r.categories).map(([k,v])=>k+'='+Math.round(v.score*100)).join(' '))}"
+      - name: Commit screenshots and Lighthouse summary
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs && node -e "const fs=require('fs');if(!fs.existsSync('lighthouse'))process.exit(0);const m=JSON.parse(fs.readFileSync('lighthouse/manifest.json'));fs.writeFileSync('docs/lighthouse.json',JSON.stringify(m.map(x=>({url:x.url,summary:x.summary})),null,2))" || true
+          git add docs/screenshots docs/lighthouse.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "docs: screenshots and Lighthouse summary [skip ci]"
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push
