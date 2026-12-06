@@ -24,13 +24,13 @@ export function CaseStudy({ index }: { index: number }) {
       <main id="main" className="bg-obsidian">
         <header className="relative isolate overflow-hidden pt-32" style={{ background: `linear-gradient(180deg, ${p.theme.to}, #08090B)` }}>
           <div className="mx-auto max-w-site px-5 pb-16 sm:px-8">
-            <Link href="/#projects" className="text-sm text-titanium hover:text-porcelain">← {t.cs.back}</Link>
+            <Link href="/#projects" className="inline-flex min-h-[44px] items-center text-sm text-titanium hover:text-porcelain">← {t.cs.back}</Link>
             <p className="eyebrow mt-8">{t.work.caseStudy} · {p.year}</p>
             <h1 className="mt-4 text-display font-semibold text-porcelain">{p.name}</h1>
             <p className="mt-4 text-2xl font-medium" style={{ color: p.theme.accent }}>{l(p.tagline)}</p>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-silver">{l(p.summary)}</p>
             <div className="mt-8"><ProjectLinks p={p} withCase={false} /></div>
-            <a href="#architecture" className="mt-4 inline-block text-sm text-titanium underline-offset-4 hover:underline">{t.cs.arch} ↓</a>
+            <a href="#architecture" className="mt-2 inline-flex min-h-[44px] items-center text-sm text-titanium underline-offset-4 hover:underline">{t.cs.arch} ↓</a>
             <div className="mt-14"><BrowserFrame src={p.shots[0].src} alt={l(p.shots[0].alt)} url={p.liveUrl} priority /></div>
           </div>
         </header>

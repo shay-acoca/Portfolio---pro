@@ -118,7 +118,7 @@ export function CV() {
               </div>
             </div>
           ))}
-          <a href="/resume" className="inline-block text-sm text-titanium underline-offset-4 hover:text-porcelain hover:underline">{t.cv.print} →</a>
+          <a href="/resume" className="inline-flex min-h-[44px] items-center text-sm text-titanium underline-offset-4 hover:text-porcelain hover:underline">{t.cv.print} →</a>
           <div className="flex gap-3 pt-2">
             <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">LinkedIn ↗</a>
             <a href={profile.links.github} target="_blank" rel="noreferrer" className="btn-ghost">GitHub ↗</a>
@@ -172,7 +172,7 @@ export function SiteFooter() {
       <div className="hairline mb-8" />
       <div className="flex flex-col items-start justify-between gap-4 text-sm text-titanium sm:flex-row sm:items-center">
         <p>© 2026 Shay Acoca · {t.footer.built}</p>
-        <a href="#home" className="hover:text-porcelain">{t.footer.top} ↑</a>
+        <a href="#home" className="inline-flex min-h-[44px] items-center hover:text-porcelain">{t.footer.top} ↑</a>
       </div>
     </footer>
   )

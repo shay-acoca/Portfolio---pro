@@ -79,7 +79,7 @@ export function DemoVideo({ base, label, compact = false, className = "" }: { ba
         {load && <source src={`${base}.webm`} type="video/webm" />}
         {load && <source src={`${base}.mp4`} type="video/mp4" />}
       </video>
-      <span className={`pointer-events-none absolute ${compact ? "bottom-3 start-2" : "start-2 top-2"} rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium tracking-wide text-white/85 backdrop-blur`}>
+      <span className={`pointer-events-none absolute ${compact ? "bottom-3 start-2 hidden whitespace-nowrap sm:block" : "start-2 top-2"} rounded-full bg-black/55 px-2 py-0.5 text-xs font-medium tracking-wide text-white/85 backdrop-blur`}>
         {t.work.demo}
       </span>
       <button
@@ -87,7 +87,7 @@ export function DemoVideo({ base, label, compact = false, className = "" }: { ba
         onClick={toggle}
         aria-label={playing ? t.work.pause : t.work.play}
         aria-pressed={playing}
-        className={`absolute bottom-2 ${compact ? "end-2 h-9 w-9" : "start-2 h-11 w-11"} grid place-items-center rounded-full bg-black/55 text-white/90 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
+        className={`absolute bottom-2 ${compact ? "end-2 h-8 w-8 sm:h-9 sm:w-9" : "start-2 h-10 w-10 sm:h-11 sm:w-11"} grid place-items-center rounded-full bg-black/55 text-white/90 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
       >
         {playing ? (
           <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
