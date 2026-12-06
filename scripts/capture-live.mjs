@@ -16,6 +16,8 @@ const SHOTS = [
   { name: 'flavors-dishes', url: 'https://flavors-of-israel.onrender.com/dishes' },
   { name: 'opticglass-home', url: 'https://opticglass-web.onrender.com/' },
   { name: 'opticglass-glasses', url: 'https://opticglass-web.onrender.com/glasses' },
+  { name: 'bodyinstitut-home', url: 'https://bodyinstitut.onrender.com/' },
+  { name: 'bodyinstitut-services', url: 'https://bodyinstitut.onrender.com/', scrollY: 760 },
   { name: 'futuristcards-landing', url: 'https://futuristcards-web.onrender.com/' },
   { name: 'futuristcards-studio', url: 'https://futuristcards-web.onrender.com/studio' },
 ];
@@ -36,6 +38,10 @@ for (const shot of SHOTS) {
       await page.waitForLoadState('networkidle');
     }
     await page.waitForTimeout(3000);
+    if (shot.scrollY) {
+      await page.evaluate((y) => window.scrollTo(0, y), shot.scrollY);
+      await page.waitForTimeout(1500);
+    }
     await page.screenshot({ path: `${out}/${shot.name}.jpg`, type: 'jpeg', quality: 80, fullPage: !!shot.fullPage });
     console.log(`saved ${shot.name} (${page.url()})`);
   } catch (error) {

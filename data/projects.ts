@@ -28,6 +28,10 @@ export interface Project {
   }
   // Empty when the project has no working public deployment: the card then shows GitHub only.
   liveUrl: string
+  // Slug in lib/launch-targets.ts when the site sleeps on a free server:
+  // "View site" then goes through the waiting screen at /launch/<slug>.
+  launch?: string
+  // Empty for private repositories (client work): no dead "Source code" link.
   githubUrl: string
   images: string[]
 }
@@ -80,6 +84,7 @@ export const projects: Project[] = [
       fr: "Ce projet montre que je sais modéliser un vrai domaine avec Django, l'exposer via une API REST documentée avec JWT, isoler les règles métier dans une couche de services et les couvrir par des tests automatisés."
     },
     liveUrl: "https://app-fitwell.onrender.com",
+    launch: "fitwell",
     githubUrl: "https://github.com/shay-acoca/App-Fitwell",
     images: [
       "/projects/fitwell-home.jpg",
@@ -286,12 +291,12 @@ export const projects: Project[] = [
       en: "This project demonstrates my ability to build premium client forms with advanced features like simulators, automated pipelines, and admin dashboards using modern Next.js.",
       fr: "Ce projet démontre ma capacité à construire des formulaires clients premium avec fonctionnalités avancées comme simulateurs, pipelines automatisés et dashboards admin en utilisant Next.js moderne."
     },
-    liveUrl: "",
-    githubUrl: "https://github.com/Sy2force/BodyInstitut",
+    liveUrl: "https://bodyinstitut.onrender.com",
+    launch: "bodyinstitut",
+    githubUrl: "",
     images: [
-      "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80",
-      "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80",
-      "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80"
+      "/projects/bodyinstitut-home.jpg",
+      "/projects/bodyinstitut-services.jpg"
     ]
   }
 ]

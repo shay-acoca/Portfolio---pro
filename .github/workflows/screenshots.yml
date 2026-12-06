@@ -5,7 +5,7 @@ name: Live screenshots
 on:
   workflow_dispatch:
   push:
-    branches: [feat/real-screenshots]
+    branches-ignore: [main]
     paths: [scripts/capture-live.mjs, .github/workflows/screenshots.yml]
 
 permissions:
