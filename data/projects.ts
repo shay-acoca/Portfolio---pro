@@ -129,7 +129,7 @@ export const projects: Project[] = [
       en: "This project showcases my skills in React, MongoDB, e-commerce structure and responsive design with a premium visual identity.",
       fr: "Ce projet présente mes compétences en React, MongoDB, structure e-commerce et design responsive avec une identité visuelle premium."
     },
-    liveUrl: "",
+    liveUrl: "https://opticglass-web.onrender.com",
     githubUrl: "https://github.com/shay-acoca/OpticGlass",
     images: [
       "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80",
