@@ -26,6 +26,7 @@ export interface Project {
     en: string
     fr: string
   }
+  // Empty when the project has no working public deployment: the card then shows GitHub only.
   liveUrl: string
   githubUrl: string
   images: string[]
@@ -36,44 +37,50 @@ export const projects: Project[] = [
     id: 1,
     title: "FitWell",
     type: {
-      en: "Full Stack Health & Fitness Platform",
-      fr: "Plateforme Full Stack Santé & Fitness"
+      en: "Full Stack Fitness & Wellness Platform",
+      fr: "Plateforme Full Stack Fitness & Bien-être"
     },
     description: {
-      en: "A full stack web application focused on fitness, wellness and content management. The project includes backend API structure, user-focused features and a clean responsive interface.",
-      fr: "Une application web full stack axée sur le fitness, le bien-être et la gestion de contenu. Le projet inclut une structure d'API backend, des fonctionnalités orientées utilisateur et une interface responsive propre."
+      en: "A Django platform that brings workouts, nutrition and motivation into one account: guided onboarding, a rule-based planner, workout logging, progress charts, gamification and a demo shop, in English and French.",
+      fr: "Une plateforme Django qui réunit entraînement, nutrition et motivation dans un seul compte : onboarding guidé, planificateur à base de règles, suivi des séances, graphiques de progression, gamification et boutique de démonstration, en anglais et en français."
     },
     problemSolved: {
-      en: "FitWell provides a structured platform for tracking fitness goals and managing wellness content through a clean and organized user interface.",
-      fr: "FitWell fournit une plateforme structurée pour suivre les objectifs fitness et gérer le contenu bien-être à travers une interface utilisateur propre et organisée."
+      en: "Workouts, nutrition and motivation usually live in separate apps. FitWell turns a short onboarding (goal, activity level, body data) into a first plan, then tracks sessions and progress in one place.",
+      fr: "Entraînement, nutrition et motivation sont souvent répartis entre plusieurs applications. FitWell transforme un court onboarding (objectif, niveau d'activité, données corporelles) en un premier plan, puis suit les séances et la progression au même endroit."
     },
     role: {
-      en: "Full stack development, backend architecture, frontend integration and API design.",
-      fr: "Développement full stack, architecture backend, intégration frontend et conception d'API."
+      en: "Full stack development: Django models and server-rendered pages, REST API with JWT, business logic for the planner and gamification, tests and deployment on Render.",
+      fr: "Développement full stack : modèles Django et pages rendues côté serveur, API REST avec JWT, logique métier du planificateur et de la gamification, tests et déploiement sur Render."
     },
-    techStack: ["Django", "Django REST Framework", "PostgreSQL", "JWT", "Swagger", "Docker"],
+    techStack: ["Django", "Django REST Framework", "PostgreSQL", "SimpleJWT", "Swagger (drf-yasg)", "Tailwind CSS", "GitHub Actions"],
     keyFeatures: {
       en: [
-        "REST API architecture",
-        "Authentication logic",
-        "Articles and content structure",
-        "Responsive frontend",
-        "Backend data management"
+        "4-step onboarding that generates a first plan",
+        "Planner using BMR, TDEE and macros (Mifflin-St Jeor)",
+        "Workout logging with sets, volume and XP",
+        "Six progress charts and a daily log",
+        "XP levels, 20 badges, streaks and leaderboard",
+        "Recipes, programs, blog, demo shop and favorites",
+        "English and French interface",
+        "58 automated tests run on every push"
       ],
       fr: [
-        "Architecture REST API",
-        "Logique d'authentification",
-        "Structure d'articles et de contenu",
-        "Frontend responsive",
-        "Gestion de données backend"
+        "Onboarding en 4 étapes qui génère un premier plan",
+        "Planificateur basé sur BMR, TDEE et macros (Mifflin-St Jeor)",
+        "Suivi des séances avec séries, volume et XP",
+        "Six graphiques de progression et un journal quotidien",
+        "Niveaux d'XP, 20 badges, séries de jours et classement",
+        "Recettes, programmes, blog, boutique de démonstration et favoris",
+        "Interface en anglais et en français",
+        "58 tests automatisés lancés à chaque push"
       ]
     },
     demonstrates: {
-      en: "This project demonstrates my ability to build a full stack application with Django REST Framework, PostgreSQL and structured API architecture.",
-      fr: "Ce projet démontre ma capacité à construire une application full stack avec Django REST Framework, PostgreSQL et une architecture d'API structurée."
+      en: "This project shows that I can model a real domain in Django, expose it through a documented REST API with JWT, keep business rules in a service layer and back them with automated tests.",
+      fr: "Ce projet montre que je sais modéliser un vrai domaine avec Django, l'exposer via une API REST documentée avec JWT, isoler les règles métier dans une couche de services et les couvrir par des tests automatisés."
     },
     liveUrl: "https://app-fitwell.onrender.com",
-    githubUrl: "https://github.com/Sy2force/Fitwell",
+    githubUrl: "https://github.com/shay-acoca/App-Fitwell",
     images: [
       "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80",
       "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&q=80",
@@ -122,8 +129,8 @@ export const projects: Project[] = [
       en: "This project showcases my skills in React, MongoDB, e-commerce structure and responsive design with a premium visual identity.",
       fr: "Ce projet présente mes compétences en React, MongoDB, structure e-commerce et design responsive avec une identité visuelle premium."
     },
-    liveUrl: "https://optic-glass.vercel.app",
-    githubUrl: "https://github.com/Sy2force/OpticGlass",
+    liveUrl: "",
+    githubUrl: "https://github.com/shay-acoca/OpticGlass",
     images: [
       "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80",
       "https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=800&q=80",
@@ -132,46 +139,52 @@ export const projects: Project[] = [
   },
   {
     id: 3,
-    title: "Food App",
+    title: "Flavors of Israel",
     type: {
-      en: "Restaurant & Food Ordering Interface",
-      fr: "Interface de Commande Restaurant & Nourriture"
+      en: "Full Stack Restaurant & Dish Guide",
+      fr: "Guide Full Stack de Restaurants & Plats"
     },
     description: {
-      en: "A responsive food application designed to present meals, categories and ordering flows through a clean and user-friendly interface.",
-      fr: "Une application de nourriture responsive conçue pour présenter les repas, catégories et flux de commande à travers une interface propre et conviviale."
+      en: "A guide to Israeli restaurants and their signature dishes, with filters by city, cuisine, kashrut and budget, a live demo that needs no sign-up, and a workspace where restaurant owners manage their places and dishes. English, French and Hebrew.",
+      fr: "Un guide des restaurants israéliens et de leurs plats signatures, avec des filtres par ville, cuisine, cacherout et budget, une démo en direct sans inscription et un espace où les restaurateurs gèrent leurs établissements et leurs plats. Anglais, français et hébreu."
     },
     problemSolved: {
-      en: "Food App provides a clean interface for browsing food items and categories with a focus on responsive design and user experience.",
-      fr: "Food App fournit une interface propre pour parcourir les articles et catégories de nourriture avec un focus sur le design responsive et l'expérience utilisateur."
+      en: "Choosing where to eat in Israel means juggling maps, reviews and social media, with little help for kashrut or for a specific dish. The app gathers 40 restaurants and 60 signature dishes and filters them in one place.",
+      fr: "Choisir où manger en Israël oblige à jongler entre cartes, avis et réseaux sociaux, avec peu d'aide pour la cacherout ou pour un plat précis. L'application réunit 40 restaurants et 60 plats signatures et les filtre au même endroit."
     },
     role: {
-      en: "Frontend development, component design and responsive layout implementation.",
-      fr: "Développement frontend, conception de composants et implémentation de layout responsive."
+      en: "Full stack development: React interface, Express REST API, MongoDB data model, authentication and roles, internationalisation with right-to-left Hebrew, tests and deployment.",
+      fr: "Développement full stack : interface React, API REST Express, modèle de données MongoDB, authentification et rôles, internationalisation avec l'hébreu de droite à gauche, tests et déploiement."
     },
-    techStack: ["React", "JavaScript", "CSS", "API logic"],
+    techStack: ["React 19", "Vite", "Tailwind CSS", "Zustand", "Node.js", "Express", "MongoDB", "JWT", "Playwright", "Jest"],
     keyFeatures: {
       en: [
-        "Modern responsive layout",
-        "Product/category structure",
-        "Reusable components",
-        "Clean user interface",
-        "Mobile-friendly experience"
+        "Filters by city, cuisine, kashrut and budget, kept in the URL",
+        "Restaurant and dish pages with an OpenStreetMap map",
+        "Live demo without sign-up, demo data reset every 24 hours",
+        "Owner workspace to add, edit and delete restaurants and dishes",
+        "Moderation: new restaurants stay private until approved",
+        "Works offline with a bundled copy of the catalog",
+        "English, French and Hebrew (right-to-left)",
+        "API tests against MongoDB and end-to-end tests on six screen sizes"
       ],
       fr: [
-        "Layout responsive moderne",
-        "Structure produit/catégorie",
-        "Composants réutilisables",
-        "Interface utilisateur propre",
-        "Expérience mobile-friendly"
+        "Filtres par ville, cuisine, cacherout et budget, conservés dans l'URL",
+        "Pages restaurant et plat avec carte OpenStreetMap",
+        "Démo en direct sans inscription, données réinitialisées toutes les 24 heures",
+        "Espace restaurateur pour ajouter, modifier et supprimer restaurants et plats",
+        "Modération : les nouveaux restaurants restent privés jusqu'à validation",
+        "Fonctionne hors ligne grâce à une copie intégrée du catalogue",
+        "Anglais, français et hébreu (de droite à gauche)",
+        "Tests de l'API avec MongoDB et tests de bout en bout sur six tailles d'écran"
       ]
     },
     demonstrates: {
-      en: "This project demonstrates my ability to create clean, responsive interfaces with React and a focus on user experience.",
-      fr: "Ce projet démontre ma capacité à créer des interfaces propres et responsives avec React et un focus sur l'expérience utilisateur."
+      en: "This project shows that I can ship a multilingual full stack product with secure ownership rules, a demo recruiters can try in one click, and automated tests in continuous integration.",
+      fr: "Ce projet montre que je sais livrer un produit full stack multilingue avec des règles de propriété sécurisées, une démo testable en un clic et des tests automatisés en intégration continue."
     },
-    liveUrl: "https://restaurant-app-phi-gray.vercel.app",
-    githubUrl: "https://github.com/Sy2force/Restaurant-app",
+    liveUrl: "https://flavors-of-israel.onrender.com",
+    githubUrl: "https://github.com/shay-acoca/restaurant_app",
     images: [
       "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80",
       "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
@@ -182,50 +195,54 @@ export const projects: Project[] = [
     id: 4,
     title: "FuturistCards",
     type: {
-      en: "Digital Business Cards Platform",
-      fr: "Plateforme de Cartes de Visite Digitales"
+      en: "Full Stack 3D Digital Business Cards",
+      fr: "Cartes de Visite Digitales 3D Full Stack"
     },
     description: {
-      en: "A modern digital business card platform for creating, sharing and managing professional business cards with eco-friendly solutions.",
-      fr: "Une plateforme moderne de cartes de visite digitales pour créer, partager et gérer des cartes professionnelles avec des solutions écologiques."
+      en: "Design a digital business card in a live 3D studio, share it with a link or a QR code, and let people save your contact in one tap. Visitors can try everything without an account: each one gets a private sandbox deleted after 24 hours.",
+      fr: "Créez une carte de visite digitale dans un studio 3D en direct, partagez-la par lien ou QR code, et laissez vos contacts l'enregistrer en un geste. Les visiteurs peuvent tout essayer sans compte : chacun obtient un espace privé supprimé au bout de 24 heures."
     },
     problemSolved: {
-      en: "FuturistCards provides a modern solution for professionals to create and share digital business cards, reducing paper waste and improving networking efficiency.",
-      fr: "FuturistCards fournit une solution moderne pour les professionnels afin de créer et partager des cartes de visite digitales, réduisant le gaspillage de papier et améliorant l'efficacité du networking."
+      en: "Paper cards get lost and most digital cards are a plain web page. FuturistCards gives a card that looks good when you hand it over, and contacts that land in the phone without typing (vCard, QR code).",
+      fr: "Les cartes papier se perdent et la plupart des cartes digitales ne sont qu'une page web. FuturistCards offre une carte agréable à montrer, et un contact qui arrive dans le téléphone sans rien saisir (vCard, QR code)."
     },
     role: {
-      en: "Full stack development, UI/UX design and platform implementation.",
-      fr: "Développement full stack, conception UI/UX et implémentation de plateforme."
+      en: "Product design and full stack development: secure REST API, authentication, temporary demo sandboxes, 3D card studio, sharing features, automated tests and deployment. Version 2 is a full audit and rebuild of my HackerU project.",
+      fr: "Conception produit et développement full stack : API REST sécurisée, authentification, espaces de démo temporaires, studio 3D, fonctions de partage, tests automatisés et déploiement. La version 2 est un audit complet et une reconstruction de mon projet HackerU."
     },
-    techStack: ["React", "Vite", "Tailwind CSS", "JavaScript", "Modern Web Technologies"],
+    techStack: ["React 19", "Framer Motion", "Tailwind CSS", "Zustand", "Node.js", "Express", "MongoDB", "JWT", "Joi", "Playwright", "Jest"],
     keyFeatures: {
       en: [
-        "Digital card creation",
-        "Professional templates",
-        "Easy sharing",
-        "Eco-friendly solution",
-        "Modern interface",
-        "Responsive design"
+        "Live 3D studio: six card materials, accent, typeface and layout",
+        "Card that tilts towards the pointer and flips to its QR code",
+        "Public link per card, QR code, vCard and PNG export",
+        "Private demo sandbox per visitor, deleted by a MongoDB TTL index",
+        "Owner-only access, input validation, rate limits and CORS allow-list",
+        "Keeps working offline: drafts saved on the device",
+        "English, French and Hebrew (right-to-left)",
+        "47 API tests against MongoDB and Playwright tests on six screen sizes"
       ],
       fr: [
-        "Création de cartes digitales",
-        "Templates professionnels",
-        "Partage facile",
-        "Solution écologique",
-        "Interface moderne",
-        "Design responsive"
+        "Studio 3D en direct : six matières, couleur, police et mise en page",
+        "Carte qui s'incline vers le pointeur et se retourne sur son QR code",
+        "Lien public par carte, QR code, vCard et export PNG",
+        "Espace de démo privé par visiteur, supprimé par un index TTL MongoDB",
+        "Accès réservé au propriétaire, validation des données, limites de débit et CORS restreint",
+        "Fonctionne hors ligne : brouillons enregistrés sur l'appareil",
+        "Anglais, français et hébreu (de droite à gauche)",
+        "47 tests de l'API avec MongoDB et tests Playwright sur six tailles d'écran"
       ]
     },
     demonstrates: {
-      en: "This project demonstrates my ability to build modern, user-friendly platforms with focus on sustainability and professional networking.",
-      fr: "Ce projet démontre ma capacité à construire des plateformes modernes et conviviales avec un focus sur la durabilité et le networking professionnel."
+      en: "This project shows that I can audit an existing codebase, fix critical security flaws, design a polished interactive interface and back it with automated tests and continuous integration.",
+      fr: "Ce projet montre que je sais auditer un code existant, corriger des failles de sécurité critiques, concevoir une interface interactive soignée et la couvrir par des tests automatisés et de l'intégration continue."
     },
-    liveUrl: "https://futurist-cards-frontend.vercel.app",
-    githubUrl: "https://github.com/Sy2force/FuturistCards",
+    liveUrl: "https://futuristcards-web.onrender.com",
+    githubUrl: "https://github.com/shay-acoca/FuturistCards",
     images: [
-      "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80",
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+      "/projects/futuristcards-studio.jpg",
+      "/projects/futuristcards-public-card.jpg",
+      "/projects/futuristcards-landing.jpg"
     ]
   },
   {
@@ -270,7 +287,7 @@ export const projects: Project[] = [
       en: "This project demonstrates my ability to build premium client forms with advanced features like simulators, automated pipelines, and admin dashboards using modern Next.js.",
       fr: "Ce projet démontre ma capacité à construire des formulaires clients premium avec fonctionnalités avancées comme simulateurs, pipelines automatisés et dashboards admin en utilisant Next.js moderne."
     },
-    liveUrl: "https://bodyinstitut.vercel.app",
+    liveUrl: "",
     githubUrl: "https://github.com/Sy2force/BodyInstitut",
     images: [
       "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80",

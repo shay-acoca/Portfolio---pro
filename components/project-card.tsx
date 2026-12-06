@@ -62,14 +62,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         <div className="flex gap-2 md:gap-3 mb-4 md:mb-6">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 px-3 py-2 md:px-4 md:py-2 bg-white hover:bg-gray-100 text-black text-xs md:text-sm font-medium rounded-lg transition-all text-center touch-manipulation active:scale-95"
-          >
-            {t.projects.liveDemo}
-          </a>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 px-3 py-2 md:px-4 md:py-2 bg-white hover:bg-gray-100 text-black text-xs md:text-sm font-medium rounded-lg transition-all text-center touch-manipulation active:scale-95"
+            >
+              {t.projects.liveDemo}
+            </a>
+          )}
           <a
             href={project.githubUrl}
             target="_blank"
