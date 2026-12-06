@@ -11,8 +11,8 @@
   },
   {
     "url": "https://app-fitwell.onrender.com",
-    "ok": true,
-    "status": 200,
+    "ok": false,
+    "status": 503,
     "finalUrl": "https://app-fitwell.onrender.com/en/",
     "title": "FitWell - Your Optimized Daily Life",
     "textLength": 4363,
@@ -41,14 +41,19 @@
       "https://app-fitwell.onrender.com/en/legal/#medical",
       "https://app-fitwell.onrender.com/en/legal/#contact"
     ],
-    "seconds": 4,
-    "consoleErrors": [],
-    "failedRequests": []
+    "seconds": 30,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "failedRequests": [
+      "503 https://app-fitwell.onrender.com/",
+      "net::ERR_ABORTED https://app-fitwell.onrender.com/"
+    ]
   },
   {
     "url": "https://bodyinstitut.onrender.com",
-    "ok": true,
-    "status": 200,
+    "ok": false,
+    "status": 503,
     "finalUrl": "https://bodyinstitut.onrender.com/",
     "title": "Body Institut — Soin minceur & silhouette à Paris 18",
     "textLength": 737,
@@ -76,9 +81,14 @@
     "links": [
       "https://bodyinstitut.onrender.com/admin"
     ],
-    "seconds": 4,
-    "consoleErrors": [],
-    "failedRequests": []
+    "seconds": 27,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "failedRequests": [
+      "503 https://bodyinstitut.onrender.com/",
+      "net::ERR_ABORTED https://bodyinstitut.onrender.com/"
+    ]
   },
   {
     "url": "https://bodyinstitut.vercel.app",
@@ -87,7 +97,7 @@
     "finalUrl": "https://bodyinstitut.vercel.app/",
     "title": "Deployment Paused",
     "textLength": 76,
-    "textStart": "This deployment is temporarily paused pdx1::fx4wd-1796558007246-0279ab537402",
+    "textStart": "This deployment is temporarily paused cle1::7clvp-1796571551700-bccbf4fba5b4",
     "blank": false,
     "images": [],
     "brokenImages": [],
@@ -106,205 +116,246 @@
     "status": 200,
     "finalUrl": "https://flavors-of-israel.onrender.com/",
     "title": "Flavors of Israel · Restaurant guide",
-    "textLength": 3708,
-    "textStart": "Skip to content F Flavors of Israel RESTAURANT GUIDE Restaurants Dishes About Project EN Login Explore live demo A GUIDE TO EATING WELL IN ISRAEL From the Carmel market to a Jerusalem tasting counter. Find restaurants an",
+    "textLength": 9610,
+    "textStart": "Skip to content F Flavors of Israel RESTAURANT GUIDE Restaurants Flavors AI Plan my evening Compare My space EN Login Explore live demo FLAVORS OF ISRAEL Discover the Taste of Israel Explore exceptional restaurants, auth",
     "blank": false,
     "images": [
       {
-        "src": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=70&w=640&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1414235077428-338989a2e8c0.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=70&w=600&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1599487488170-d11ec9c172f0-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=70&w=1200&auto=format&fit=crop",
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Fat_Cow.jpg/1280px-Fat_Cow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=70&w=480&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1555939594-58d7cb561ad1-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=70&w=480&auto=format&fit=crop",
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/La_Vaca_Loca_300_Bife_de_Chorizo_Sirloin_Steak.jpg/1280px-La_Vaca_Loca_300_Bife_de_Chorizo_Sirloin_Steak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=70&w=480&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1538334421852-687c439c92f4-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=70&w=480&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1552566626-52f8b828add9-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1590593162201-f67611a18b87?q=70&w=480&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1589302168068-964664d93dc0-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=70&w=480&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1529692236671-f1f6cf9683ba-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=70&w=640&hue=20&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1544025162-d76694265947-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=70&w=640&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1473093295043-cdd812d0e601-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2940",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1565299624946-b28f40a0ae38-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?q=70&w=640&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1590412200988-a436970781fa-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2940",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1567620832903-9fc6debc209f-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2940",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1558030006-450675393462-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?q=70&w=640&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1544025162-d76694265947-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2940",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1583032015879-e5022cb87c3b-sm.webp",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=70&w=640&auto=format&fit=crop",
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/La_Vaca_Loca_300_Bife_de_Chorizo_Sirloin_Steak.jpg/1280px-La_Vaca_Loca_300_Bife_de_Chorizo_Sirloin_Steak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "ok": true
       },
       {
-        "src": "https://images.unsplash.com/photo-1432139509613-5c4255815697?q=70&w=640&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1599487488170-d11ec9c172f0-sm.webp",
         "ok": false
       },
       {
-        "src": "https://images.unsplash.com/photo-1547308283-b941f23a2acf?q=70&w=160&auto=format&fit=crop",
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Fat_Cow.jpg/1280px-Fat_Cow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "ok": false
       },
       {
-        "src": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=70&w=160&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1567620832903-9fc6debc209f-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1600891964599-f61ba0e24092-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1637949385162-e416fb15b2ce-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1559925393-8be0ec4767c8-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/%D7%A4%D7%9C%D7%90%D7%A4%D7%9C_%D7%90%D7%95%D7%A8%D7%99%D7%95%D7%9F.jpg/1280px-%D7%A4%D7%9C%D7%90%D7%A4%D7%9C_%D7%90%D7%95%D7%A8%D7%99%D7%95%D7%9F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1625943553852-781c6dd46faa-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1637949385162-e416fb15b2ce-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1600891964599-f61ba0e24092-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1555939594-58d7cb561ad1-sm.webp",
         "ok": false
       },
       {
-        "src": "https://images.unsplash.com/photo-1497636577773-f1231844b336?q=70&w=160&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1600891964599-f61ba0e24092-sm.webp",
         "ok": false
       },
       {
-        "src": "https://images.unsplash.com/photo-1620057654554-0c7eb2c4e6b8?q=70&w=160&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1544025162-d76694265947-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1599487488170-d11ec9c172f0-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1600891964599-f61ba0e24092-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1589302168068-964664d93dc0-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1529692236671-f1f6cf9683ba-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1559925393-8be0ec4767c8-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1538334421852-687c439c92f4-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1637949385162-e416fb15b2ce-sm.webp",
+        "ok": true
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Bistro_56_Entrecote_Steak.jpg/1280px-Bistro_56_Entrecote_Steak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "ok": false
       },
       {
-        "src": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=70&w=160&auto=format&fit=crop",
-        "ok": false
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544025162-d76694265947?q=70&w=160&auto=format&fit=crop",
-        "ok": false
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=70&w=160&auto=format&fit=crop",
-        "ok": false
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=70&w=160&auto=format&fit=crop",
+        "src": "https://flavors-of-israel.onrender.com/images/library/photo-1625943553852-781c6dd46faa-sm.webp",
         "ok": false
       }
     ],
     "brokenImages": [
-      "https://images.unsplash.com/photo-1432139509613-5c4255815697?q=70&w=640&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1547308283-b941f23a2acf?q=70&w=160&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=70&w=160&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1497636577773-f1231844b336?q=70&w=160&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1620057654554-0c7eb2c4e6b8?q=70&w=160&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=70&w=160&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544025162-d76694265947?q=70&w=160&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=70&w=160&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=70&w=160&auto=format&fit=crop"
+      "https://flavors-of-israel.onrender.com/images/library/photo-1599487488170-d11ec9c172f0-sm.webp",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Fat_Cow.jpg/1280px-Fat_Cow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://flavors-of-israel.onrender.com/images/library/photo-1555939594-58d7cb561ad1-sm.webp",
+      "https://flavors-of-israel.onrender.com/images/library/photo-1600891964599-f61ba0e24092-sm.webp",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Bistro_56_Entrecote_Steak.jpg/1280px-Bistro_56_Entrecote_Steak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://flavors-of-israel.onrender.com/images/library/photo-1625943553852-781c6dd46faa-sm.webp"
     ],
     "links": [
       "https://flavors-of-israel.onrender.com/#main",
       "https://flavors-of-israel.onrender.com/",
       "https://flavors-of-israel.onrender.com/restaurants",
-      "https://flavors-of-israel.onrender.com/dishes",
-      "https://flavors-of-israel.onrender.com/about-project",
+      "https://flavors-of-israel.onrender.com/assistant",
+      "https://flavors-of-israel.onrender.com/plan",
+      "https://flavors-of-israel.onrender.com/compare",
+      "https://flavors-of-israel.onrender.com/my-space",
       "https://flavors-of-israel.onrender.com/login",
-      "https://flavors-of-israel.onrender.com/restaurants?city=Tel%20Aviv",
-      "https://flavors-of-israel.onrender.com/restaurants?city=Jerusalem",
-      "https://flavors-of-israel.onrender.com/restaurants?city=Haifa",
-      "https://flavors-of-israel.onrender.com/restaurants?city=Jaffa",
-      "https://flavors-of-israel.onrender.com/restaurants?city=Eilat",
-      "https://flavors-of-israel.onrender.com/restaurants?city=Acre",
-      "https://flavors-of-israel.onrender.com/restaurants?city=Caesarea",
-      "https://flavors-of-israel.onrender.com/restaurants/machneyuda-jerusalem",
-      "https://flavors-of-israel.onrender.com/restaurants/abu-hassan-jaffa",
-      "https://flavors-of-israel.onrender.com/restaurants/sabich-frishman-tel-aviv",
-      "https://flavors-of-israel.onrender.com/restaurants/uri-buri-akko",
-      "https://flavors-of-israel.onrender.com/restaurants/hakosem-tel-aviv",
-      "https://flavors-of-israel.onrender.com/restaurants/ocd-tel-aviv",
-      "https://flavors-of-israel.onrender.com/dishes/chef-tasting-menu-mizlala",
-      "https://flavors-of-israel.onrender.com/dishes/malabi-jaffa",
-      "https://flavors-of-israel.onrender.com/dishes/foie-gras-mizlala",
-      "https://flavors-of-israel.onrender.com/dishes/sabich-frishman",
-      "https://flavors-of-israel.onrender.com/dishes/hummus-abu-hassan",
-      "https://flavors-of-israel.onrender.com/dishes/octopus-grilled-uri-buri",
-      "https://flavors-of-israel.onrender.com/dishes/duck-confit-1868",
-      "https://flavors-of-israel.onrender.com/dishes/knafeh-jerusalem",
-      "https://flavors-of-israel.onrender.com/dishes/sea-bass-shila",
-      "https://flavors-of-israel.onrender.com/dishes/lamb-shoulder-eucalyptus",
-      "https://flavors-of-israel.onrender.com/dishes?category=Starters",
-      "https://flavors-of-israel.onrender.com/dishes?category=Main%20Course",
-      "https://flavors-of-israel.onrender.com/dishes?category=Dessert",
-      "https://flavors-of-israel.onrender.com/dishes?category=Street%20Food",
-      "https://flavors-of-israel.onrender.com/dishes?category=Fish",
-      "https://flavors-of-israel.onrender.com/dishes?category=Grill",
-      "https://flavors-of-israel.onrender.com/dishes?category=Vegetarian",
-      "https://flavors-of-israel.onrender.com/dishes?category=Breakfast",
-      "https://flavors-of-israel.onrender.com/contact",
-      "https://flavors-of-israel.onrender.com/register",
-      "https://flavors-of-israel.onrender.com/privacy",
-      "https://flavors-of-israel.onrender.com/terms",
-      "https://github.com/shay-acoca/restaurant_app",
-      "https://www.linkedin.com/in/shay-acoca-046311302/",
-      "https://flavors-of-israel.onrender.com/favorites"
+      "https://flavors-of-israel.onrender.com/restaurants?view=map",
+      "https://flavors-of-israel.onrender.com/budget",
+      "https://flavors-of-israel.onrender.com/restaurants?city=jerusalem",
+      "https://flavors-of-israel.onrender.com/restaurants?city=tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants?city=haifa",
+      "https://flavors-of-israel.onrender.com/restaurants?city=herzliya",
+      "https://flavors-of-israel.onrender.com/restaurants?city=netanya",
+      "https://flavors-of-israel.onrender.com/restaurants?city=eilat",
+      "https://flavors-of-israel.onrender.com/restaurants?city=ashdod",
+      "https://flavors-of-israel.onrender.com/restaurants?city=rishon-lezion",
+      "https://flavors-of-israel.onrender.com/restaurants?city=beersheba",
+      "https://flavors-of-israel.onrender.com/restaurants/matteo-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/la-tiger-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/ouzeria-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/m25-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/trigger-meat-wine-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/goshen-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/yan-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/la-vaca-loca-herzliya",
+      "https://flavors-of-israel.onrender.com/restaurants/angelica-jerusalem",
+      "https://flavors-of-israel.onrender.com/restaurants/fat-cow-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=international",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=italian",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=steak",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=middle-eastern",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=street-food",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=seafood",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=burger",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=japanese",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=asian",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=mediterranean",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=dairy-cafe",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=pizza",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=french",
+      "https://flavors-of-israel.onrender.com/restaurants?cuisine=bakery",
+      "https://flavors-of-israel.onrender.com/restaurants?tier=1",
+      "https://flavors-of-israel.onrender.com/restaurants/humus-eliyahoo-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/falafel-shoshana-rishon-lezion",
+      "https://flavors-of-israel.onrender.com/restaurants/place-beersheba",
+      "https://flavors-of-israel.onrender.com/restaurants/falafel-orion-haifa",
+      "https://flavors-of-israel.onrender.com/restaurants/seasons-haifa",
+      "https://flavors-of-israel.onrender.com/restaurants/shawarma-amir-haifa",
+      "https://flavors-of-israel.onrender.com/restaurants/shawarma-hazan-haifa",
+      "https://flavors-of-israel.onrender.com/restaurants/shawarma-shimoni-ashdod",
+      "https://flavors-of-israel.onrender.com/restaurants/moshiko-jerusalem",
+      "https://flavors-of-israel.onrender.com/restaurants?kosher=kosher",
+      "https://flavors-of-israel.onrender.com/restaurants/kansai-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/petrozilia-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/almaz-mendel-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/pokeshop-tel-aviv",
+      "https://flavors-of-israel.onrender.com/restaurants/bistro-56-herzliya",
+      "https://flavors-of-israel.onrender.com/restaurants/lawrence-eilat"
     ],
-    "seconds": 5,
+    "seconds": 10,
     "consoleErrors": [],
     "failedRequests": [
-      "net::ERR_BLOCKED_BY_ORB https://images.unsplash.com/photo-1630151317382-042c10b42c8d?q=70&w=640&auto=format&fit=crop",
-      "net::ERR_BLOCKED_BY_ORB https://images.unsplash.com/photo-1605209586025-7f12ec61bf63?q=70&w=640&auto=format&fit=crop",
-      "net::ERR_BLOCKED_BY_ORB https://images.unsplash.com/photo-1565977935492-35d64e9c7456?q=70&w=640&auto=format&fit=crop",
-      "net::ERR_BLOCKED_BY_ORB https://images.unsplash.com/photo-1627662236879-c29019672689?q=70&w=640&auto=format&fit=crop"
-    ]
-  },
-  {
-    "url": "https://frontend-ohi649fkf-projet-607a8e5b.vercel.app/",
-    "ok": false,
-    "status": 404,
-    "finalUrl": "https://frontend-ohi649fkf-projet-607a8e5b.vercel.app/",
-    "title": "404: NOT_FOUND",
-    "textLength": 175,
-    "textStart": "This page doesn’t exist It may have been moved, removed, or never existed. 404 DEPLOYMENT_NOT_FOUND pdx1::qcpbr-1796557992910-0244673cb43f VIEW DOCUMENTATION COPY DEBUG PROMPT",
-    "blank": false,
-    "images": [],
-    "brokenImages": [],
-    "links": [
-      "https://vercel.com/docs/errors/deployment_not_found"
-    ],
-    "seconds": 3,
-    "consoleErrors": [
-      "Failed to load resource: the server responded with a status of 404 ()"
-    ],
-    "failedRequests": [
-      "404 https://frontend-ohi649fkf-projet-607a8e5b.vercel.app/"
+      "net::ERR_ABORTED https://restaurant-app-wm0p.onrender.com/api/restaurants?limit=60",
+      "net::ERR_ABORTED https://restaurant-app-wm0p.onrender.com/api/dishes?limit=60"
     ]
   },
   {
@@ -334,7 +385,7 @@
       "https://futuristcards-web.onrender.com/studio?template=solar",
       "https://github.com/shay-acoca/FuturistCards"
     ],
-    "seconds": 4,
+    "seconds": 21,
     "consoleErrors": [],
     "failedRequests": []
   },
@@ -344,8 +395,8 @@
     "status": 200,
     "finalUrl": "https://futuristcards.onrender.com/api/health",
     "title": "",
-    "textLength": 75,
-    "textStart": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":1968}",
+    "textLength": 73,
+    "textStart": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":16}",
     "blank": false,
     "images": [],
     "brokenImages": [],
@@ -355,32 +406,12 @@
     "failedRequests": []
   },
   {
-    "url": "https://optic-glass.vercel.app",
-    "ok": false,
-    "status": 402,
-    "finalUrl": "https://optic-glass.vercel.app/",
-    "title": "Deployment Paused",
-    "textLength": 76,
-    "textStart": "This deployment is temporarily paused pdx1::l4xbz-1796557989219-7baf74bf982f",
-    "blank": false,
-    "images": [],
-    "brokenImages": [],
-    "links": [],
-    "seconds": 3,
-    "consoleErrors": [
-      "Failed to load resource: the server responded with a status of 402 ()"
-    ],
-    "failedRequests": [
-      "402 https://optic-glass.vercel.app/"
-    ]
-  },
-  {
     "url": "https://opticglass-web.onrender.com",
     "ok": true,
     "status": 200,
     "finalUrl": "https://opticglass-web.onrender.com/",
     "title": "Optic Glass - Lunettes Premium | Soléra, Zenith, Aurélia",
-    "textLength": 2883,
+    "textLength": 2886,
     "textStart": "OPTIC GLASS COLLECTION SUNGLASSES BRANDS ABOUT CONTACT SIGN IN -20% on your first order with code WELCOME20 Free shipping on orders over ₪100 Free premium case with every order New Spring 2026 collection available -20% o",
     "blank": false,
     "images": [
@@ -596,9 +627,14 @@
       "https://opticglass-web.onrender.com/favorites",
       "https://opticglass-web.onrender.com/#"
     ],
-    "seconds": 4,
-    "consoleErrors": [],
-    "failedRequests": []
+    "seconds": 14,
+    "consoleErrors": [
+      "Network error: Cannot reach API",
+      "Error loading products: Error: Cannot reach server. Check your internet connection.\n    at https://opticglass-web.onrender.com/assets/index-CnnX5Qwp.js:72:6255\n    at async ts.request (https://opticgl"
+    ],
+    "failedRequests": [
+      "net::ERR_ABORTED https://opticglass.onrender.com/api/products?limit=8"
+    ]
   },
   {
     "url": "https://opticglass-web.onrender.com/glasses",
@@ -758,8 +794,8 @@
   },
   {
     "url": "https://opticglass.onrender.com/api/products",
-    "ok": true,
-    "status": 200,
+    "ok": false,
+    "status": 503,
     "finalUrl": "https://opticglass.onrender.com/api/products",
     "title": "",
     "textLength": 7801,
@@ -768,14 +804,18 @@
     "images": [],
     "brokenImages": [],
     "links": [],
-    "seconds": 4,
-    "consoleErrors": [],
-    "failedRequests": []
+    "seconds": 10,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "failedRequests": [
+      "503 https://opticglass.onrender.com/api/products"
+    ]
   },
   {
     "url": "https://opticglass.onrender.com/api`",
     "ok": false,
-    "status": 404,
+    "status": 503,
     "finalUrl": "https://opticglass.onrender.com/api%60",
     "title": "",
     "textLength": 70,
@@ -784,11 +824,14 @@
     "images": [],
     "brokenImages": [],
     "links": [],
-    "seconds": 3,
+    "seconds": 9,
     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 404 ()",
       "Failed to load resource: the server responded with a status of 404 ()"
     ],
     "failedRequests": [
+      "503 https://opticglass.onrender.com/api%60",
       "404 https://opticglass.onrender.com/api%60"
     ]
   },
@@ -797,59 +840,118 @@
     "ok": true,
     "status": 200,
     "finalUrl": "https://portfolio-pro-1-27wk.onrender.com/",
-    "title": "Shay Acoca | Full Stack Developer",
-    "textLength": 6310,
-    "textStart": "Shay Acoca About Projects Skills Experience Resume Contact FR Contact Shay Acoca Full Stack Developer I build modern, responsive and user-focused web applications with React, Next.js, Node.js and MongoDB. Based in Jerusa",
+    "title": "Shay Acoca — Full Stack Developer",
+    "textLength": 6512,
+    "textStart": "Skip to content SA Shay Acoca About Skills Projects Journey CV Contact EN FR עב RU PORTFOLIO · 2026 · JERUSALEM, ISRAEL SHAY ACOCA Full Stack Developer · Software Engineering · AI-Assisted Development Building digital ex",
     "blank": false,
     "images": [
       {
-        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffitwell-home.jpg&w=640&q=75",
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffuturistcards-studio.jpg&w=1080&q=75",
         "ok": true
       },
       {
-        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fopticglass-home.jpg&w=640&q=75",
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffuturistcards-landing.jpg&w=1080&q=75",
         "ok": true
       },
       {
-        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fflavors-home.jpg&w=640&q=75",
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffuturistcards-mobile.jpg&w=384&q=75",
         "ok": true
       },
       {
-        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffuturistcards-landing.jpg&w=640&q=75",
-        "ok": true
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fflavors-restaurants.jpg&w=3840&q=75",
+        "ok": false
       },
       {
-        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fbodyinstitut-home.jpg&w=640&q=75",
-        "ok": true
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fflavors-home.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fflavors-mobile.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffitwell-dashboard.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffitwell-home.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffitwell-mobile.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fopticglass-glasses.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fopticglass-home.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fopticglass-mobile.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fbodyinstitut-services.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fbodyinstitut-home.jpg&w=3840&q=75",
+        "ok": false
+      },
+      {
+        "src": "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fbodyinstitut-mobile.jpg&w=3840&q=75",
+        "ok": false
       }
     ],
-    "brokenImages": [],
+    "brokenImages": [
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fflavors-restaurants.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fflavors-home.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fflavors-mobile.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffitwell-dashboard.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffitwell-home.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Ffitwell-mobile.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fopticglass-glasses.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fopticglass-home.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fopticglass-mobile.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fbodyinstitut-services.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fbodyinstitut-home.jpg&w=3840&q=75",
+      "https://portfolio-pro-1-27wk.onrender.com/_next/image?url=%2Fprojects%2Fbodyinstitut-mobile.jpg&w=3840&q=75"
+    ],
     "links": [
+      "https://portfolio-pro-1-27wk.onrender.com/#main",
       "https://portfolio-pro-1-27wk.onrender.com/",
       "https://portfolio-pro-1-27wk.onrender.com/#about",
-      "https://portfolio-pro-1-27wk.onrender.com/#projects",
       "https://portfolio-pro-1-27wk.onrender.com/#skills",
-      "https://portfolio-pro-1-27wk.onrender.com/#experience",
-      "https://portfolio-pro-1-27wk.onrender.com/resume",
+      "https://portfolio-pro-1-27wk.onrender.com/#projects",
+      "https://portfolio-pro-1-27wk.onrender.com/#journey",
+      "https://portfolio-pro-1-27wk.onrender.com/#cv",
       "https://portfolio-pro-1-27wk.onrender.com/#contact",
-      "https://portfolio-pro-1-27wk.onrender.com/#",
+      "https://portfolio-pro-1-27wk.onrender.com/Shay_Acoca_CV_EN.pdf",
       "https://github.com/shay-acoca",
-      "https://www.linkedin.com/in/shay-acoca-046311302/?locale=en-US",
-      "mailto:shayacoca20@gmail.com",
-      "https://portfolio-pro-1-27wk.onrender.com/launch/fitwell",
-      "https://github.com/shay-acoca/App-Fitwell",
-      "https://opticglass-web.onrender.com/",
-      "https://github.com/shay-acoca/OpticGlass",
-      "https://flavors-of-israel.onrender.com/",
-      "https://github.com/shay-acoca/restaurant_app",
       "https://futuristcards-web.onrender.com/",
       "https://github.com/shay-acoca/FuturistCards",
+      "https://portfolio-pro-1-27wk.onrender.com/projects/futuristcards",
+      "https://flavors-of-israel.onrender.com/",
+      "https://github.com/shay-acoca/restaurant_app",
+      "https://portfolio-pro-1-27wk.onrender.com/projects/flavors-of-israel",
+      "https://portfolio-pro-1-27wk.onrender.com/launch/fitwell",
+      "https://github.com/shay-acoca/App-Fitwell",
+      "https://portfolio-pro-1-27wk.onrender.com/projects/fitwell",
+      "https://opticglass-web.onrender.com/",
+      "https://github.com/shay-acoca/OpticGlass",
+      "https://portfolio-pro-1-27wk.onrender.com/projects/opticglass",
       "https://portfolio-pro-1-27wk.onrender.com/launch/bodyinstitut",
-      "tel:+972533700551",
-      "mailto:shayacoca@gmail.com",
-      "https://portfolio-pro-1-27wk.onrender.com/admin"
+      "https://portfolio-pro-1-27wk.onrender.com/projects/body-institut",
+      "https://portfolio-pro-1-27wk.onrender.com/Shay_Acoca_CV_FR.pdf",
+      "https://portfolio-pro-1-27wk.onrender.com/resume",
+      "https://www.linkedin.com/in/shay-acoca-046311302/",
+      "mailto:shayacoca20@gmail.com",
+      "https://portfolio-pro-1-27wk.onrender.com/#home"
     ],
-    "seconds": 25,
+    "seconds": 15,
     "consoleErrors": [],
     "failedRequests": []
   },
@@ -884,7 +986,7 @@
     "links": [
       "https://bodyinstitut.onrender.com/admin"
     ],
-    "seconds": 14,
+    "seconds": 9,
     "consoleErrors": [],
     "failedRequests": []
   },
@@ -920,31 +1022,9 @@
       "https://app-fitwell.onrender.com/en/legal/#medical",
       "https://app-fitwell.onrender.com/en/legal/#contact"
     ],
-    "seconds": 14,
+    "seconds": 4,
     "consoleErrors": [],
     "failedRequests": []
-  },
-  {
-    "url": "https://restaurant-app-one-rosy.vercel.app",
-    "ok": false,
-    "status": 404,
-    "finalUrl": "https://restaurant-app-one-rosy.vercel.app/",
-    "title": "404: NOT_FOUND",
-    "textLength": 175,
-    "textStart": "This page doesn’t exist It may have been moved, removed, or never existed. 404 DEPLOYMENT_NOT_FOUND pdx1::2g7nq-1796557996111-7127df6bf04f VIEW DOCUMENTATION COPY DEBUG PROMPT",
-    "blank": false,
-    "images": [],
-    "brokenImages": [],
-    "links": [
-      "https://vercel.com/docs/errors/deployment_not_found"
-    ],
-    "seconds": 3,
-    "consoleErrors": [
-      "Failed to load resource: the server responded with a status of 404 ()"
-    ],
-    "failedRequests": [
-      "404 https://restaurant-app-one-rosy.vercel.app/"
-    ]
   },
   {
     "url": "https://restaurant-app-wm0p.onrender.com/api/health",
@@ -952,8 +1032,8 @@
     "status": 200,
     "finalUrl": "https://restaurant-app-wm0p.onrender.com/api/health",
     "title": "",
-    "textLength": 75,
-    "textStart": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":2016}",
+    "textLength": 73,
+    "textStart": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":12}",
     "blank": false,
     "images": [],
     "brokenImages": [],
@@ -961,27 +1041,5 @@
     "seconds": 3,
     "consoleErrors": [],
     "failedRequests": []
-  },
-  {
-    "url": "https://shay-acoca-portfolio.vercel.app/",
-    "ok": false,
-    "status": 404,
-    "finalUrl": "https://shay-acoca-portfolio.vercel.app/",
-    "title": "404: NOT_FOUND",
-    "textLength": 175,
-    "textStart": "This page doesn’t exist It may have been moved, removed, or never existed. 404 DEPLOYMENT_NOT_FOUND pdx1::56kds-1796557989215-1e920c086154 VIEW DOCUMENTATION COPY DEBUG PROMPT",
-    "blank": false,
-    "images": [],
-    "brokenImages": [],
-    "links": [
-      "https://vercel.com/docs/errors/deployment_not_found"
-    ],
-    "seconds": 3,
-    "consoleErrors": [
-      "Failed to load resource: the server responded with a status of 404 ()"
-    ],
-    "failedRequests": [
-      "404 https://shay-acoca-portfolio.vercel.app/"
-    ]
   }
 ]

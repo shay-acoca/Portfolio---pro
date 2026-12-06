@@ -1,15 +1,15 @@
 [
   {
-    "name": "Portfolio: home, 5 project cards, links",
+    "name": "Portfolio: home, 5 projects, case studies, 4 languages",
     "ok": true,
-    "detail": "5 View site, 4 Source code, broken images: 0",
-    "seconds": 3
+    "detail": "5 live demos, 5 case studies, 0 broken images, fr:ltr he:rtl ru:ltr",
+    "seconds": 7
   },
   {
     "name": "Portfolio: waiting screen opens FitWell",
     "ok": true,
     "detail": "landed on https://app-fitwell.onrender.com/en/",
-    "seconds": 2
+    "seconds": 3
   },
   {
     "name": "FitWell: one-click demo reaches the dashboard",
@@ -20,19 +20,19 @@
   {
     "name": "Flavors: restaurant list and detail page",
     "ok": true,
-    "detail": "40 restaurants; detail \"Machneyuda\"",
+    "detail": "103 restaurants; detail \"Machneyuda\"",
     "seconds": 3
   },
   {
     "name": "Flavors: API health",
     "ok": true,
-    "detail": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":2053}",
+    "detail": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":50}",
     "seconds": 0
   },
   {
     "name": "FuturistCards: API and database",
     "ok": true,
-    "detail": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":2006}",
+    "detail": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":44}",
     "seconds": 0
   },
   {
@@ -51,7 +51,7 @@
     "name": "OpticGlass: collection page, photos",
     "ok": true,
     "detail": "HTTP 200, 23 images, none broken",
-    "seconds": 8
+    "seconds": 9
   },
   {
     "name": "Body Institut: page and photos",
