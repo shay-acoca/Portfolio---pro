@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Portfolio: home, 5 project cards, links",
+    "ok": true,
+    "detail": "5 View site, 4 Source code, broken images: 0",
+    "seconds": 3
+  },
+  {
+    "name": "Portfolio: waiting screen opens FitWell",
+    "ok": true,
+    "detail": "landed on https://app-fitwell.onrender.com/en/",
+    "seconds": 2
+  },
+  {
+    "name": "FitWell: one-click demo reaches the dashboard",
+    "ok": true,
+    "detail": "dashboard https://app-fitwell.onrender.com/en/dashboard/, demo banner true",
+    "seconds": 2
+  },
+  {
+    "name": "Flavors: restaurant list and detail page",
+    "ok": true,
+    "detail": "40 restaurants; detail \"Machneyuda\"",
+    "seconds": 3
+  },
+  {
+    "name": "Flavors: API health",
+    "ok": true,
+    "detail": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":2053}",
+    "seconds": 0
+  },
+  {
+    "name": "FuturistCards: API and database",
+    "ok": true,
+    "detail": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":2006}",
+    "seconds": 0
+  },
+  {
+    "name": "FuturistCards: explore shows sample cards",
+    "ok": true,
+    "detail": "9 card links",
+    "seconds": 5
+  },
+  {
+    "name": "OpticGlass: API products",
+    "ok": true,
+    "detail": "70 products (total -)",
+    "seconds": 1
+  },
+  {
+    "name": "OpticGlass: collection page, photos",
+    "ok": true,
+    "detail": "HTTP 200, 23 images, none broken",
+    "seconds": 8
+  },
+  {
+    "name": "Body Institut: page and photos",
+    "ok": true,
+    "detail": "\"Body Institut — Soin minceur & silhouette à Paris 18\", 4 images, none broken",
+    "seconds": 1
+  }
+]
