@@ -1,0 +1,52 @@
+name: Demo videos
+
+# Records the demo videos of the live projects (scripts/record-demos.mjs) and
+# commits them to public/videos on the branch that triggered the run.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated project ids (empty = all)"
+        required: false
+        default: ""
+  push:
+    paths: [scripts/record-demos.mjs, .github/workflows/demo-videos.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-videos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install Playwright outside the project
+        run: |
+          mkdir -p /tmp/rec && cd /tmp/rec
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/scripts/record-demos.mjs" .
+      - name: Record
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: cd /tmp/rec && node record-demos.mjs "$GITHUB_WORKSPACE/public/videos"
+      - name: Commit videos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/videos
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: record demo videos of the live projects [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
