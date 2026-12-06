@@ -4,9 +4,16 @@ import {
   Page,
   Text,
   View,
+  Link,
   StyleSheet,
 } from "@react-pdf/renderer"
 import { CVContent } from "./cv-content"
+
+const LINKS = [
+  { label: "portfolio-pro-1-27wk.onrender.com", url: "https://portfolio-pro-1-27wk.onrender.com" },
+  { label: "github.com/shay-acoca", url: "https://github.com/shay-acoca" },
+  { label: "linkedin.com/in/shay-acoca-046311302", url: "https://www.linkedin.com/in/shay-acoca-046311302/" },
+]
 
 const styles = StyleSheet.create({
   page: {
@@ -191,9 +198,13 @@ export const CVDocument: React.FC<CVDocumentProps> = ({ content }) => (
           <View style={styles.sidebarSection}>
             <Text style={styles.sidebarSectionTitle}>Contact</Text>
             <Text style={styles.sidebarText}>{content.header.location}</Text>
-            <Text style={styles.sidebarText}>{content.header.phone}</Text>
-            <Text style={styles.sidebarText}>{content.header.email}</Text>
+            {content.header.phone ? <Text style={styles.sidebarText}>{content.header.phone}</Text> : null}
+            <Link src={`mailto:${content.header.email}`} style={[styles.sidebarText, { textDecoration: "none" }]}>{content.header.email}</Link>
             <Text style={styles.sidebarText}>{content.header.age}</Text>
+            {/* Clickable links: portfolio, GitHub, LinkedIn */}
+            {LINKS.map((l) => (
+              <Link key={l.url} src={l.url} style={[styles.sidebarText, { textDecoration: "none" }]}>{l.label}</Link>
+            ))}
           </View>
 
           {/* Skills */}
