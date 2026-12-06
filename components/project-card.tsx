@@ -80,7 +80,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <div className="flex gap-2 md:gap-3 mb-4 md:mb-6">
           {project.liveUrl && (
             <a
-              href={project.liveUrl}
+              href={project.launch ? `/launch/${project.launch}` : project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 px-3 py-2 md:px-4 md:py-2 bg-white hover:bg-gray-100 text-black text-xs md:text-sm font-medium rounded-lg transition-all text-center touch-manipulation active:scale-95"
@@ -88,15 +88,24 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               {t.projects.liveDemo}
             </a>
           )}
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 px-3 py-2 md:px-4 md:py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs md:text-sm font-medium rounded-lg transition-all border border-gray-700 text-center touch-manipulation active:scale-95"
-          >
-            {t.projects.github}
-          </a>
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 px-3 py-2 md:px-4 md:py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs md:text-sm font-medium rounded-lg transition-all border border-gray-700 text-center touch-manipulation active:scale-95"
+            >
+              {t.projects.github}
+            </a>
+          ) : (
+            <span className="flex-1 px-3 py-2 md:px-4 md:py-2 text-gray-500 text-[11px] md:text-xs font-medium rounded-lg border border-gray-800 text-center">
+              {t.projects.privateCode}
+            </span>
+          )}
         </div>
+        {project.launch && (
+          <p className="-mt-2 md:-mt-4 mb-4 md:mb-6 text-[10px] md:text-[11px] text-gray-500">{t.projects.freeHosting}</p>
+        )}
 
         <ProjectComments projectId={project.id} />
       </div>

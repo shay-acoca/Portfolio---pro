@@ -47,7 +47,18 @@ export const translations = {
       features: "Features",
       liveDemo: "View site",
       github: "Source code",
-      screenshot: "Screenshot"
+      screenshot: "Screenshot",
+      privateCode: "Private code · client project",
+      freeHosting: "Free hosting: the first visit can take up to a minute."
+    },
+    launch: {
+      eyebrow: "Starting the demo",
+      waking: "This project runs on a free server that sleeps when nobody uses it. It is starting again, which usually takes 30 to 60 seconds.",
+      ready: "The server is up.",
+      opening: "Opening…",
+      openNow: "Open now",
+      back: "Back to portfolio",
+      why: "Free hosting keeps the demo online at no cost. Once awake, it stays fast for the next 15 minutes."
     },
     // Other Projects
     otherProjects: {
@@ -166,7 +177,18 @@ export const translations = {
       features: "Fonctionnalités",
       liveDemo: "Voir le site",
       github: "Code source",
-      screenshot: "Capture"
+      screenshot: "Capture",
+      privateCode: "Code privé · projet client",
+      freeHosting: "Hébergement gratuit : la première visite peut prendre jusqu'à une minute."
+    },
+    launch: {
+      eyebrow: "Démarrage de la démo",
+      waking: "Ce projet tourne sur un serveur gratuit qui se met en veille quand personne ne l'utilise. Il redémarre, ce qui prend en général 30 à 60 secondes.",
+      ready: "Le serveur est prêt.",
+      opening: "Ouverture…",
+      openNow: "Ouvrir maintenant",
+      back: "Retour au portfolio",
+      why: "L'hébergement gratuit garde la démo en ligne sans frais. Une fois réveillée, elle reste rapide pendant 15 minutes."
     },
     // Other Projects
     otherProjects: {
