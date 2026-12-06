@@ -234,7 +234,7 @@ const DEMOS = [
         await h.pause(700);
       });
       await h.click(filters.getByRole('button', { name: 'Kosher', exact: true }), { pause: 700 });
-      await h.maybe('budget', () => h.click(filters.locator('label', { hasText: '₪₪' }).first(), { pause: 800 }));
+      await h.maybe('budget', () => h.click(filters.locator('label', { hasText: '₪₪₪' }).first(), { pause: 800 }));
       await h.scroll(240);
       await h.click(page.getByTestId('restaurant-card').first(), { pause: 900 });
       await h.maybe('menu', () => h.hover(page.getByRole('heading', { name: 'Menu' }), 900));
