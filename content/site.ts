@@ -28,8 +28,8 @@ export const profile = {
   },
   // Only the CV files that exist. Add a language by dropping its PDF in /public.
   cv: [
-    { lang: "en" as Lang, label: "English", file: "/Shay_Acoca_CV_EN.pdf" },
-    { lang: "fr" as Lang, label: "Français", file: "/Shay_Acoca_CV_FR.pdf" },
+    { lang: "en" as Lang, label: "English", file: "/Shay_Acoca_CV_EN.pdf", preview: "/cv-preview-en.jpg" },
+    { lang: "fr" as Lang, label: "Français", file: "/Shay_Acoca_CV_FR.pdf", preview: "/cv-preview-fr.jpg" },
   ],
   spoken: [
     { en: "French — native", fr: "Français — langue maternelle", he: "צרפתית — שפת אם", ru: "Французский — родной" },
