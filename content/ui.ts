@@ -29,7 +29,7 @@ const en = {
     eyebrow: "06 · Contact", title: "Let's build something.", subtitle: "Open to Full Stack and Frontend opportunities in Israel. The fastest way to reach me is by email.",
     email: "Write an email", copy: "Copy address", copied: "Copied", location: "Based in",
   },
-  footer: { built: "Designed and built by Shay Acoca with Next.js, TypeScript and Tailwind CSS. Hosted for free.", top: "Back to top" },
+  footer: { built: "Designed and built by Shay Acoca with Next.js, TypeScript and Tailwind CSS.", top: "Back to top" },
   cs: {
     back: "All projects", overview: "Overview", context: "Context", problem: "Problem", solution: "Solution", features: "Features", architecture: "Architecture",
     challenges: "Technical challenges", quality: "Tests and quality", limits: "Limitations", ai: "AI assistance", next: "Next project", screens: "Screens", demo: "View the demo", code: "Explore the code", arch: "See the architecture",
@@ -43,7 +43,7 @@ const fr: Dict = {
   nav: { home: "Accueil", about: "À propos", skills: "Compétences", projects: "Projets", journey: "Parcours", cv: "CV", contact: "Contact", menu: "Menu", close: "Fermer", language: "Langue" },
   hero: {
     eyebrow: "Portfolio · 2026",
-    title: "Building digital experiences with precision, intelligence and purpose.",
+    title: "Je crée des expériences numériques avec précision, intelligence et sens.",
     subtitle: "Développeur Full Stack basé à Jérusalem : je crée des produits numériques modernes, évolutifs et soigneusement conçus.",
     projects: "Découvrir mes projets", cv: "Télécharger mon CV", contact: "Me contacter", github: "GitHub",
     stats: [["5", "applications déployées"], ["4", "langues sur ce site"], ["100+", "tests automatisés"]],
@@ -66,7 +66,7 @@ const fr: Dict = {
     eyebrow: "06 · Contact", title: "Construisons quelque chose.", subtitle: "Ouvert aux postes Full Stack et Frontend en Israël. Le plus rapide pour me joindre : l'e-mail.",
     email: "Écrire un e-mail", copy: "Copier l'adresse", copied: "Copiée", location: "Basé à",
   },
-  footer: { built: "Conçu et développé par Shay Acoca avec Next.js, TypeScript et Tailwind CSS. Hébergé gratuitement.", top: "Haut de page" },
+  footer: { built: "Conçu et développé par Shay Acoca avec Next.js, TypeScript et Tailwind CSS.", top: "Haut de page" },
   cs: {
     back: "Tous les projets", overview: "Présentation", context: "Contexte", problem: "Problématique", solution: "Solution", features: "Fonctionnalités", architecture: "Architecture",
     challenges: "Défis techniques", quality: "Tests et qualité", limits: "Limites", ai: "Assistance IA", next: "Projet suivant", screens: "Écrans", demo: "Voir la démonstration", code: "Explorer le code source", arch: "Découvrir l'architecture",
@@ -78,7 +78,7 @@ const he: Dict = {
   nav: { home: "בית", about: "אודות", skills: "כישורים", projects: "פרויקטים", journey: "מסלול", cv: "קורות חיים", contact: "צור קשר", menu: "תפריט", close: "סגירה", language: "שפה" },
   hero: {
     eyebrow: "תיק עבודות · 2026",
-    title: "Building digital experiences with precision, intelligence and purpose.",
+    title: "בונה חוויות דיגיטליות בדיוק, בתבונה ובמטרה.",
     subtitle: "מפתח Full Stack מירושלים, בונה מוצרים דיגיטליים מודרניים, סקיילביליים ומעוצבים בקפידה.",
     projects: "לפרויקטים שלי", cv: "להורדת קורות החיים", contact: "צרו קשר", github: "GitHub",
     stats: [["5", "אפליקציות פרוסות"], ["4", "שפות באתר"], ["100+", "בדיקות אוטומטיות"]],
@@ -101,7 +101,7 @@ const he: Dict = {
     eyebrow: "06 · צור קשר", title: "בואו נבנה משהו.", subtitle: "פתוח להזדמנויות Full Stack ו-Frontend בישראל. הדרך המהירה ביותר אליי היא במייל.",
     email: "לשליחת מייל", copy: "העתקת הכתובת", copied: "הועתק", location: "מבוסס ב",
   },
-  footer: { built: "עוצב ונבנה על ידי שי אקוקה עם Next.js, ‏TypeScript ו-Tailwind CSS. מאוחסן בחינם.", top: "לראש הדף" },
+  footer: { built: "עוצב ונבנה על ידי שי אקוקה עם Next.js, ‏TypeScript ו-Tailwind CSS.", top: "לראש הדף" },
   cs: {
     back: "כל הפרויקטים", overview: "סקירה", context: "רקע", problem: "הבעיה", solution: "הפתרון", features: "יכולות", architecture: "ארכיטקטורה",
     challenges: "אתגרים טכניים", quality: "בדיקות ואיכות", limits: "מגבלות", ai: "סיוע AI", next: "לפרויקט הבא", screens: "מסכים", demo: "לצפייה בדמו", code: "לקוד המקור", arch: "לארכיטקטורה",
@@ -113,7 +113,7 @@ const ru: Dict = {
   nav: { home: "Главная", about: "Обо мне", skills: "Навыки", projects: "Проекты", journey: "Путь", cv: "Резюме", contact: "Контакты", menu: "Меню", close: "Закрыть", language: "Язык" },
   hero: {
     eyebrow: "Портфолио · 2026",
-    title: "Building digital experiences with precision, intelligence and purpose.",
+    title: "Создаю цифровые продукты точно, продуманно и со смыслом.",
     subtitle: "Full Stack-разработчик из Иерусалима. Создаю современные, масштабируемые и продуманные цифровые продукты.",
     projects: "Мои проекты", cv: "Скачать резюме", contact: "Связаться", github: "GitHub",
     stats: [["5", "развёрнутых приложений"], ["4", "языка на сайте"], ["100+", "автотестов"]],
@@ -136,7 +136,7 @@ const ru: Dict = {
     eyebrow: "06 · Контакты", title: "Давайте создадим что-то вместе.", subtitle: "Открыт к позициям Full Stack и Frontend в Израиле. Быстрее всего — написать на почту.",
     email: "Написать письмо", copy: "Скопировать адрес", copied: "Скопировано", location: "Живу в",
   },
-  footer: { built: "Дизайн и разработка — Шай Акока, Next.js, TypeScript и Tailwind CSS. Бесплатный хостинг.", top: "Наверх" },
+  footer: { built: "Дизайн и разработка — Шай Акока, Next.js, TypeScript и Tailwind CSS.", top: "Наверх" },
   cs: {
     back: "Все проекты", overview: "Обзор", context: "Контекст", problem: "Задача", solution: "Решение", features: "Возможности", architecture: "Архитектура",
     challenges: "Технические сложности", quality: "Тесты и качество", limits: "Ограничения", ai: "Помощь ИИ", next: "Следующий проект", screens: "Экраны", demo: "Открыть демо", code: "Смотреть код", arch: "Архитектура",

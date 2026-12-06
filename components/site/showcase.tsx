@@ -61,7 +61,7 @@ function ProjectScene({ p, index }: { p: CaseProject; index: number }) {
           <div className="mt-8"><ProjectLinks p={p} /></div>
           {p.launch && <p className={`mt-3 text-xs ${dark ? "text-obsidian/60" : "text-titanium"}`}>{t.work.wakes}</p>}
         </div>
-        <div className="relative min-h-[16rem]">
+        <div className="relative min-h-[16rem] pb-24 sm:pb-0">
           {second && (
             <motion.div style={{ y: back }} className="absolute -end-4 top-0 hidden w-[70%] opacity-70 md:block">
               <BrowserFrame src={second.src} alt={l(second.alt)} url={p.liveUrl} tilt={false} />
@@ -71,7 +71,7 @@ function ProjectScene({ p, index }: { p: CaseProject; index: number }) {
             <BrowserFrame src={main.src} alt={l(main.alt)} url={p.liveUrl} video={p.video ? `/videos/${p.video}-desktop` : undefined} />
           </motion.div>
           {phone && (
-            <motion.div style={{ y: back, x: slide }} className="absolute -bottom-6 end-2 w-[26%] min-w-[104px] max-w-[180px]">
+            <motion.div style={{ y: back, x: slide }} className="absolute bottom-0 end-1 w-[30%] min-w-[96px] max-w-[180px] sm:-bottom-6 sm:end-2 sm:w-[26%] sm:min-w-[104px]">
               <PhoneFrame src={phone.src} alt={l(phone.alt)} video={p.video ? `/videos/${p.video}-mobile` : undefined} />
             </motion.div>
           )}

@@ -70,8 +70,8 @@ export function Nav() {
         className="fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-5"
       >
         <nav aria-label="Main" className={`glass flex w-full max-w-5xl items-center justify-between gap-2 rounded-full ps-4 pe-2 py-1.5 transition-all duration-500 ${scrolled ? "max-w-4xl" : ""}`}>
-          <Link href="/" className="flex min-h-[40px] items-center gap-2 font-semibold tracking-tight text-porcelain" aria-label="Shay Acoca — home">
-            <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-silver to-steel text-[11px] font-bold text-obsidian">SA</span>
+          <Link href="/" className="flex min-h-[44px] min-w-[44px] items-center gap-2 font-semibold tracking-tight text-porcelain" aria-label="Shay Acoca — home">
+            <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-silver to-steel text-xs font-bold text-obsidian">SA</span>
             <span className="hidden sm:inline">Shay Acoca</span>
           </Link>
           <ul className="hidden items-center gap-0.5 lg:flex">
@@ -91,7 +91,7 @@ export function Nav() {
             ))}
           </ul>
           <div className="hidden lg:block"><LangSwitch /></div>
-          <button type="button" onClick={() => setOpen(true)} className="btn-ghost min-h-[40px] px-4 lg:hidden" aria-expanded={open} aria-controls="mobile-menu">{t.nav.menu}</button>
+          <button type="button" onClick={() => setOpen(true)} className="btn-ghost min-h-[44px] px-4 lg:hidden" aria-expanded={open} aria-controls="mobile-menu">{t.nav.menu}</button>
         </nav>
       </motion.header>
 

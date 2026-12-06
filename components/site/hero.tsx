@@ -63,7 +63,7 @@ export function Hero() {
               <div key={label} className="px-4 py-5 text-center">
                 <dt className="sr-only">{label}</dt>
                 <dd className="text-3xl font-semibold tracking-tight text-porcelain">{n}</dd>
-                <dd className="mt-1 text-[11px] leading-tight text-titanium">{label}</dd>
+                <dd className="mt-1 text-xs leading-tight text-titanium">{label}</dd>
               </div>
             ))}
           </dl>
