@@ -177,3 +177,31 @@ test.describe("demo videos", () => {
     })
   })
 })
+
+test("mobile: readable text and touch targets on every page", async ({ page }) => {
+  for (const lang of ["fr", "he"]) {
+    await setLang(page, lang)
+    await page.setViewportSize({ width: 375, height: 812 })
+    for (const path of PAGES) {
+      await page.goto(path)
+      await page.waitForLoadState("networkidle")
+      const issues = await page.evaluate(() => {
+        const visible = (el: Element) => {
+          const r = el.getBoundingClientRect()
+          const s = getComputedStyle(el)
+          return r.width > 2 && r.height > 2 && s.visibility !== "hidden" && !el.closest(".sr-only, [aria-hidden='true']")
+        }
+        const small = [...document.querySelectorAll("body *")]
+          .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) && visible(el))
+          .filter((el) => parseFloat(getComputedStyle(el).fontSize) < 12)
+          .map((el) => `text ${getComputedStyle(el).fontSize}: ${(el as HTMLElement).innerText.slice(0, 30)}`)
+        const tiny = [...document.querySelectorAll("a, button")]
+          .filter(visible)
+          .filter((el) => { const r = el.getBoundingClientRect(); return r.height < 24 || r.width < 24 })
+          .map((el) => `target ${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}: ${(el as HTMLElement).innerText.slice(0, 30)}`)
+        return [...small, ...tiny].slice(0, 10)
+      })
+      expect(issues, `${lang} ${path}`).toEqual([])
+    }
+  }
+})

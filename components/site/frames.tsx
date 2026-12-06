@@ -33,7 +33,7 @@ export function BrowserFrame({ src, alt, url, video, priority = false, tilt = tr
           <span className="flex gap-1.5" aria-hidden>
             <i className="h-2.5 w-2.5 rounded-full bg-white/15" /><i className="h-2.5 w-2.5 rounded-full bg-white/15" /><i className="h-2.5 w-2.5 rounded-full bg-white/15" />
           </span>
-          <span className="mx-auto max-w-[70%] truncate rounded-md bg-white/5 px-3 py-0.5 text-center text-[11px] text-titanium">{host}</span>
+          <span className="mx-auto max-w-[70%] truncate rounded-md bg-white/5 px-3 py-0.5 text-center text-xs text-titanium">{host}</span>
         </div>
         <div className="relative aspect-[16/10] bg-obsidian">
           {video
