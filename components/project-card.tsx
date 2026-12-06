@@ -6,6 +6,7 @@ import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import { ProjectComments } from "./project-comments"
 import Image from "next/image"
+import { useState } from "react"
 
 interface ProjectCardProps {
   project: Project
@@ -15,6 +16,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const { language } = useLanguage()
   const t = translations[language]
+  const [active, setActive] = useState(0)
 
   return (
     <motion.div
@@ -27,12 +29,26 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       {/* Image */}
       <div className="relative overflow-hidden group h-48 md:h-56">
         <Image
-          src={project.images[0]}
-          alt={project.title}
+          src={project.images[active]}
+          alt={`${project.title} — ${t.projects.screenshot} ${active + 1}`}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
+        {project.images.length > 1 && (
+          <div className="absolute bottom-2 right-2 flex gap-1.5 rounded-full bg-black/50 backdrop-blur-sm px-2 py-1.5">
+            {project.images.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setActive(i)}
+                aria-label={`${t.projects.screenshot} ${i + 1}`}
+                aria-pressed={i === active}
+                className={`h-2 rounded-full transition-all touch-manipulation ${i === active ? "w-5 bg-white" : "w-2 bg-white/50 hover:bg-white/80"}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="p-4 md:p-6">

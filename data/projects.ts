@@ -82,9 +82,8 @@ export const projects: Project[] = [
     liveUrl: "https://app-fitwell.onrender.com",
     githubUrl: "https://github.com/shay-acoca/App-Fitwell",
     images: [
-      "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80",
-      "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&q=80",
-      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80"
+      "/projects/fitwell-home.jpg",
+      "/projects/fitwell-dashboard.jpg"
     ]
   },
   {
@@ -132,9 +131,8 @@ export const projects: Project[] = [
     liveUrl: "https://opticglass-web.onrender.com",
     githubUrl: "https://github.com/shay-acoca/OpticGlass",
     images: [
-      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80",
-      "https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=800&q=80",
-      "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80"
+      "/projects/opticglass-home.jpg",
+      "/projects/opticglass-glasses.jpg"
     ]
   },
   {
@@ -186,9 +184,10 @@ export const projects: Project[] = [
     liveUrl: "https://flavors-of-israel.onrender.com",
     githubUrl: "https://github.com/shay-acoca/restaurant_app",
     images: [
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80",
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
-      "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80"
+      "/projects/flavors-home.jpg",
+      "/projects/flavors-restaurants.jpg",
+      "/projects/flavors-restaurant.jpg",
+      "/projects/flavors-dishes.jpg"
     ]
   },
   {
@@ -240,9 +239,9 @@ export const projects: Project[] = [
     liveUrl: "https://futuristcards-web.onrender.com",
     githubUrl: "https://github.com/shay-acoca/FuturistCards",
     images: [
+      "/projects/futuristcards-landing.jpg",
       "/projects/futuristcards-studio.jpg",
-      "/projects/futuristcards-public-card.jpg",
-      "/projects/futuristcards-landing.jpg"
+      "/projects/futuristcards-public-card.jpg"
     ]
   },
   {

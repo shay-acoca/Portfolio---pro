@@ -1,0 +1,49 @@
+// Captures real screenshots of the live projects for the portfolio cards.
+// Runs in GitHub Actions (see .github/workflows/screenshots.yml), which can
+// reach the public URLs. Usage: node capture-live.mjs <output-dir>
+import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const out = process.argv[2] || 'public/projects';
+mkdirSync(out, { recursive: true });
+
+const SHOTS = [
+  { name: 'fitwell-home', url: 'https://app-fitwell.onrender.com/en/' },
+  { name: 'fitwell-dashboard', url: 'https://app-fitwell.onrender.com/en/', demo: true },
+  { name: 'flavors-home', url: 'https://flavors-of-israel.onrender.com/' },
+  { name: 'flavors-restaurants', url: 'https://flavors-of-israel.onrender.com/restaurants' },
+  { name: 'flavors-restaurant', url: 'https://flavors-of-israel.onrender.com/restaurants/machneyuda-jerusalem' },
+  { name: 'flavors-dishes', url: 'https://flavors-of-israel.onrender.com/dishes' },
+  { name: 'opticglass-home', url: 'https://opticglass-web.onrender.com/' },
+  { name: 'opticglass-glasses', url: 'https://opticglass-web.onrender.com/glasses' },
+  { name: 'futuristcards-landing', url: 'https://futuristcards-web.onrender.com/' },
+  { name: 'futuristcards-studio', url: 'https://futuristcards-web.onrender.com/studio' },
+];
+
+const browser = await chromium.launch();
+let failures = 0;
+for (const shot of SHOTS) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  try {
+    // Free Render services can take up to a minute to wake up.
+    await page.goto(shot.url, { waitUntil: 'networkidle', timeout: 120000 });
+    // Render shows its own "service waking up" page first, then reloads.
+    await page.waitForFunction(() => !/APPLICATION LOADING|SERVICE WAKING UP/i.test(document.body.innerText), null, { timeout: 180000 });
+    await page.waitForLoadState('networkidle');
+    if (shot.demo) {
+      await page.getByTestId('demo-button').click();
+      await page.waitForURL(/dashboard/, { timeout: 90000 });
+      await page.waitForLoadState('networkidle');
+    }
+    await page.waitForTimeout(3000);
+    await page.screenshot({ path: `${out}/${shot.name}.jpg`, type: 'jpeg', quality: 80, fullPage: !!shot.fullPage });
+    console.log(`saved ${shot.name} (${page.url()})`);
+  } catch (error) {
+    failures += 1;
+    console.error(`FAILED ${shot.name}: ${error.message.split('\n')[0]}`);
+  } finally {
+    await page.close();
+  }
+}
+await browser.close();
+if (failures === SHOTS.length) process.exit(1);
