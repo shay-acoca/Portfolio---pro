@@ -128,11 +128,17 @@ function helpers(page, t0, kind) {
     return box;
   }
 
+  async function scrollTo(y, ms = 1200) {
+    const from = await page.evaluate(() => window.scrollY);
+    await scroll(y - from, ms);
+  }
+
   return {
     keep,
     on,
     off,
     scroll,
+    scrollTo,
     pause: (ms) => page.waitForTimeout(ms),
     async goto(url) {
       off();
@@ -291,34 +297,44 @@ const DEMOS = [
   {
     id: 'opticglass',
     base: 'https://opticglass-web.onrender.com',
+    // campaign → designers → 3D glasses → into the lens → tints → product
     async desktop(page, h, base) {
       await h.goto(`${base}/`);
       await h.pause(1100);
-      await h.scroll(560);
-      await h.pause(400);
+      const journey = async () =>
+        page.evaluate(() => {
+          const s = [...document.querySelectorAll('section')].find((x) => x.getAttribute('aria-label')?.startsWith('Through the lens'));
+          return { top: s.getBoundingClientRect().top + scrollY, height: s.offsetHeight, vh: innerHeight };
+        });
+      const j = await journey();
+      await h.scrollTo(j.top - j.vh * 0.9, 1300);
+      await h.pause(700);
+      await h.scrollTo(j.top, 900);
+      await h.pause(500);
+      await h.scrollTo(j.top + 0.45 * (j.height - j.vh), 1800);
+      await h.scrollTo(j.top + 0.86 * (j.height - j.vh), 1300);
+      await h.pause(500);
+      await h.click(page.getByTestId('tint-brown'), { pause: 600 });
+      await h.click(page.getByTestId('env-road'), { pause: 900 });
       await h.goto(`${base}/glasses`);
       await visible(page, 'a[href^="/glasses/"]').first().waitFor({ timeout: 60000 });
-      await h.pause(500);
-      await h.scroll(300);
-      await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 900 });
-      await h.maybe('colour', () =>
-        h.click(page.getByText('Available Colors').locator('xpath=following-sibling::div//button').nth(1), { pause: 700 }),
-      );
+      await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 800 });
+      await h.hover(page.getByTestId('product-zoom'), 900);
       await h.click(page.getByRole('button', { name: /Add to Cart/i }), { pause: 1000 });
-      await h.goto(`${base}/cart`);
-      await h.pause(1200);
     },
     async mobile(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(1000);
-      await h.scroll(600);
+      await h.pause(900);
+      const j = await page.evaluate(() => {
+        const s = [...document.querySelectorAll('section')].find((x) => x.getAttribute('aria-label')?.startsWith('Through the lens'));
+        return { top: s.getBoundingClientRect().top + scrollY, height: s.offsetHeight, vh: innerHeight };
+      });
+      await h.scrollTo(j.top, 1400);
       await h.pause(400);
-      await h.goto(`${base}/glasses`);
-      await visible(page, 'a[href^="/glasses/"]').first().waitFor({ timeout: 60000 });
-      await h.scroll(380);
-      await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 800 });
-      await h.scroll(520);
-      await h.click(page.getByRole('button', { name: /Add to Cart/i }), { pause: 1200 });
+      await h.scrollTo(j.top + 0.45 * (j.height - j.vh), 1600);
+      await h.scrollTo(j.top + 0.88 * (j.height - j.vh), 1200);
+      await h.click(page.getByTestId('tint-champagne'), { pause: 700 });
+      await h.click(page.getByTestId('tint-green'), { pause: 900 });
     },
   },
   {
@@ -328,8 +344,10 @@ const DEMOS = [
       await h.goto(`${base}/`);
       await h.pause(1200);
       await h.click(page.getByTestId('scenario-news'), { pause: 900 });
-      await h.click(page.getByTestId('layer-swings'), { pause: 900 });
-      await h.hover(page.getByTestId('price-chart'), 700);
+      await h.click(page.getByTestId('layer-swings'), { pause: 700 });
+      await h.click(page.getByTestId('tf-H4'), { pause: 800 });
+      await h.click(page.getByTestId('tf-H1'), { pause: 500 });
+      await h.hover(page.getByTestId('price-chart'), 500);
       await h.click(page.getByTestId('event-FOMC'), { pause: 1500 });
       await h.click(page.getByTestId('replay'), { pause: 2600 });
     },
