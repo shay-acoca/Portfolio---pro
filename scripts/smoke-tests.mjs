@@ -23,12 +23,24 @@ async function json(request, url) {
 const brokenImages = (page) => page.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && !i.src.startsWith('data:')).map((i) => i.src));
 
 const tests = {
-  async 'Portfolio: home, 5 project cards, links'(page) {
+  async 'Portfolio: home, 5 projects, case studies, 4 languages'(page) {
     await open(page, 'https://portfolio-pro-1-27wk.onrender.com/');
-    const live = await page.locator('#projects a', { hasText: /View site|Voir le site/ }).count();
-    const code = await page.locator('#projects a', { hasText: /Source code|Code source/ }).count();
-    if (live < 5) throw new Error(`${live} "View site" buttons`);
-    return `${live} View site, ${code} Source code, broken images: ${(await brokenImages(page)).length}`;
+    for (let y = 0; y < 12000; y += 800) { await page.mouse.wheel(0, 800); await page.waitForTimeout(80); }
+    const live = await page.locator('#projects a', { hasText: /Live demo/ }).count();
+    const cases = await page.locator('#projects a[href^="/projects/"]').count();
+    if (live < 5 || cases < 5) throw new Error(`${live} demos, ${cases} case studies`);
+    const broken = await brokenImages(page);
+    if (broken.length) throw new Error(`broken: ${broken.join(', ')}`);
+    for (const slug of ['futuristcards', 'flavors-of-israel', 'fitwell', 'opticglass', 'body-institut']) {
+      const r = await page.request.get(`https://portfolio-pro-1-27wk.onrender.com/projects/${slug}`);
+      if (r.status() !== 200) throw new Error(`/projects/${slug} ${r.status()}`);
+    }
+    const langs = [];
+    for (const l of ['fr', 'he', 'ru']) {
+      await page.getByRole('button', { name: l === 'he' ? 'עב' : l.toUpperCase(), exact: true }).first().click();
+      langs.push(`${l}:${await page.locator('html').getAttribute('dir')}`);
+    }
+    return `${live} live demos, ${cases} case studies, 0 broken images, ${langs.join(' ')}`;
   },
   async 'Portfolio: waiting screen opens FitWell'(page) {
     await page.goto('https://portfolio-pro-1-27wk.onrender.com/launch/fitwell', { timeout: 150000 });
