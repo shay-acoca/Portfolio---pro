@@ -3,9 +3,10 @@
 import Image from "next/image"
 import { useRef } from "react"
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion"
+import { DemoVideo } from "./demo-video"
 
-/** Browser window with a real screenshot; tilts gently towards the pointer on desktop. */
-export function BrowserFrame({ src, alt, url, priority = false, tilt = true, className = "" }: { src: string; alt: string; url: string; priority?: boolean; tilt?: boolean; className?: string }) {
+/** Browser window with a real screenshot or a recorded demo; tilts gently towards the pointer on desktop. */
+export function BrowserFrame({ src, alt, url, video, priority = false, tilt = true, className = "" }: { src: string; alt: string; url: string; video?: string; priority?: boolean; tilt?: boolean; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const x = useMotionValue(0)
@@ -35,20 +36,24 @@ export function BrowserFrame({ src, alt, url, priority = false, tilt = true, cla
           <span className="mx-auto max-w-[70%] truncate rounded-md bg-white/5 px-3 py-0.5 text-center text-[11px] text-titanium">{host}</span>
         </div>
         <div className="relative aspect-[16/10] bg-obsidian">
-          <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover object-top" priority={priority} />
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.10)_0%,transparent_32%)]" />
+          {video
+            ? <DemoVideo base={video} label={alt} />
+            : <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover object-top" priority={priority} />}
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.08)_0%,transparent_32%)]" />
         </div>
       </motion.div>
     </div>
   )
 }
 
-/** Phone with a real mobile capture. */
-export function PhoneFrame({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+/** Phone with a real mobile capture or a recorded mobile demo. */
+export function PhoneFrame({ src, alt, video, className = "" }: { src: string; alt: string; video?: string; className?: string }) {
   return (
     <div className={`relative aspect-[390/844] w-full overflow-hidden rounded-[2.2rem] bg-obsidian p-[6px] shadow-float ring-1 ring-white/15 ${className}`}>
       <div className="relative h-full w-full overflow-hidden rounded-[1.8rem]">
-        <Image src={src} alt={alt} fill sizes="(max-width: 768px) 40vw, 18vw" className="object-cover object-top" />
+        {video
+          ? <DemoVideo base={video} label={alt} compact />
+          : <Image src={src} alt={alt} fill sizes="(max-width: 768px) 40vw, 18vw" className="object-cover object-top" />}
         <span aria-hidden className="absolute left-1/2 top-2 h-5 w-20 -translate-x-1/2 rounded-full bg-obsidian" />
       </div>
     </div>

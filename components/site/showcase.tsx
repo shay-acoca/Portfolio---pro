@@ -31,6 +31,8 @@ function ProjectScene({ p, index }: { p: CaseProject; index: number }) {
   const scale = useTransform(scrollYProgress, [0, 0.35], [reduce ? 1 : 0.92, 1])
   const lift = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 60, reduce ? 0 : -60])
   const back = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 90, reduce ? 0 : -30])
+  // The phone slides in from the side as the scene arrives (movement only, never hidden).
+  const slide = useTransform(scrollYProgress, [0.05, 0.4], [reduce ? 0 : 48, 0])
   const dark = p.theme.ink === "dark"
   const main = p.shots[0]
   const second = p.shots[1]
@@ -66,11 +68,11 @@ function ProjectScene({ p, index }: { p: CaseProject; index: number }) {
             </motion.div>
           )}
           <motion.div style={{ scale, y: lift }} className="relative md:mt-16 md:w-[88%]">
-            <BrowserFrame src={main.src} alt={l(main.alt)} url={p.liveUrl} />
+            <BrowserFrame src={main.src} alt={l(main.alt)} url={p.liveUrl} video={p.video ? `/videos/${p.video}-desktop` : undefined} />
           </motion.div>
           {phone && (
-            <motion.div style={{ y: back }} className="absolute -bottom-6 end-2 w-[26%] min-w-[96px] max-w-[170px]">
-              <PhoneFrame src={phone.src} alt={l(phone.alt)} />
+            <motion.div style={{ y: back, x: slide }} className="absolute -bottom-6 end-2 w-[26%] min-w-[104px] max-w-[180px]">
+              <PhoneFrame src={phone.src} alt={l(phone.alt)} video={p.video ? `/videos/${p.video}-mobile` : undefined} />
             </motion.div>
           )}
         </div>
