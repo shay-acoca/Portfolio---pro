@@ -61,6 +61,9 @@ async function check(browser, url) {
     result.textLength = text.length;
     result.textStart = text.slice(0, 220);
     result.blank = text.length < 40;
+    result.images = await page.evaluate(() => [...document.images].map((i) => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0 })).slice(0, 40));
+    result.brokenImages = result.images.filter((i) => !i.ok && !/^data:/.test(i.src)).map((i) => i.src);
+    result.links = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.href))].slice(0, 60));
     await page.screenshot({ path: `${out}/shots/${slug(url)}.jpg`, type: 'jpeg', quality: 60 });
     result.ok = !!result.status && result.status < 400 && !result.blank && !result.stuckWaking;
   } catch (e) {
