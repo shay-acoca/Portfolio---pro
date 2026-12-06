@@ -79,7 +79,7 @@ export function DemoVideo({ base, label, compact = false, className = "" }: { ba
         {load && <source src={`${base}.webm`} type="video/webm" />}
         {load && <source src={`${base}.mp4`} type="video/mp4" />}
       </video>
-      <span className={`pointer-events-none absolute ${compact ? "bottom-3 start-2 hidden whitespace-nowrap sm:block" : "start-2 top-2"} rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium tracking-wide text-white/85 backdrop-blur`}>
+      <span className={`pointer-events-none absolute ${compact ? "bottom-3 start-2 hidden whitespace-nowrap sm:block" : "start-2 top-2"} rounded-full bg-black/55 px-2 py-0.5 text-xs font-medium tracking-wide text-white/85 backdrop-blur`}>
         {t.work.demo}
       </span>
       <button
