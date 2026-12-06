@@ -230,7 +230,7 @@ export const projects: CaseProject[] = [
     year: "2026",
     theme: { from: "#0B0C0E", to: "#1C1914", accent: "#C9A962", ink: "light" },
     liveUrl: "https://aureus-market-intelligence.onrender.com",
-    githubUrl: "https://github.com/shay-acoca/aureus-market-intelligence",
+    githubUrl: "", // private repository: source code on request
     video: "aureus",
     stack: ["React 19", "TypeScript", "Vite", "Lightweight Charts", "Vitest", "Pine Script v6"],
     shots: [
