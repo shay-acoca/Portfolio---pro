@@ -3,21 +3,21 @@
     "project": "futuristcards",
     "kind": "desktop",
     "source": "https://futuristcards-web.onrender.com",
-    "recordedAt": "2026-12-06T16:15:18.635Z",
-    "duration": 12.5,
-    "speed": 1.8,
+    "recordedAt": "2026-12-06T16:23:06.443Z",
+    "duration": 11.03,
+    "speed": 1.56,
     "files": [
       {
         "file": "futuristcards-desktop.mp4",
-        "bytes": 432166
+        "bytes": 353767
       },
       {
         "file": "futuristcards-desktop.webm",
-        "bytes": 276981
+        "bytes": 281280
       },
       {
         "file": "futuristcards-desktop.webp",
-        "bytes": 40264
+        "bytes": 40496
       }
     ]
   },
@@ -25,21 +25,21 @@
     "project": "futuristcards",
     "kind": "mobile",
     "source": "https://futuristcards-web.onrender.com",
-    "recordedAt": "2026-12-06T16:15:34.069Z",
-    "duration": 8.8,
+    "recordedAt": "2026-12-06T16:23:22.751Z",
+    "duration": 8.77,
     "speed": 1,
     "files": [
       {
         "file": "futuristcards-mobile.mp4",
-        "bytes": 248747
+        "bytes": 249590
       },
       {
         "file": "futuristcards-mobile.webm",
-        "bytes": 149849
+        "bytes": 163688
       },
       {
         "file": "futuristcards-mobile.webp",
-        "bytes": 17094
+        "bytes": 16904
       }
     ]
   },
@@ -47,21 +47,21 @@
     "project": "flavors",
     "kind": "mobile",
     "source": "https://flavors-of-israel.onrender.com",
-    "recordedAt": "2026-12-06T16:16:49.339Z",
+    "recordedAt": "2026-12-06T16:24:29.146Z",
     "duration": 8.77,
     "speed": 1,
     "files": [
       {
         "file": "flavors-mobile.mp4",
-        "bytes": 525227
+        "bytes": 547516
       },
       {
         "file": "flavors-mobile.webm",
-        "bytes": 382556
+        "bytes": 370923
       },
       {
         "file": "flavors-mobile.webp",
-        "bytes": 28330
+        "bytes": 28064
       }
     ]
   },
@@ -69,21 +69,21 @@
     "project": "fitwell",
     "kind": "desktop",
     "source": "https://app-fitwell.onrender.com",
-    "recordedAt": "2026-12-06T16:17:54.809Z",
-    "duration": 11.03,
+    "recordedAt": "2026-12-06T16:25:14.713Z",
+    "duration": 11.07,
     "speed": 1.32,
     "files": [
       {
         "file": "fitwell-desktop.mp4",
-        "bytes": 1277635
+        "bytes": 1132217
       },
       {
         "file": "fitwell-desktop.webm",
-        "bytes": 658968
+        "bytes": 664567
       },
       {
         "file": "fitwell-desktop.webp",
-        "bytes": 55500
+        "bytes": 55318
       }
     ]
   },
@@ -91,21 +91,21 @@
     "project": "fitwell",
     "kind": "mobile",
     "source": "https://app-fitwell.onrender.com",
-    "recordedAt": "2026-12-06T16:18:17.517Z",
+    "recordedAt": "2026-12-06T16:25:38.882Z",
     "duration": 10.13,
     "speed": 1,
     "files": [
       {
         "file": "fitwell-mobile.mp4",
-        "bytes": 453003
+        "bytes": 457208
       },
       {
         "file": "fitwell-mobile.webm",
-        "bytes": 310076
+        "bytes": 300412
       },
       {
         "file": "fitwell-mobile.webp",
-        "bytes": 31266
+        "bytes": 31158
       }
     ]
   },
@@ -113,21 +113,21 @@
     "project": "opticglass",
     "kind": "desktop",
     "source": "https://opticglass-web.onrender.com",
-    "recordedAt": "2026-12-06T16:18:46.032Z",
-    "duration": 11,
+    "recordedAt": "2026-12-06T16:26:10.631Z",
+    "duration": 11.07,
     "speed": 1.05,
     "files": [
       {
         "file": "opticglass-desktop.mp4",
-        "bytes": 712974
+        "bytes": 657212
       },
       {
         "file": "opticglass-desktop.webm",
-        "bytes": 452909
+        "bytes": 430368
       },
       {
         "file": "opticglass-desktop.webp",
-        "bytes": 31948
+        "bytes": 31420
       }
     ]
   },
@@ -135,21 +135,21 @@
     "project": "opticglass",
     "kind": "mobile",
     "source": "https://opticglass-web.onrender.com",
-    "recordedAt": "2026-12-06T16:19:03.152Z",
+    "recordedAt": "2026-12-06T16:26:28.995Z",
     "duration": 9,
     "speed": 1,
     "files": [
       {
         "file": "opticglass-mobile.mp4",
-        "bytes": 387369
+        "bytes": 380062
       },
       {
         "file": "opticglass-mobile.webm",
-        "bytes": 255112
+        "bytes": 253609
       },
       {
         "file": "opticglass-mobile.webp",
-        "bytes": 19102
+        "bytes": 18902
       }
     ]
   },
@@ -157,21 +157,21 @@
     "project": "aureus",
     "kind": "desktop",
     "source": "https://aureus-market-intelligence.onrender.com",
-    "recordedAt": "2026-12-06T16:19:29.145Z",
-    "duration": 11,
-    "speed": 1.07,
+    "recordedAt": "2026-12-06T16:27:00.105Z",
+    "duration": 11.03,
+    "speed": 1.08,
     "files": [
       {
         "file": "aureus-desktop.mp4",
-        "bytes": 901205
+        "bytes": 792917
       },
       {
         "file": "aureus-desktop.webm",
-        "bytes": 785170
+        "bytes": 744920
       },
       {
         "file": "aureus-desktop.webp",
-        "bytes": 76354
+        "bytes": 76306
       }
     ]
   },
@@ -179,21 +179,21 @@
     "project": "aureus",
     "kind": "mobile",
     "source": "https://aureus-market-intelligence.onrender.com",
-    "recordedAt": "2026-12-06T16:19:43.807Z",
-    "duration": 8.77,
+    "recordedAt": "2026-12-06T16:27:16.617Z",
+    "duration": 8.8,
     "speed": 1,
     "files": [
       {
         "file": "aureus-mobile.mp4",
-        "bytes": 584358
+        "bytes": 599159
       },
       {
         "file": "aureus-mobile.webm",
-        "bytes": 466524
+        "bytes": 448684
       },
       {
         "file": "aureus-mobile.webp",
-        "bytes": 30496
+        "bytes": 30370
       }
     ]
   }
