@@ -1,0 +1,38 @@
+name: Live screenshots
+
+# Captures screenshots of the deployed projects and commits them to the
+# branch that triggered the run. Manual, or on changes to the capture script.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/real-screenshots]
+    paths: [scripts/capture-live.mjs, .github/workflows/screenshots.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright outside the project
+        run: |
+          mkdir -p /tmp/capture && cd /tmp/capture
+          npm init -y >/dev/null
+          npm install playwright@1.57.0
+          npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/scripts/capture-live.mjs" .
+      - name: Capture
+        run: cd /tmp/capture && node capture-live.mjs "$GITHUB_WORKSPACE/public/projects"
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/projects
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: refresh live screenshots [skip ci]"
+          git push
