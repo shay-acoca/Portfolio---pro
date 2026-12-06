@@ -168,7 +168,8 @@ function helpers(page, t0, kind) {
     },
     async type(locator, text) {
       await this.click(locator, { pause: 150 });
-      await locator.first().pressSequentially(text, { delay: 55 });
+      await locator.first().fill('');
+      await locator.first().pressSequentially(text, { delay: 45 });
       await page.waitForTimeout(350);
     },
     // Optional step: skipped (and logged) if the element is not there.
@@ -189,23 +190,18 @@ const DEMOS = [
     id: 'futuristcards',
     base: 'https://futuristcards-web.onrender.com',
     async desktop(page, h, base) {
+      // gallery → template → personalise → flip → public profile with QR code
       await h.goto(`${base}/explore`);
-      await h.pause(900);
-      await h.scroll(260);
-      await h.click(page.getByRole('group', { name: 'Templates' }).getByRole('button', { name: 'Graphite' }));
-      await h.pause(500);
-      await h.click(page.getByRole('link', { name: 'Studio', exact: true }), { pause: 900 });
-      await h.click(page.getByRole('tab', { name: 'Template' }));
-      await h.click(page.getByRole('tabpanel').getByRole('button', { name: /Prism/ }), { pause: 900 });
-      await h.click(page.getByRole('tab', { name: 'Identity' }));
+      await h.pause(800);
+      await h.click(page.getByRole('link', { name: 'Studio', exact: true }), { pause: 500 });
+      await h.click(page.getByRole('tab', { name: 'Template' }), { pause: 300 });
+      await h.click(page.getByRole('tabpanel').getByRole('button', { name: /Prism/ }), { pause: 700 });
+      await h.click(page.getByRole('tab', { name: 'Identity' }), { pause: 300 });
       await h.type(page.getByLabel('Full name'), 'Shay Acoca');
-      await h.type(page.getByLabel('Job title'), 'Full Stack Developer');
-      await h.click(page.getByRole('tab', { name: 'Style' }));
-      await h.maybe('accent', () => h.click(page.locator('[role=tabpanel] button[aria-label^="#"]').nth(2), { pause: 800 }));
-      await h.click(page.getByRole('button', { name: 'Flip card' }), { pause: 1600 });
+      await h.click(page.getByRole('button', { name: 'Flip card' }), { pause: 1400 });
       await h.goto(`${base}/c/maya-ronen`);
-      await h.pause(900);
-      await h.click(page.getByRole('button', { name: 'QR code' }), { pause: 1600 });
+      await h.pause(600);
+      await h.click(page.getByRole('button', { name: 'QR code' }), { pause: 1400 });
     },
     async mobile(page, h, base) {
       await h.goto(`${base}/c/maya-ronen`);
@@ -231,7 +227,7 @@ const DEMOS = [
       await h.pause(500);
       await h.goto(`${base}/restaurants?lng=en`);
       await h.pause(500);
-      const filters = page.locator('aside').first();
+      const filters = page.getByRole('complementary', { name: 'Filters' });
       await h.maybe('city', async () => {
         await h.hover(filters.locator('select').first(), 250);
         await filters.locator('select').first().selectOption({ label: 'Jerusalem' });
@@ -301,8 +297,9 @@ const DEMOS = [
       await h.scroll(560);
       await h.pause(400);
       await h.goto(`${base}/glasses`);
+      await visible(page, 'a[href^="/glasses/"]').first().waitFor({ timeout: 60000 });
       await h.pause(500);
-      await h.scroll(420);
+      await h.scroll(300);
       await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 900 });
       await h.maybe('colour', () =>
         h.click(page.getByText('Available Colors').locator('xpath=following-sibling::div//button').nth(1), { pause: 700 }),
@@ -317,7 +314,8 @@ const DEMOS = [
       await h.scroll(600);
       await h.pause(400);
       await h.goto(`${base}/glasses`);
-      await h.scroll(500);
+      await visible(page, 'a[href^="/glasses/"]').first().waitFor({ timeout: 60000 });
+      await h.scroll(380);
       await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 800 });
       await h.scroll(520);
       await h.click(page.getByRole('button', { name: /Add to Cart/i }), { pause: 1200 });
