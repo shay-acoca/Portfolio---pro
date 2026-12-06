@@ -8,6 +8,12 @@ const out = process.argv[2] || 'public/projects';
 mkdirSync(out, { recursive: true });
 
 const SHOTS = [
+  // Phone captures for the device mock-ups (390 x 844, 2x).
+  { name: 'futuristcards-mobile', url: 'https://futuristcards-web.onrender.com/', mobile: true },
+  { name: 'flavors-mobile', url: 'https://flavors-of-israel.onrender.com/?lng=en', mobile: true },
+  { name: 'fitwell-mobile', url: 'https://app-fitwell.onrender.com/en/', mobile: true },
+  { name: 'opticglass-mobile', url: 'https://opticglass-web.onrender.com/', mobile: true },
+  { name: 'bodyinstitut-mobile', url: 'https://bodyinstitut.onrender.com/', mobile: true },
   { name: 'fitwell-home', url: 'https://app-fitwell.onrender.com/en/' },
   { name: 'fitwell-dashboard', url: 'https://app-fitwell.onrender.com/en/', demo: true },
   { name: 'flavors-home', url: 'https://flavors-of-israel.onrender.com/?lng=en' },
@@ -25,7 +31,9 @@ const SHOTS = [
 const browser = await chromium.launch();
 let failures = 0;
 for (const shot of SHOTS) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const page = shot.mobile
+    ? await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+    : await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   try {
     // Free Render services can take up to a minute to wake up.
     await page.goto(shot.url, { waitUntil: 'networkidle', timeout: 120000 });
