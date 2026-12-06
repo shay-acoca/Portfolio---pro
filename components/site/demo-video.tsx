@@ -87,7 +87,7 @@ export function DemoVideo({ base, label, compact = false, className = "" }: { ba
         onClick={toggle}
         aria-label={playing ? t.work.pause : t.work.play}
         aria-pressed={playing}
-        className={`absolute bottom-2 end-2 grid ${compact ? "h-9 w-9" : "h-11 w-11"} place-items-center rounded-full bg-black/55 text-white/90 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
+        className={`absolute bottom-2 ${compact ? "end-2 h-9 w-9" : "start-2 h-11 w-11"} grid place-items-center rounded-full bg-black/55 text-white/90 ring-1 ring-white/15 backdrop-blur transition hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
       >
         {playing ? (
           <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
