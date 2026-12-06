@@ -49,7 +49,7 @@ export function Hero() {
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.7, ease }} className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
-            <p className="max-w-2xl text-2xl font-medium leading-snug tracking-tight text-porcelain md:text-[1.75rem]" lang="en">{t.hero.title}</p>
+            <p className="max-w-2xl text-2xl font-medium leading-snug tracking-tight text-porcelain md:text-[1.75rem]" lang="en" dir="ltr">{t.hero.title}</p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-titanium md:text-lg">{t.hero.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className="btn-primary">{t.hero.projects}</a>
