@@ -13,6 +13,7 @@ const SHOTS = [
   { name: 'flavors-home', url: 'https://flavors-of-israel.onrender.com/' },
   { name: 'flavors-restaurants', url: 'https://flavors-of-israel.onrender.com/restaurants' },
   { name: 'flavors-restaurant', url: 'https://flavors-of-israel.onrender.com/restaurants/machneyuda-jerusalem' },
+  { name: 'flavors-dishes', url: 'https://flavors-of-israel.onrender.com/dishes', fullPage: true },
   { name: 'opticglass-home', url: 'https://opticglass-web.onrender.com/' },
   { name: 'opticglass-glasses', url: 'https://opticglass-web.onrender.com/glasses' },
   { name: 'futuristcards-landing', url: 'https://futuristcards-web.onrender.com/' },
@@ -26,13 +27,16 @@ for (const shot of SHOTS) {
   try {
     // Free Render services can take up to a minute to wake up.
     await page.goto(shot.url, { waitUntil: 'networkidle', timeout: 120000 });
+    // Render shows its own "service waking up" page first, then reloads.
+    await page.waitForFunction(() => !/APPLICATION LOADING|SERVICE WAKING UP/i.test(document.body.innerText), null, { timeout: 180000 });
+    await page.waitForLoadState('networkidle');
     if (shot.demo) {
       await page.getByTestId('demo-button').click();
       await page.waitForURL(/dashboard/, { timeout: 90000 });
       await page.waitForLoadState('networkidle');
     }
     await page.waitForTimeout(3000);
-    await page.screenshot({ path: `${out}/${shot.name}.jpg`, type: 'jpeg', quality: 80 });
+    await page.screenshot({ path: `${out}/${shot.name}.jpg`, type: 'jpeg', quality: 80, fullPage: !!shot.fullPage });
     console.log(`saved ${shot.name} (${page.url()})`);
   } catch (error) {
     failures += 1;
