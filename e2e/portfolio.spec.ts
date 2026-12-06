@@ -118,3 +118,29 @@ test("screenshots for the docs", async ({ page }) => {
     await page.screenshot({ path: `${SHOTS}/case-futuristcards-${name}.jpg`, type: "jpeg", quality: 75 })
   }
 })
+
+test("content stays visible all the way down while scrolling (mobile and desktop)", async ({ page }) => {
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width: w, height: h })
+    await setLang(page, "en")
+    await page.goto("/")
+    await page.waitForLoadState("networkidle")
+    const total = await page.evaluate(() => document.documentElement.scrollHeight)
+    for (let y = 0; y < total; y += Math.round(h * 0.8)) {
+      await page.mouse.wheel(0, Math.round(h * 0.8))
+      await page.waitForTimeout(700)
+      const visible = await page.evaluate(() => {
+        const vh = window.innerHeight
+        return [...document.querySelectorAll("main h1, main h2, main h3, main p, main li, main img, footer p")].some((el) => {
+          const r = el.getBoundingClientRect()
+          if (r.bottom < 0 || r.top > vh || !r.height) return false
+          let n: Element | null = el
+          while (n) { if (Number(getComputedStyle(n).opacity) < 0.05) return false; n = n.parentElement }
+          return true
+        })
+      })
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/scroll-${w}-${y}.jpg`, type: "jpeg", quality: 50 })
+      expect(visible, `nothing visible at ${y}px (${w}px wide)`).toBe(true)
+    }
+  }
+})

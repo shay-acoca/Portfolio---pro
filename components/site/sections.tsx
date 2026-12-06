@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
 import { useT } from "./use-t"
 import { profile, journey, skills } from "@/content/site"
@@ -125,9 +126,10 @@ export function CV() {
         </Reveal>
         <Reveal delay={0.1}>
           <div className="glass overflow-hidden rounded-3xl p-2">
-            <object data={`${preferred.file}#view=FitH&toolbar=0`} type="application/pdf" className="aspect-[1/1.3] w-full rounded-2xl bg-white" aria-label={`CV ${preferred.label}`}>
-              <p className="p-6 text-titanium"><a className="underline" href={preferred.file}>{t.cv.open} — CV {preferred.label}</a></p>
-            </object>
+            <a href={preferred.file} target="_blank" rel="noreferrer" className="relative block aspect-[1/1.414] w-full overflow-hidden rounded-2xl bg-graphite" aria-label={`${t.cv.open} — CV ${preferred.label}`}>
+              {/* A picture of page 1, not an embedded PDF: embedded PDFs stay blank on iOS. */}
+              <Image src={preferred.preview} alt={`CV ${preferred.label}`} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover object-top" />
+            </a>
           </div>
         </Reveal>
       </div>
