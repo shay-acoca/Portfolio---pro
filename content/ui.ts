@@ -9,7 +9,7 @@ const en = {
     title: "Building digital experiences with precision, intelligence and purpose.",
     subtitle: "Full Stack Developer based in Jerusalem, creating modern, scalable and thoughtfully designed digital products.",
     projects: "Discover my projects", cv: "Download my CV", contact: "Contact me", github: "GitHub",
-    stats: [["5", "deployed applications"], ["4", "languages on this site"], ["0 ₪", "monthly hosting"]],
+    stats: [["5", "deployed applications"], ["4", "languages on this site"], ["100+", "automated tests"]],
   },
   about: {
     eyebrow: "01 · About", title: "A developer with a product eye.",
@@ -46,7 +46,7 @@ const fr: Dict = {
     title: "Building digital experiences with precision, intelligence and purpose.",
     subtitle: "Développeur Full Stack basé à Jérusalem : je crée des produits numériques modernes, évolutifs et soigneusement conçus.",
     projects: "Découvrir mes projets", cv: "Télécharger mon CV", contact: "Me contacter", github: "GitHub",
-    stats: [["5", "applications déployées"], ["4", "langues sur ce site"], ["0 ₪", "d'hébergement par mois"]],
+    stats: [["5", "applications déployées"], ["4", "langues sur ce site"], ["100+", "tests automatisés"]],
   },
   about: {
     eyebrow: "01 · À propos", title: "Un développeur avec un regard produit.",
@@ -81,7 +81,7 @@ const he: Dict = {
     title: "Building digital experiences with precision, intelligence and purpose.",
     subtitle: "מפתח Full Stack מירושלים, בונה מוצרים דיגיטליים מודרניים, סקיילביליים ומעוצבים בקפידה.",
     projects: "לפרויקטים שלי", cv: "להורדת קורות החיים", contact: "צרו קשר", github: "GitHub",
-    stats: [["5", "אפליקציות פרוסות"], ["4", "שפות באתר"], ["0 ₪", "אחסון בחודש"]],
+    stats: [["5", "אפליקציות פרוסות"], ["4", "שפות באתר"], ["100+", "בדיקות אוטומטיות"]],
   },
   about: {
     eyebrow: "01 · אודות", title: "מפתח עם חשיבה מוצרית.",
@@ -116,7 +116,7 @@ const ru: Dict = {
     title: "Building digital experiences with precision, intelligence and purpose.",
     subtitle: "Full Stack-разработчик из Иерусалима. Создаю современные, масштабируемые и продуманные цифровые продукты.",
     projects: "Мои проекты", cv: "Скачать резюме", contact: "Связаться", github: "GitHub",
-    stats: [["5", "развёрнутых приложений"], ["4", "языка на сайте"], ["0 ₪", "за хостинг в месяц"]],
+    stats: [["5", "развёрнутых приложений"], ["4", "языка на сайте"], ["100+", "автотестов"]],
   },
   about: {
     eyebrow: "01 · Обо мне", title: "Разработчик с продуктовым мышлением.",
