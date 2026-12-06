@@ -17,7 +17,7 @@ export function ProjectLinks({ p, withCase = true }: { p: CaseProject; withCase?
       <a href={demoHref(p)} target="_blank" rel="noreferrer" className="btn-primary">{t.work.live} ↗</a>
       {p.githubUrl
         ? <a href={p.githubUrl} target="_blank" rel="noreferrer" className="btn-ghost">{t.work.code} ↗</a>
-        : <span className="btn cursor-default border border-white/10 text-titanium">{t.work.private}</span>}
+        : <a href={`mailto:shayacoca20@gmail.com?subject=${encodeURIComponent(`Source code request: ${p.name}`)}`} className="btn-ghost">{t.work.private} ✉</a>}
       {withCase && <Link href={`/projects/${p.slug}`} className="btn-ghost">{t.work.caseStudy} →</Link>}
     </div>
   )
