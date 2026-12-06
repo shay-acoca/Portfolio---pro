@@ -37,4 +37,4 @@ jobs:
           git add docs/screenshots docs/lighthouse.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "docs: screenshots and Lighthouse summary [skip ci]"
-          git pull --rebase origin "$GITHUB_REF_NAME" && git push
+          git pull --rebase origin "$GITHUB_REF_NAME" && git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

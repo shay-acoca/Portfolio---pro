@@ -3,7 +3,7 @@ import { mkdirSync } from "node:fs"
 
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]
 const LANGS = ["en", "fr", "he", "ru"] as const
-const PAGES = ["/", "/projects/futuristcards", "/projects/flavors-of-israel", "/projects/fitwell", "/projects/opticglass", "/projects/body-institut", "/resume"]
+const PAGES = ["/", "/projects/futuristcards", "/projects/flavors-of-israel", "/projects/fitwell", "/projects/opticglass", "/projects/aureus", "/resume"]
 const SHOTS = process.env.SHOTS_DIR
 
 async function setLang(page: Page, lang: string) {
@@ -72,7 +72,7 @@ test("navigation, CV and contact work", async ({ page, request }) => {
   }
   await expect(page.locator('a[href^="mailto:shayacoca20@gmail.com"]')).toHaveCount(1)
   await expect(page.locator('a[href="#projects"]').first()).toBeVisible()
-  for (const slug of ["futuristcards", "flavors-of-israel", "fitwell", "opticglass", "body-institut"]) {
+  for (const slug of ["futuristcards", "flavors-of-israel", "fitwell", "opticglass", "aureus"]) {
     await expect(page.locator(`a[href="/projects/${slug}"]`)).toHaveCount(1)
   }
   const internal = await page.evaluate(() => [...new Set([...document.querySelectorAll("a[href^='/']")].map((a) => (a as HTMLAnchorElement).getAttribute("href")!))])
@@ -131,7 +131,7 @@ test("content stays visible all the way down while scrolling (mobile and desktop
       await page.waitForTimeout(700)
       const visible = await page.evaluate(() => {
         const vh = window.innerHeight
-        return [...document.querySelectorAll("main h1, main h2, main h3, main p, main li, main img, footer p")].some((el) => {
+        return [...document.querySelectorAll("main h1, main h2, main h3, main p, main li, main img, main video, footer p")].some((el) => {
           const r = el.getBoundingClientRect()
           if (r.bottom < 0 || r.top > vh || !r.height) return false
           let n: Element | null = el
@@ -143,4 +143,37 @@ test("content stays visible all the way down while scrolling (mobile and desktop
       expect(visible, `nothing visible at ${y}px (${w}px wide)`).toBe(true)
     }
   }
+})
+
+test.describe("demo videos", () => {
+  test("load only near the viewport, play when visible and can be paused", async ({ page }) => {
+    await setLang(page, "en")
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto("/")
+    const sources = page.locator("#projects video source")
+    await expect(sources).toHaveCount(0)
+    const scene = page.locator("#projects article").first()
+    await scene.scrollIntoViewIfNeeded()
+    const video = scene.locator("video").first()
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0), { timeout: 20000 }).toBe(true)
+    expect(await video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toMatch(/\/videos\/.+\.(webm|mp4)$/)
+    // Videos further down the page are still not loaded.
+    const total = await page.locator("#projects video").count()
+    expect(await sources.count()).toBeLessThan(total * 2)
+    await scene.getByRole("button", { name: "Pause the demo video" }).first().click()
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
+  })
+
+  test.describe("with reduced motion", () => {
+    test.use({ reducedMotion: "reduce" })
+    test("do not start on their own", async ({ page }) => {
+      await setLang(page, "en")
+      await page.goto("/")
+      const scene = page.locator("#projects article").first()
+      await scene.scrollIntoViewIfNeeded()
+      await page.waitForTimeout(2500)
+      expect(await scene.locator("video").first().evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
+      await expect(scene.getByRole("button", { name: "Play the demo video" }).first()).toBeVisible()
+    })
+  })
 })

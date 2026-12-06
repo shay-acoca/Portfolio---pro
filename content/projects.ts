@@ -10,6 +10,7 @@ export type CaseProject = {
   theme: { from: string; to: string; accent: string; ink: "light" | "dark" }
   liveUrl: string
   launch?: string // waiting screen for free servers that sleep
+  video?: string // base name of the recorded demo in /public/videos (desktop + mobile)
   githubUrl: string // empty for a private client repository
   stack: string[]
   shots: Shot[]
@@ -36,6 +37,7 @@ export const projects: CaseProject[] = [
     theme: { from: "#0E1116", to: "#1F2A37", accent: "#8FB3FF", ink: "light" },
     liveUrl: "https://futuristcards-web.onrender.com",
     githubUrl: "https://github.com/shay-acoca/FuturistCards",
+    video: "futuristcards",
     stack: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "Zustand", "Node.js", "Express", "MongoDB", "JWT", "Playwright"],
     shots: [
       { src: "/projects/futuristcards-landing.jpg", device: "desktop", alt: alt("FuturistCards landing page with floating 3D cards", "Page d'accueil de FuturistCards avec des cartes 3D flottantes", "דף הבית של FuturistCards עם כרטיסים תלת־ממדיים", "Главная страница FuturistCards с парящими 3D-карточками") },
@@ -91,6 +93,7 @@ export const projects: CaseProject[] = [
     theme: { from: "#1B1410", to: "#392920", accent: "#D4BE96", ink: "light" },
     liveUrl: "https://flavors-of-israel.onrender.com",
     githubUrl: "https://github.com/shay-acoca/restaurant_app",
+    video: "flavors",
     stack: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "Leaflet", "Node.js", "Express", "MongoDB", "OpenStreetMap", "Playwright"],
     shots: [
       { src: "/projects/flavors-home.jpg", device: "desktop", alt: alt("Flavors of Israel home with the Flavors AI search", "Accueil de Flavors of Israel avec la recherche Flavors AI", "דף הבית של Flavors of Israel עם חיפוש Flavors AI", "Главная Flavors of Israel с поиском Flavors AI") },
@@ -148,6 +151,7 @@ export const projects: CaseProject[] = [
     liveUrl: "https://app-fitwell.onrender.com",
     launch: "fitwell",
     githubUrl: "https://github.com/shay-acoca/App-Fitwell",
+    video: "fitwell",
     stack: ["Python", "Django 4.2", "Django REST Framework", "SimpleJWT", "PostgreSQL", "Neon", "Tailwind CSS", "GitHub Actions"],
     shots: [
       { src: "/projects/fitwell-home.jpg", device: "desktop", alt: alt("FitWell home page", "Page d'accueil de FitWell", "דף הבית של FitWell", "Главная страница FitWell") },
@@ -190,6 +194,7 @@ export const projects: CaseProject[] = [
     theme: { from: "#0A0A0A", to: "#1C1A14", accent: "#D4AF37", ink: "light" },
     liveUrl: "https://opticglass-web.onrender.com",
     githubUrl: "https://github.com/shay-acoca/OpticGlass",
+    video: "opticglass",
     stack: ["React 18", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Mongoose"],
     shots: [
       { src: "/projects/opticglass-home.jpg", device: "desktop", alt: alt("OpticGlass home with the spring collection", "Accueil OpticGlass avec la collection de printemps", "דף הבית של OpticGlass עם קולקציית האביב", "Главная OpticGlass с весенней коллекцией") },
@@ -220,39 +225,58 @@ export const projects: CaseProject[] = [
     ai: alt("2026 fixes were made with an AI coding assistant and reviewed by me.", "Les correctifs de 2026 ont été faits avec un assistant de code IA et relus par moi.", "התיקונים של 2026 נעשו בעזרת עוזר קוד AI ונבדקו על ידי.", "Исправления 2026 года сделаны с ИИ-ассистентом и проверены мной."),
   },
   {
-    slug: "body-institut",
-    name: "Body Institut",
+    slug: "aureus",
+    name: "Aureus",
     year: "2026",
-    theme: { from: "#F7F2EA", to: "#E9DCC6", accent: "#9C7B4C", ink: "dark" },
-    liveUrl: "https://bodyinstitut.onrender.com",
-    launch: "bodyinstitut",
-    githubUrl: "",
-    stack: ["Next.js 14", "TypeScript", "Tailwind CSS"],
+    theme: { from: "#0B0C0E", to: "#1C1914", accent: "#C9A962", ink: "light" },
+    liveUrl: "https://aureus-market-intelligence.onrender.com",
+    githubUrl: "https://github.com/shay-acoca/aureus-market-intelligence",
+    video: "aureus",
+    stack: ["React 19", "TypeScript", "Vite", "Lightweight Charts", "Vitest", "Pine Script v6"],
     shots: [
-      { src: "/projects/bodyinstitut-home.jpg", device: "desktop", alt: alt("Body Institut home with the institute's own photo", "Accueil de Body Institut avec la photo de l'institut", "דף הבית של Body Institut עם צילום המכון", "Главная Body Institut с фотографией института") },
-      { src: "/projects/bodyinstitut-services.jpg", device: "desktop", alt: alt("Treatments section", "Section des soins", "אזור הטיפולים", "Раздел процедур") },
-      { src: "/projects/bodyinstitut-mobile.jpg", device: "mobile", alt: alt("Mobile view", "Vue mobile", "תצוגת נייד", "Мобильная версия") },
+      { src: "/projects/aureus-chart.jpg", device: "desktop", alt: alt("Aureus XAUUSD chart with EMA 20/50, structure breaks, levels and the ATR pane", "Graphique XAUUSD d'Aureus avec EMA 20/50, cassures de structure, niveaux et ATR", "גרף XAUUSD של Aureus עם EMA 20/50, שבירות מבנה, רמות ו-ATR", "График XAUUSD в Aureus с EMA 20/50, сломами структуры, уровнями и ATR") },
+      { src: "/projects/aureus-event.jpg", device: "desktop", alt: alt("A scenario release selected in the economic calendar, with swing labels", "Une annonce du scénario sélectionnée dans le calendrier économique, avec les swings", "הודעה כלכלית מהתרחיש שנבחרה בלוח, עם תוויות הסווינגים", "Выбранная публикация сценария в экономическом календаре с метками свингов") },
+      { src: "/projects/aureus-mobile.jpg", device: "mobile", alt: alt("Mobile view", "Vue mobile", "תצוגת נייד", "Мобильная версия") },
     ],
-    tagline: alt("A demonstration site for a beauty institute.", "Un site de démonstration pour un institut de beauté.", "אתר הדגמה למכון יופי.", "Демонстрационный сайт для института красоты."),
-    summary: alt("A commercial demonstration for a slimming and body-care institute in Paris, built with its own photos: treatments, a call-back request and an admin area.", "Une démonstration commerciale pour un institut minceur et soins du corps à Paris, construite avec ses propres photos : soins, demande de rappel et espace d'administration.", "הדגמה מסחרית למכון הרזיה וטיפוח בפריז, עם הצילומים של המכון: טיפולים, בקשת חזרה ואזור ניהול.", "Коммерческая демонстрация для института коррекции фигуры в Париже на его собственных фото: процедуры, заявка на звонок и админка."),
-    context: alt("A demonstration prepared to present to the institute's owner. It is not a delivered client contract.", "Une démonstration préparée pour la présenter à la propriétaire de l'institut. Ce n'est pas un contrat client livré.", "הדגמה שהוכנה כדי להציג לבעלת המכון. זה לא פרויקט לקוח שנמסר.", "Демонстрация, подготовленная для владелицы института. Это не выполненный заказ."),
-    problem: alt("Showing what a premium site could do for a local institute, with its real visual identity.", "Montrer ce qu'un site premium peut apporter à un institut local, avec sa vraie identité visuelle.", "להראות מה אתר פרימיום יכול לתת למכון מקומי, עם הזהות החזותית האמיתית שלו.", "Показать, что премиальный сайт может дать местному институту с его настоящим стилем."),
-    solution: alt("A focused Next.js landing page around the institute's photos and treatments, with a call-back form and an admin area.", "Une landing page Next.js centrée sur les photos et les soins de l'institut, avec formulaire de rappel et espace d'administration.", "דף נחיתה ממוקד ב-Next.js סביב הצילומים והטיפולים של המכון, עם טופס חזרה ואזור ניהול.", "Лендинг на Next.js вокруг фотографий и процедур института, с формой обратного звонка и админкой."),
+    tagline: alt("Reading a gold chart, rule by rule.", "Lire un graphique de l'or, règle par règle.", "לקרוא גרף זהב, כלל אחר כלל.", "Читать график золота — правило за правилом."),
+    summary: alt(
+      "An educational XAUUSD dashboard: candlesticks, EMA 20/50, ATR, swing points, BOS and CHoCH, support and resistance, and a scenario economic calendar. Synthetic data, no trading.",
+      "Un tableau de bord pédagogique sur XAUUSD : chandeliers, EMA 20/50, ATR, sommets et creux, BOS et CHoCH, supports et résistances, et un calendrier économique de scénario. Données synthétiques, aucun trading.",
+      "לוח לימודי ל-XAUUSD: נרות, ‏EMA 20/50, ‏ATR, נקודות סווינג, ‏BOS ו-CHoCH, תמיכה והתנגדות ולוח כלכלי של תרחיש. נתונים סינתטיים, בלי מסחר.",
+      "Учебная панель по XAUUSD: свечи, EMA 20/50, ATR, свинги, BOS и CHoCH, поддержка и сопротивление, экономический календарь сценария. Синтетические данные, без торговли."),
+    context: alt(
+      "A personal project from 2026, to work on time series and financial charts with logic that is tested bar by bar.",
+      "Un projet personnel de 2026, pour travailler sur des séries temporelles et des graphiques financiers avec une logique testée bougie par bougie.",
+      "פרויקט אישי מ-2026, לעבודה עם סדרות זמן וגרפים פיננסיים עם לוגיקה שנבדקת נר אחר נר.",
+      "Личный проект 2026 года: временные ряды и финансовые графики с логикой, проверенной свеча за свечой."),
+    problem: alt(
+      "Chart-reading rules such as swings and breaks of structure are often explained loosely and drawn after the fact. I wanted them precise, testable and free of hindsight.",
+      "Les règles de lecture d'un graphique, comme les swings et les cassures de structure, sont souvent expliquées de façon floue et tracées après coup. Je les voulais précises, testables et sans biais rétrospectif.",
+      "כללי קריאת גרף כמו סווינגים ושבירות מבנה מוסברים לעתים קרובות באופן מעורפל ומשורטטים בדיעבד. רציתי אותם מדויקים, בדיקים וללא ראייה לאחור.",
+      "Правила чтения графика — свинги, сломы структуры — часто объясняют расплывчато и рисуют задним числом. Я хотел сделать их точными, проверяемыми и без заглядывания в будущее."),
+    solution: alt(
+      "Pure TypeScript functions for each indicator, a replay mode that recomputes everything on the bars shown so far, and the same rules as an original Pine Script v6 indicator.",
+      "Des fonctions TypeScript pures pour chaque indicateur, un mode replay qui recalcule tout sur les bougies déjà affichées, et les mêmes règles dans un indicateur Pine Script v6 original.",
+      "פונקציות TypeScript טהורות לכל אינדיקטור, מצב Replay שמחשב הכול מחדש על הנרות שהוצגו עד כה, ואותם כללים באינדיקטור Pine Script v6 מקורי.",
+      "Чистые функции TypeScript для каждого индикатора, режим повтора, пересчитывающий всё по уже показанным свечам, и те же правила в оригинальном индикаторе Pine Script v6."),
     features: [
-      alt("Treatments: radiofrequency, cryolipolysis, wood therapy", "Soins : radiofréquence, cryolipolyse, madérothérapie", "טיפולים: רדיו־פרקוונסי, קריוליפוליזה, עיסוי בעץ", "Процедуры: радиочастотный лифтинг, криолиполиз, вуд-терапия"),
-      alt("Call-back request form", "Formulaire de demande de rappel", "טופס בקשה לחזרה", "Форма заявки на звонок"),
-      alt("Admin area behind authentication", "Espace d'administration protégé", "אזור ניהול מוגן", "Защищённая админка"),
-      alt("Mobile-first layout", "Mise en page pensée d'abord pour le mobile", "עיצוב שמתחיל מהנייד", "Вёрстка mobile-first"),
+      alt("EMA 20/50, ATR 14 pane and volatility percentile", "EMA 20/50, panneau ATR 14 et percentile de volatilité", "‏EMA 20/50, חלונית ATR 14 ואחוזון תנודתיות", "EMA 20/50, панель ATR 14 и перцентиль волатильности"),
+      alt("Swings (HH/LH/HL/LL), BOS and CHoCH, support and resistance", "Swings (HH/LH/HL/LL), BOS et CHoCH, supports et résistances", "סווינגים (HH/LH/HL/LL), ‏BOS ו-CHoCH, תמיכה והתנגדות", "Свинги (HH/LH/HL/LL), BOS и CHoCH, поддержка и сопротивление"),
+      alt("Scenario economic calendar, reaction measured against ATR", "Calendrier économique de scénario, réaction mesurée par rapport à l'ATR", "לוח כלכלי של תרחיש, תגובה שנמדדת מול ה-ATR", "Экономический календарь сценария, реакция в долях ATR"),
+      alt("Bar-by-bar replay and a plain-language market read", "Replay bougie par bougie et lecture du marché en langage simple", "‏Replay נר אחר נר וקריאת שוק בשפה פשוטה", "Повтор по свечам и описание рынка простым языком"),
+      alt("Original Pine Script v6 indicator", "Indicateur Pine Script v6 original", "אינדיקטור Pine Script v6 מקורי", "Оригинальный индикатор на Pine Script v6"),
     ],
     architecture: [
-      { label: "Next.js 14", detail: alt("App Router, TypeScript, Tailwind CSS", "App Router, TypeScript, Tailwind CSS", "App Router, ‏TypeScript, ‏Tailwind CSS", "App Router, TypeScript, Tailwind CSS") },
-      { label: "Render", detail: alt("Free web service with a waiting screen in this portfolio", "Service web gratuit, avec écran d'attente dans ce portfolio", "שירות ווב חינמי עם מסך המתנה בתיק העבודות", "Бесплатный веб-сервис с экраном ожидания в портфолио") },
+      { label: "React 19 + Vite", detail: alt("Static site on Render; everything is computed in the browser", "Site statique sur Render ; tout est calculé dans le navigateur", "אתר סטטי ב-Render; כל החישובים בדפדפן", "Статический сайт на Render; все расчёты в браузере") },
+      { label: "TypeScript logic", detail: alt("Pure functions: ema, atr, pivots, marketStructure, keyLevels", "Fonctions pures : ema, atr, pivots, marketStructure, keyLevels", "פונקציות טהורות: ema, atr, pivots, marketStructure, keyLevels", "Чистые функции: ema, atr, pivots, marketStructure, keyLevels") },
+      { label: "Lightweight Charts 5", detail: alt("Candles, line series, ATR pane, markers and price lines", "Chandeliers, séries de lignes, panneau ATR, marqueurs et lignes de prix", "נרות, סדרות קו, חלונית ATR, סמנים וקווי מחיר", "Свечи, линии, панель ATR, маркеры и ценовые линии") },
     ],
     challenges: [
-      alt("Respecting the institute: original photos only, no invented testimonials or before/after results.", "Respecter l'institut : uniquement ses photos, aucun faux témoignage ni résultat avant/après.", "כבוד למכון: רק הצילומים המקוריים, בלי המלצות או תוצאות לפני/אחרי מומצאות.", "Уважение к институту: только оригинальные фото, без выдуманных отзывов и «до/после»."),
+      alt("No hindsight: a swing only exists 3 bars after it forms, and a test checks that a replay gives the same history.", "Pas de biais rétrospectif : un swing n'existe que 3 bougies après sa formation, et un test vérifie que le replay donne la même histoire.", "בלי ראייה לאחור: סווינג קיים רק 3 נרות אחרי שנוצר, ובדיקה מוודאת שה-Replay נותן את אותה היסטוריה.", "Без заглядывания вперёд: свинг появляется только через 3 свечи, а тест проверяет, что повтор даёт ту же историю."),
+      alt("Believable synthetic data: a seeded random walk with trend segments and extra volatility after releases.", "Des données synthétiques crédibles : une marche aléatoire à graine fixe, avec des phases de tendance et plus de volatilité après les annonces.", "נתונים סינתטיים אמינים: הילוך מקרי עם זרע קבוע, קטעי מגמה ותנודתיות גבוהה יותר אחרי הודעות.", "Правдоподобные синтетические данные: случайное блуждание с фиксированным зерном, трендовыми участками и ростом волатильности после публикаций."),
     ],
-    quality: alt("Checked live: page and the four original photos load.", "Vérifié en ligne : la page et les quatre photos originales se chargent.", "נבדק באתר החי: הדף וארבעת הצילומים המקוריים נטענים.", "Проверено вживую: страница и четыре оригинальных фото загружаются."),
-    limits: alt("Booking is not connected to a real calendar. The code is private.", "La réservation n'est pas reliée à un vrai agenda. Le code est privé.", "ההזמנה לא מחוברת ליומן אמיתי. הקוד פרטי.", "Бронирование не подключено к реальному календарю. Код закрыт."),
-    ai: alt("Built with AI-assisted development.", "Réalisé avec un développement assisté par IA.", "נבנה בפיתוח בסיוע AI.", "Создано с помощью ИИ."),
+    quality: alt("16 unit tests, type-check and build in CI; layout checked from 320 to 2560 px.", "16 tests unitaires, vérification des types et build en CI ; mise en page vérifiée de 320 à 2560 px.", "‏16 בדיקות יחידה, בדיקת טיפוסים ובנייה ב-CI; הפריסה נבדקה מ-320 עד 2560 פיקסלים.", "16 модульных тестов, проверка типов и сборка в CI; вёрстка проверена от 320 до 2560 px."),
+    limits: alt("Synthetic prices and scenario releases, not real market data. No broker, no orders, no signals.", "Prix synthétiques et annonces de scénario, pas de vraies données de marché. Aucun broker, aucun ordre, aucun signal.", "מחירים סינתטיים והודעות של תרחיש, לא נתוני שוק אמיתיים. בלי ברוקר, בלי פקודות, בלי איתותים.", "Синтетические цены и публикации сценария, а не реальные рыночные данные. Без брокера, ордеров и сигналов."),
+    ai: alt("Built with an AI coding assistant; I chose the rules and reviewed the logic and the tests.", "Réalisé avec un assistant de code IA ; j'ai choisi les règles et relu la logique et les tests.", "נבנה בעזרת עוזר קוד AI; אני בחרתי את הכללים ובדקתי את הלוגיקה והבדיקות.", "Сделано с ИИ-ассистентом; правила выбирал я и проверял логику и тесты."),
   },
 ]

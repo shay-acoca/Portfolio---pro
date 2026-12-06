@@ -13,7 +13,7 @@ const SHOTS = [
   { name: 'flavors-mobile', url: 'https://flavors-of-israel.onrender.com/?lng=en', mobile: true },
   { name: 'fitwell-mobile', url: 'https://app-fitwell.onrender.com/en/', mobile: true },
   { name: 'opticglass-mobile', url: 'https://opticglass-web.onrender.com/', mobile: true },
-  { name: 'bodyinstitut-mobile', url: 'https://bodyinstitut.onrender.com/', mobile: true },
+  { name: 'aureus-mobile', url: 'https://aureus-market-intelligence.onrender.com/', mobile: true },
   { name: 'fitwell-home', url: 'https://app-fitwell.onrender.com/en/' },
   { name: 'fitwell-dashboard', url: 'https://app-fitwell.onrender.com/en/', demo: true },
   { name: 'flavors-home', url: 'https://flavors-of-israel.onrender.com/?lng=en' },
@@ -22,8 +22,7 @@ const SHOTS = [
   { name: 'flavors-dishes', url: 'https://flavors-of-israel.onrender.com/assistant?lng=en&q=Kosher%20restaurant%20in%20Jerusalem%20for%202%2C%20400%20shekels' },
   { name: 'opticglass-home', url: 'https://opticglass-web.onrender.com/' },
   { name: 'opticglass-glasses', url: 'https://opticglass-web.onrender.com/glasses' },
-  { name: 'bodyinstitut-home', url: 'https://bodyinstitut.onrender.com/' },
-  { name: 'bodyinstitut-services', url: 'https://bodyinstitut.onrender.com/', scrollY: 760 },
+  { name: 'aureus-chart', url: 'https://aureus-market-intelligence.onrender.com/' },
   { name: 'futuristcards-landing', url: 'https://futuristcards-web.onrender.com/' },
   { name: 'futuristcards-studio', url: 'https://futuristcards-web.onrender.com/studio' },
 ];
