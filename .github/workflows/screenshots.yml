@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p /tmp/capture && cd /tmp/capture
           npm init -y >/dev/null
-          npm install playwright@1.57.0
+          npm install playwright@1.65.2
           npx playwright install --with-deps chromium
           cp "$GITHUB_WORKSPACE/scripts/capture-live.mjs" .
       - name: Capture
