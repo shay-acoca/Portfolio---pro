@@ -35,4 +35,6 @@ jobs:
           git add public/projects
           git diff --cached --quiet && exit 0
           git commit -m "chore: refresh live screenshots [skip ci]"
-          git push
+          # Another workflow (demo videos) may have pushed to the branch meanwhile.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
