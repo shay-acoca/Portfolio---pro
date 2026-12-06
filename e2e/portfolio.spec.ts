@@ -70,7 +70,8 @@ test("navigation, CV and contact work", async ({ page, request }) => {
     expect(res.status()).toBe(200)
     expect(res.headers()["content-type"]).toContain("pdf")
   }
-  await expect(page.locator('a[href^="mailto:shayacoca20@gmail.com"]')).toHaveCount(1)
+  await expect(page.locator('a[href="mailto:shayacoca20@gmail.com"]')).toHaveCount(1)
+  await expect(page.locator('a[href^="mailto:shayacoca20@gmail.com?subject="]')).toHaveCount(1) // Aureus: source code on request
   await expect(page.locator('a[href="#projects"]').first()).toBeVisible()
   for (const slug of ["futuristcards", "flavors-of-israel", "fitwell", "opticglass", "aureus"]) {
     await expect(page.locator(`a[href="/projects/${slug}"]`)).toHaveCount(1)
