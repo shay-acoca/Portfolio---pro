@@ -1,0 +1,258 @@
+// Projects shown on the home page and in the case studies. Facts only: every
+// figure below was checked on the deployed app or its repository (Dec 2026).
+import type { L10n } from "./site"
+
+export type Shot = { src: string; alt: L10n; device: "desktop" | "mobile" }
+export type CaseProject = {
+  slug: string
+  name: string
+  year: string
+  theme: { from: string; to: string; accent: string; ink: "light" | "dark" }
+  liveUrl: string
+  launch?: string // waiting screen for free servers that sleep
+  githubUrl: string // empty for a private client repository
+  stack: string[]
+  shots: Shot[]
+  tagline: L10n
+  summary: L10n
+  context: L10n
+  problem: L10n
+  solution: L10n
+  features: L10n[]
+  architecture: { label: string; detail: L10n }[]
+  challenges: L10n[]
+  quality: L10n
+  limits: L10n
+  ai: L10n
+}
+
+const alt = (en: string, fr: string, he: string, ru: string): L10n => ({ en, fr, he, ru })
+
+export const projects: CaseProject[] = [
+  {
+    slug: "futuristcards",
+    name: "FuturistCards",
+    year: "2024 → 2026",
+    theme: { from: "#0E1116", to: "#1F2A37", accent: "#8FB3FF", ink: "light" },
+    liveUrl: "https://futuristcards-web.onrender.com",
+    githubUrl: "https://github.com/shay-acoca/FuturistCards",
+    stack: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "Zustand", "Node.js", "Express", "MongoDB", "JWT", "Playwright"],
+    shots: [
+      { src: "/projects/futuristcards-landing.jpg", device: "desktop", alt: alt("FuturistCards landing page with floating 3D cards", "Page d'accueil de FuturistCards avec des cartes 3D flottantes", "דף הבית של FuturistCards עם כרטיסים תלת־ממדיים", "Главная страница FuturistCards с парящими 3D-карточками") },
+      { src: "/projects/futuristcards-studio.jpg", device: "desktop", alt: alt("The card studio with six templates", "Le studio de cartes et ses six modèles", "סטודיו הכרטיסים עם שש תבניות", "Студия карточек с шестью шаблонами") },
+      { src: "/projects/futuristcards-public-card.jpg", device: "desktop", alt: alt("A published card with QR code and contact export", "Une carte publiée avec QR code et export du contact", "כרטיס מפורסם עם קוד QR וייצוא איש קשר", "Опубликованная карточка с QR-кодом и экспортом контакта") },
+      { src: "/projects/futuristcards-mobile.jpg", device: "mobile", alt: alt("Mobile view", "Vue mobile", "תצוגת נייד", "Мобильная версия") },
+    ],
+    tagline: alt("Digital business cards that float off the screen.", "Des cartes de visite numériques qui sortent de l'écran.", "כרטיסי ביקור דיגיטליים שמרחפים מעל המסך.", "Цифровые визитки, которые словно парят над экраном."),
+    summary: alt(
+      "A full-stack SaaS to design a 3D business card in a live studio, publish it as a mini-site, share it by link or QR code and let people save the contact in one tap.",
+      "Un SaaS full stack pour créer une carte de visite 3D dans un studio en direct, la publier en mini-site, la partager par lien ou QR code et permettre d'enregistrer le contact en un geste.",
+      "SaaS מלא לעיצוב כרטיס ביקור תלת־ממדי בסטודיו חי, פרסומו כמיני־אתר, שיתוף בקישור או בקוד QR ושמירת איש הקשר בלחיצה אחת.",
+      "Full-stack SaaS: 3D-визитка в живой студии, публикация как мини-сайта, ссылка или QR-код и сохранение контакта в одно касание."),
+    context: alt(
+      "Started as a HackerU project (cards with accounts, roles and favourites), then rebuilt from the ground up in 2026 as version 2.",
+      "Né comme projet HackerU (cartes avec comptes, rôles et favoris), puis entièrement reconstruit en 2026 en version 2.",
+      "התחיל כפרויקט ב-HackerU (כרטיסים עם חשבונות, הרשאות ומועדפים) ונבנה מחדש מהיסוד ב-2026 כגרסה 2.",
+      "Начинался как проект HackerU (карточки с аккаунтами, ролями и избранным) и в 2026 году был полностью переписан как версия 2."),
+    problem: alt(
+      "Paper cards get lost and most digital cards look like forms. The app also had to stay usable on free hosting, where the API sleeps.",
+      "Les cartes papier se perdent et la plupart des cartes numériques ressemblent à des formulaires. L'app devait aussi rester utilisable sur un hébergement gratuit où l'API se met en veille.",
+      "כרטיסי נייר הולכים לאיבוד ורוב הכרטיסים הדיגיטליים נראים כמו טפסים. בנוסף, האפליקציה הייתה צריכה לעבוד באחסון חינמי שבו ה-API נרדם.",
+      "Бумажные визитки теряются, а цифровые похожи на анкеты. К тому же приложение должно работать на бесплатном хостинге, где API засыпает."),
+    solution: alt(
+      "A studio with live preview and container-query card faces, a hardened Express API, and private demo sandboxes that expire after 24 hours. When the database is down, drafts fall back to the device.",
+      "Un studio avec aperçu en direct et faces de carte en container queries, une API Express sécurisée, et des bacs à sable de démo privés qui expirent après 24 heures. Si la base est indisponible, les brouillons restent sur l'appareil.",
+      "סטודיו עם תצוגה חיה וכרטיסים מבוססי container queries, ‏API מאובטח ב-Express וארגזי חול פרטיים לדמו שנמחקים אחרי 24 שעות. כשמסד הנתונים לא זמין, הטיוטות נשמרות במכשיר.",
+      "Студия с живым превью и карточками на container queries, защищённый API на Express и приватные демо-песочницы, удаляемые через 24 часа. Если база недоступна, черновики остаются на устройстве."),
+    features: [
+      alt("Live studio: 6 templates, identity, contact, style", "Studio en direct : 6 modèles, identité, contact, style", "סטודיו חי: 6 תבניות, זהות, פרטי קשר, עיצוב", "Живая студия: 6 шаблонов, профиль, контакты, стиль"),
+      alt("Public card page, QR code, vCard and image export", "Page publique, QR code, vCard et export en image", "דף כרטיס ציבורי, קוד QR, ‏vCard וייצוא לתמונה", "Публичная страница, QR-код, vCard и экспорт в изображение"),
+      alt("Accounts with JWT, dashboard of my cards", "Comptes avec JWT, tableau de bord de mes cartes", "חשבונות עם JWT ולוח בקרה של הכרטיסים שלי", "Аккаунты с JWT и панель моих карточек"),
+      alt("One-click demo, no sign-up, deleted after 24 h", "Démo en un clic, sans inscription, supprimée après 24 h", "דמו בלחיצה אחת, בלי הרשמה, נמחק אחרי 24 שעות", "Демо в один клик без регистрации, удаляется через 24 ч"),
+      alt("English, French and Hebrew with RTL", "Anglais, français et hébreu avec RTL", "אנגלית, צרפתית ועברית עם RTL", "Английский, французский и иврит с RTL"),
+    ],
+    architecture: [
+      { label: "React 19 + Vite", detail: alt("Static site on Render; Zustand stores; studio and public card", "Site statique sur Render ; stores Zustand ; studio et carte publique", "אתר סטטי ב-Render; ‏Zustand; סטודיו וכרטיס ציבורי", "Статический сайт на Render; Zustand; студия и публичная карточка") },
+      { label: "Express API", detail: alt("Joi validation, JWT HS256, Helmet, rate limits, operator sanitising", "Validation Joi, JWT HS256, Helmet, limites de débit, nettoyage des opérateurs", "ולידציה ב-Joi, ‏JWT HS256, ‏Helmet, הגבלת קצב וניקוי אופרטורים", "Валидация Joi, JWT HS256, Helmet, лимиты запросов, очистка операторов") },
+      { label: "MongoDB Atlas", detail: alt("Mongoose 8; TTL indexes expire demo data", "Mongoose 8 ; index TTL pour expirer les données de démo", "Mongoose 8; אינדקסי TTL למחיקת נתוני דמו", "Mongoose 8; TTL-индексы удаляют демо-данные") },
+    ],
+    challenges: [
+      alt("Card faces that scale perfectly at any size: container-query units (cqw).", "Des faces de carte parfaitement proportionnées à toute taille : unités container query (cqw).", "כרטיסים שנראים מושלם בכל גודל: יחידות container query ‏(cqw).", "Карточки, идеально масштабируемые при любом размере: единицы container query (cqw)."),
+      alt("A cold API never blocks the studio: offline detection and local drafts.", "Une API en veille ne bloque jamais le studio : détection hors ligne et brouillons locaux.", "API רדום אף פעם לא חוסם את הסטודיו: זיהוי מצב לא מקוון וטיוטות מקומיות.", "Спящий API не блокирует студию: определение офлайна и локальные черновики."),
+    ],
+    quality: alt("47 API tests, 20 unit tests and 21 Playwright tests with a mocked API, run in CI.", "47 tests d'API, 20 tests unitaires et 21 tests Playwright avec API simulée, exécutés en CI.", "47 בדיקות API, ‏20 בדיקות יחידה ו-21 בדיקות Playwright עם API מדומה, ב-CI.", "47 тестов API, 20 модульных и 21 тест Playwright с имитацией API в CI."),
+    limits: alt("Free hosting: the API can take up to a minute to wake. No paid plans or payments.", "Hébergement gratuit : l'API peut mettre jusqu'à une minute à se réveiller. Pas d'offres payantes ni de paiement.", "אחסון חינמי: ה-API עשוי להתעורר תוך עד דקה. אין מסלולים בתשלום ואין תשלומים.", "Бесплатный хостинг: API может просыпаться до минуты. Нет платных тарифов и оплаты."),
+    ai: alt("Version 2 was rebuilt with an AI coding assistant; I directed the architecture, reviewed the code and tested every flow.", "La version 2 a été reconstruite avec un assistant de code IA ; j'ai dirigé l'architecture, relu le code et testé chaque parcours.", "גרסה 2 נבנתה מחדש בעזרת עוזר קוד AI; אני הגדרתי את הארכיטקטורה, סקרתי את הקוד ובדקתי כל תהליך.", "Версия 2 переписана с ИИ-ассистентом; архитектуру определял я, код проверял и каждый сценарий тестировал сам."),
+  },
+  {
+    slug: "flavors-of-israel",
+    name: "Flavors of Israel",
+    year: "2024 → 2026",
+    theme: { from: "#1B1410", to: "#392920", accent: "#D4BE96", ink: "light" },
+    liveUrl: "https://flavors-of-israel.onrender.com",
+    githubUrl: "https://github.com/shay-acoca/restaurant_app",
+    stack: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "Leaflet", "Node.js", "Express", "MongoDB", "OpenStreetMap", "Playwright"],
+    shots: [
+      { src: "/projects/flavors-home.jpg", device: "desktop", alt: alt("Flavors of Israel home with the Flavors AI search", "Accueil de Flavors of Israel avec la recherche Flavors AI", "דף הבית של Flavors of Israel עם חיפוש Flavors AI", "Главная Flavors of Israel с поиском Flavors AI") },
+      { src: "/projects/flavors-restaurants.jpg", device: "desktop", alt: alt("Interactive map with clustered restaurants and filters", "Carte interactive avec restaurants regroupés et filtres", "מפה אינטראקטיבית עם מסעדות מקובצות ומסננים", "Интерактивная карта с кластерами ресторанов и фильтрами") },
+      { src: "/projects/flavors-assistant.jpg", device: "desktop", alt: alt("Flavors AI explaining what it understood", "Flavors AI explique ce qu'il a compris", "Flavors AI מסביר מה הוא הבין", "Flavors AI объясняет, что он понял") },
+      { src: "/projects/flavors-restaurant.jpg", device: "desktop", alt: alt("Restaurant page with sources and the booking demo", "Fiche restaurant avec sources et réservation de démo", "דף מסעדה עם מקורות והדמו של ההזמנה", "Страница ресторана с источниками и демо-бронированием") },
+      { src: "/projects/flavors-mobile.jpg", device: "mobile", alt: alt("Mobile view", "Vue mobile", "תצוגת נייד", "Мобильная версия") },
+    ],
+    tagline: alt("103 real restaurants, one honest guide.", "103 vrais restaurants, un guide honnête.", "‏103 מסעדות אמיתיות, מדריך אחד הוגן.", "103 настоящих ресторана, один честный гид."),
+    summary: alt(
+      "A restaurant discovery platform built on open data: 103 restaurants in 9 Israeli cities, an interactive map, a rule-based assistant, budget and evening planners, a comparator and a booking demo.",
+      "Une plateforme de découverte de restaurants fondée sur des données ouvertes : 103 restaurants dans 9 villes d'Israël, carte interactive, assistant à base de règles, budget, planificateur de soirée, comparateur et réservation de démo.",
+      "פלטפורמה לגילוי מסעדות המבוססת על נתונים פתוחים: ‏103 מסעדות ב-9 ערים, מפה אינטראקטיבית, עוזר מבוסס כללים, תכנון תקציב וערב, השוואה ודמו של הזמנה.",
+      "Платформа для поиска ресторанов на открытых данных: 103 ресторана в 9 городах Израиля, интерактивная карта, ассистент на правилах, бюджет, планировщик вечера, сравнение и демо-бронирование."),
+    context: alt(
+      "A HackerU CRUD app turned into V3 in 2026. V2 mixed real places with invented scores and prices; V3 replaces all of it with sourced data.",
+      "Une app CRUD de HackerU devenue V3 en 2026. La V2 mélangeait de vrais lieux avec des notes et des prix inventés ; la V3 remplace tout par des données sourcées.",
+      "אפליקציית CRUD מ-HackerU שהפכה ב-2026 לגרסה 3. גרסה 2 ערבבה מקומות אמיתיים עם ציונים ומחירים מומצאים; גרסה 3 מחליפה הכול בנתונים עם מקור.",
+      "CRUD-приложение HackerU, ставшее V3 в 2026 году. V2 смешивала реальные места с выдуманными оценками и ценами; V3 заменила всё данными с источниками."),
+    problem: alt(
+      "Choosing where to eat means juggling maps, kashrut and budget — and most demo apps quietly invent their data.",
+      "Choisir où manger oblige à jongler entre cartes, cacheroute et budget — et la plupart des apps de démo inventent discrètement leurs données.",
+      "לבחור איפה לאכול פירושו ללהטט בין מפות, כשרות ותקציב — ורוב אפליקציות הדמו ממציאות את הנתונים שלהן בשקט.",
+      "Выбор ресторана — это карты, кашрут и бюджет, а большинство демо-приложений молча выдумывают данные."),
+    solution: alt(
+      "An OpenStreetMap pipeline in GitHub Actions (Overpass, website checks, Wikimedia Commons photos) builds a versioned catalog. Unknown stays 'to confirm'; budget bands are labelled as estimates.",
+      "Un pipeline OpenStreetMap dans GitHub Actions (Overpass, vérification des sites, photos Wikimedia Commons) produit un catalogue versionné. L'inconnu reste « à confirmer » ; les budgets sont présentés comme des estimations.",
+      "צינור נתונים מ-OpenStreetMap ב-GitHub Actions ‏(Overpass, בדיקת אתרים, תמונות מוויקישיתוף) בונה קטלוג עם גרסאות. מה שלא ידוע נשאר ״לברר״, והתקציב מסומן כהערכה.",
+      "Конвейер OpenStreetMap в GitHub Actions (Overpass, проверка сайтов, фото с Викисклада) собирает версионированный каталог. Неизвестное помечено «уточнить», бюджет — как оценка."),
+    features: [
+      alt("103 restaurants + 35 cafés, each with source and date", "103 restaurants + 35 cafés, chacun avec source et date", "‏103 מסעדות ו-35 בתי קפה, לכל אחד מקור ותאריך", "103 ресторана и 35 кафе, у каждого источник и дата"),
+      alt("Leaflet map with clustering and route links", "Carte Leaflet avec regroupement et itinéraires", "מפת Leaflet עם קיבוץ וקישורי ניווט", "Карта Leaflet с кластерами и маршрутами"),
+      alt("Flavors AI: plain-language requests, explained matches", "Flavors AI : demandes en langage naturel, résultats expliqués", "Flavors AI: בקשות בשפה חופשית והתאמות מוסברות", "Flavors AI: запросы обычным языком, объяснённые результаты"),
+      alt("Kashrut, budget band and feature filters in the URL", "Filtres cacheroute, budget et équipements dans l'URL", "מסנני כשרות, תקציב ומאפיינים ב-URL", "Фильтры кашрута, бюджета и удобств в URL"),
+      alt("Evening planner, comparator, 7-step booking demo", "Planificateur de soirée, comparateur, réservation de démo en 7 étapes", "תכנון ערב, השוואה ודמו הזמנה ב-7 שלבים", "Планировщик вечера, сравнение, демо-бронирование в 7 шагов"),
+    ],
+    architecture: [
+      { label: "Data pipeline", detail: alt("Overpass → website checks → Commons photos → versioned JSON + audit report", "Overpass → vérification des sites → photos Commons → JSON versionné + rapport d'audit", "Overpass ← בדיקת אתרים ← תמונות Commons ← JSON עם גרסה ודוח ביקורת", "Overpass → проверка сайтов → фото Commons → версионированный JSON и отчёт") },
+      { label: "React 19 + Vite", detail: alt("Static site with route shells, sitemap and offline catalog", "Site statique avec pages pré-générées, sitemap et catalogue hors ligne", "אתר סטטי עם דפים מוכנים מראש, מפת אתר וקטלוג לא מקוון", "Статический сайт с готовыми страницами, sitemap и офлайн-каталогом") },
+      { label: "Express API", detail: alt("/api/v3 read-only catalog without database; MongoDB for accounts", "/api/v3 : catalogue en lecture seule sans base ; MongoDB pour les comptes", "‏/api/v3 קטלוג לקריאה בלבד בלי מסד נתונים; ‏MongoDB לחשבונות", "/api/v3 — каталог только для чтения без БД; MongoDB для аккаунтов") },
+    ],
+    challenges: [
+      alt("Public Overpass servers often fail: per-city caching and mirror rotation.", "Les serveurs Overpass publics échouent souvent : cache par ville et rotation des miroirs.", "שרתי Overpass ציבוריים נופלים לעיתים: מטמון לכל עיר והחלפת שרתי מראה.", "Публичные серверы Overpass часто падают: кэш по городам и смена зеркал."),
+      alt("An explainable recommender: contradictions exclude, unknowns are flagged, nothing is scored falsely.", "Un moteur explicable : les contradictions excluent, l'inconnu est signalé, aucun faux score.", "מנוע המלצות שקוף: סתירות פוסלות, מה שלא ידוע מסומן, ואין ציונים מזויפים.", "Объяснимые рекомендации: противоречия исключают, неизвестное отмечено, никаких фальшивых оценок."),
+    ],
+    quality: alt("32 Vitest tests, API tests in Jest, Playwright journeys on desktop and mobile, a data audit with 0 issues.", "32 tests Vitest, tests d'API Jest, parcours Playwright sur desktop et mobile, audit de données sans anomalie.", "‏32 בדיקות Vitest, בדיקות API ב-Jest, תרחישי Playwright במחשב ובנייד וביקורת נתונים ללא תקלות.", "32 теста Vitest, тесты API на Jest, сценарии Playwright для десктопа и мобильных, аудит данных без ошибок."),
+    limits: alt("OpenStreetMap data may be out of date; kashrut is unknown for over half the places; no live booking or menus.", "Les données OpenStreetMap peuvent dater ; la cacheroute est inconnue pour plus de la moitié des lieux ; pas de réservation ni de menus en direct.", "נתוני OpenStreetMap עלולים להיות לא עדכניים; הכשרות לא ידועה ביותר ממחצית המקומות; אין הזמנה או תפריטים בזמן אמת.", "Данные OpenStreetMap могут устареть; кашрут неизвестен более чем у половины мест; нет живого бронирования и меню."),
+    ai: alt("Built with an AI coding assistant under my direction; Flavors AI itself is deterministic rules, not a language model.", "Construit avec un assistant de code IA sous ma direction ; Flavors AI lui-même repose sur des règles, pas sur un modèle de langage.", "נבנה בעזרת עוזר קוד AI בהכוונתי; ‏Flavors AI עצמו מבוסס כללים ולא מודל שפה.", "Создан с ИИ-ассистентом под моим руководством; сам Flavors AI работает на правилах, а не на языковой модели."),
+  },
+  {
+    slug: "fitwell",
+    name: "FitWell",
+    year: "2024 → 2026",
+    theme: { from: "#0B0F14", to: "#1A2230", accent: "#FACC15", ink: "light" },
+    liveUrl: "https://app-fitwell.onrender.com",
+    launch: "fitwell",
+    githubUrl: "https://github.com/shay-acoca/App-Fitwell",
+    stack: ["Python", "Django 4.2", "Django REST Framework", "SimpleJWT", "PostgreSQL", "Neon", "Tailwind CSS", "GitHub Actions"],
+    shots: [
+      { src: "/projects/fitwell-home.jpg", device: "desktop", alt: alt("FitWell home page", "Page d'accueil de FitWell", "דף הבית של FitWell", "Главная страница FitWell") },
+      { src: "/projects/fitwell-dashboard.jpg", device: "desktop", alt: alt("FitWell dashboard in demo mode", "Tableau de bord FitWell en mode démo", "לוח הבקרה של FitWell במצב דמו", "Панель FitWell в демо-режиме") },
+      { src: "/projects/fitwell-mobile.jpg", device: "mobile", alt: alt("Mobile view", "Vue mobile", "תצוגת נייד", "Мобильная версия") },
+    ],
+    tagline: alt("Move better. Eat well. Live stronger.", "Bouger mieux. Bien manger. Vivre plus fort.", "לזוז טוב יותר. לאכול נכון. לחיות חזק יותר.", "Двигайся лучше. Ешь правильно. Живи сильнее."),
+    summary: alt(
+      "A Django fitness and wellness platform: programs, a studio, nutrition, a shop and a personal dashboard, in English and French.",
+      "Une plateforme Django de sport et de bien-être : programmes, studio, nutrition, boutique et tableau de bord personnel, en anglais et en français.",
+      "פלטפורמת כושר ובריאות ב-Django: תוכניות אימון, סטודיו, תזונה, חנות ולוח בקרה אישי, באנגלית ובצרפתית.",
+      "Платформа фитнеса и здоровья на Django: программы, студия, питание, магазин и личная панель на английском и французском."),
+    context: alt("A HackerU Python project, hardened and redeployed in 2026.", "Un projet Python de HackerU, sécurisé et redéployé en 2026.", "פרויקט Python מ-HackerU שאובטח ונפרס מחדש ב-2026.", "Python-проект HackerU, защищённый и заново развёрнутый в 2026 году."),
+    problem: alt("A public demo used a shared account with a published password, and the free database was about to expire.", "La démo publique utilisait un compte partagé au mot de passe publié, et la base gratuite allait expirer.", "הדמו הציבורי השתמש בחשבון משותף עם סיסמה שפורסמה, ומסד הנתונים החינמי עמד לפוג.", "Публичное демо использовало общий аккаунт с опубликованным паролем, а бесплатная база вот-вот истекала."),
+    solution: alt("One-click private demo accounts deleted after 24 h, published passwords locked at build, and a data move to Neon PostgreSQL (free, no expiry).", "Comptes de démo privés en un clic supprimés après 24 h, mots de passe publiés verrouillés au build, et migration des données vers Neon PostgreSQL (gratuit, sans expiration).", "חשבונות דמו פרטיים בלחיצה שנמחקים אחרי 24 שעות, נעילת סיסמאות שפורסמו בזמן הבנייה והעברת הנתונים ל-Neon PostgreSQL (חינמי, ללא תפוגה).", "Приватные демо-аккаунты в один клик с удалением через 24 ч, блокировка опубликованных паролей при сборке и перенос данных в Neon PostgreSQL (бесплатно, без срока)."),
+    features: [
+      alt("Programs, studio sessions and exercises", "Programmes, séances studio et exercices", "תוכניות, אימוני סטודיו ותרגילים", "Программы, тренировки и упражнения"),
+      alt("Nutrition and recipes, shop and cart", "Nutrition et recettes, boutique et panier", "תזונה ומתכונים, חנות ועגלה", "Питание и рецепты, магазин и корзина"),
+      alt("Personal dashboard: daily log, history, badges", "Tableau de bord : journal quotidien, historique, badges", "לוח בקרה אישי: יומן יומי, היסטוריה ותגים", "Личная панель: дневник, история, значки"),
+      alt("Private one-click demo, deleted after 24 h", "Démo privée en un clic, supprimée après 24 h", "דמו פרטי בלחיצה אחת, נמחק אחרי 24 שעות", "Приватное демо в один клик, удаляется через 24 ч"),
+      alt("English and French (Django i18n)", "Anglais et français (i18n Django)", "אנגלית וצרפתית (i18n של Django)", "Английский и французский (i18n Django)"),
+    ],
+    architecture: [
+      { label: "Django 4.2", detail: alt("Server-rendered templates, DRF API, SimpleJWT", "Templates rendus côté serveur, API DRF, SimpleJWT", "תבניות מרונדרות בשרת, ‏API ב-DRF, ‏SimpleJWT", "Серверные шаблоны, API на DRF, SimpleJWT") },
+      { label: "PostgreSQL · Neon", detail: alt("Moved from an expiring Render database with dumpdata/loaddata", "Migrée depuis une base Render expirante avec dumpdata/loaddata", "הועבר ממסד נתונים של Render שעמד לפוג באמצעות dumpdata/loaddata", "Перенесено с истекающей БД Render через dumpdata/loaddata") },
+      { label: "Render", detail: alt("Free web service; build runs migrations, seeds and security checks", "Service web gratuit ; le build lance migrations, données et contrôles de sécurité", "שירות ווב חינמי; הבנייה מריצה מיגרציות, נתוני פתיחה ובדיקות אבטחה", "Бесплатный веб-сервис; сборка запускает миграции, данные и проверки безопасности") },
+    ],
+    challenges: [
+      alt("Moving live data between databases without downtime, rehearsed locally first.", "Déplacer des données en production d'une base à l'autre sans interruption, après une répétition en local.", "העברת נתונים חיים בין מסדי נתונים בלי השבתה, אחרי חזרה מקומית.", "Перенос живых данных между базами без простоя, с предварительной репетицией."),
+      alt("Making a public demo safe: no shared password, rate-limited, self-cleaning.", "Rendre une démo publique sûre : pas de mot de passe partagé, débit limité, nettoyage automatique.", "להפוך דמו ציבורי לבטוח: בלי סיסמה משותפת, עם הגבלת קצב וניקוי עצמי.", "Безопасное публичное демо: без общего пароля, с лимитом запросов и самоочисткой."),
+    ],
+    quality: alt("73 automated tests run in GitHub Actions (Python 3.11).", "73 tests automatisés exécutés dans GitHub Actions (Python 3.11).", "‏73 בדיקות אוטומטיות שרצות ב-GitHub Actions ‏(Python 3.11).", "73 автотеста в GitHub Actions (Python 3.11)."),
+    limits: alt("Free hosting: the server sleeps and wakes in up to a minute. The design refresh is still to come.", "Hébergement gratuit : le serveur se met en veille et se réveille en une minute au plus. La refonte visuelle reste à faire.", "אחסון חינמי: השרת נרדם ומתעורר תוך עד דקה. רענון העיצוב עוד לפנינו.", "Бесплатный хостинг: сервер засыпает и просыпается до минуты. Обновление дизайна впереди."),
+    ai: alt("Security fixes and the database move were done with an AI coding assistant; I reviewed and validated each step.", "Les correctifs de sécurité et la migration de la base ont été faits avec un assistant de code IA ; j'ai relu et validé chaque étape.", "תיקוני האבטחה והעברת מסד הנתונים נעשו בעזרת עוזר קוד AI; אני סקרתי ואישרתי כל שלב.", "Исправления безопасности и перенос базы сделаны с ИИ-ассистентом; каждый шаг я проверил и утвердил."),
+  },
+  {
+    slug: "opticglass",
+    name: "OpticGlass",
+    year: "2024 → 2026",
+    theme: { from: "#0A0A0A", to: "#1C1A14", accent: "#D4AF37", ink: "light" },
+    liveUrl: "https://opticglass-web.onrender.com",
+    githubUrl: "https://github.com/shay-acoca/OpticGlass",
+    stack: ["React 18", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Mongoose"],
+    shots: [
+      { src: "/projects/opticglass-home.jpg", device: "desktop", alt: alt("OpticGlass home with the spring collection", "Accueil OpticGlass avec la collection de printemps", "דף הבית של OpticGlass עם קולקציית האביב", "Главная OpticGlass с весенней коллекцией") },
+      { src: "/projects/opticglass-glasses.jpg", device: "desktop", alt: alt("OpticGlass optical collection", "Collection optique OpticGlass", "קולקציית המשקפיים של OpticGlass", "Коллекция оправ OpticGlass") },
+      { src: "/projects/opticglass-mobile.jpg", device: "mobile", alt: alt("Mobile view", "Vue mobile", "תצוגת נייד", "Мобильная версия") },
+    ],
+    tagline: alt("The art of vision, as an online store.", "L'art de la vision, en boutique en ligne.", "אמנות הראייה, כחנות אונליין.", "Искусство видеть — в интернет-магазине."),
+    summary: alt("A premium eyewear e-commerce site: catalog of 70 products and brands, product pages, cart, orders and an admin area.", "Un site e-commerce de lunettes haut de gamme : catalogue de 70 produits et marques, fiches produit, panier, commandes et espace d'administration.", "אתר מסחר אלקטרוני למשקפיים: קטלוג של 70 מוצרים ומותגים, דפי מוצר, עגלה, הזמנות ואזור ניהול.", "Премиальный интернет-магазин очков: каталог из 70 товаров и брендов, карточки товаров, корзина, заказы и админка."),
+    context: alt("A HackerU full-stack project, reconnected to a free database and redeployed on Render in 2026.", "Un projet full stack de HackerU, reconnecté à une base gratuite et redéployé sur Render en 2026.", "פרויקט Full Stack מ-HackerU שחובר למסד נתונים חינמי ונפרס מחדש ב-Render ב-2026.", "Full-stack-проект HackerU, в 2026 году подключённый к бесплатной БД и заново развёрнутый на Render."),
+    problem: alt("The catalog never loaded on a new database, and 35 products pointed to missing photos.", "Le catalogue ne se chargeait jamais sur une base neuve, et 35 produits pointaient vers des photos absentes.", "הקטלוג לא נטען אף פעם במסד נתונים חדש, ו-35 מוצרים הפנו לתמונות חסרות.", "Каталог не загружался в новую базу, а у 35 товаров не было фотографий."),
+    solution: alt("Catalog loading on start (letting MongoDB assign ids), photo paths synced in place, and static route pages so deep links answer 200.", "Chargement du catalogue au démarrage (ids attribués par MongoDB), chemins des photos corrigés, et pages statiques par route pour des liens directs en 200.", "טעינת הקטלוג בהפעלה (המזהים ניתנים ע״י MongoDB), תיקון נתיבי התמונות ודפים סטטיים לכל נתיב כך שקישורים ישירים עובדים.", "Загрузка каталога при старте (id назначает MongoDB), исправленные пути к фото и статические страницы маршрутов для прямых ссылок."),
+    features: [
+      alt("Collections, sunglasses and brands", "Collections, solaires et marques", "קולקציות, משקפי שמש ומותגים", "Коллекции, солнцезащитные очки и бренды"),
+      alt("Product pages and cart", "Fiches produit et panier", "דפי מוצר ועגלה", "Карточки товаров и корзина"),
+      alt("Accounts, orders and admin products page", "Comptes, commandes et gestion des produits", "חשבונות, הזמנות וניהול מוצרים", "Аккаунты, заказы и управление товарами"),
+      alt("Light and dark themes", "Thèmes clair et sombre", "ערכות נושא בהירה וכהה", "Светлая и тёмная темы"),
+    ],
+    architecture: [
+      { label: "React 18 + Vite", detail: alt("Static site on Render with local catalog fallback", "Site statique sur Render avec catalogue local de secours", "אתר סטטי ב-Render עם קטלוג מקומי כגיבוי", "Статический сайт на Render с локальным резервным каталогом") },
+      { label: "Express API", detail: alt("ES modules, Mongoose models, catalog loaded on start", "Modules ES, modèles Mongoose, catalogue chargé au démarrage", "מודולי ES, מודלים של Mongoose, טעינת קטלוג בהפעלה", "ES-модули, модели Mongoose, каталог загружается при старте") },
+      { label: "MongoDB Atlas", detail: alt("Free M0 cluster", "Cluster gratuit M0", "אשכול M0 חינמי", "Бесплатный кластер M0") },
+    ],
+    challenges: [
+      alt("Seed scripts would have created admins with published passwords: replaced by a catalog-only loader.", "Les scripts de seed auraient créé des admins aux mots de passe publiés : remplacés par un chargeur de catalogue seul.", "סקריפטי הזריעה היו יוצרים מנהלים עם סיסמאות שפורסמו: הוחלפו בטוען קטלוג בלבד.", "Сид-скрипты создали бы админов с опубликованными паролями — заменены загрузчиком только каталога."),
+    ],
+    quality: alt("Build checked in CI; each fix verified on the live site.", "Build vérifié en CI ; chaque correctif vérifié sur le site en ligne.", "הבנייה נבדקת ב-CI; כל תיקון אומת באתר החי.", "Сборка проверяется в CI; каждое исправление проверено на живом сайте."),
+    limits: alt("Products and brands are a demo catalog: no real store or payment.", "Les produits et marques forment un catalogue de démonstration : pas de vraie boutique ni de paiement.", "המוצרים והמותגים הם קטלוג דמו: אין חנות אמיתית ואין תשלום.", "Товары и бренды — демо-каталог: нет реального магазина и оплаты."),
+    ai: alt("2026 fixes were made with an AI coding assistant and reviewed by me.", "Les correctifs de 2026 ont été faits avec un assistant de code IA et relus par moi.", "התיקונים של 2026 נעשו בעזרת עוזר קוד AI ונבדקו על ידי.", "Исправления 2026 года сделаны с ИИ-ассистентом и проверены мной."),
+  },
+  {
+    slug: "body-institut",
+    name: "Body Institut",
+    year: "2026",
+    theme: { from: "#F7F2EA", to: "#E9DCC6", accent: "#9C7B4C", ink: "dark" },
+    liveUrl: "https://bodyinstitut.onrender.com",
+    launch: "bodyinstitut",
+    githubUrl: "",
+    stack: ["Next.js 14", "TypeScript", "Tailwind CSS"],
+    shots: [
+      { src: "/projects/bodyinstitut-home.jpg", device: "desktop", alt: alt("Body Institut home with the institute's own photo", "Accueil de Body Institut avec la photo de l'institut", "דף הבית של Body Institut עם צילום המכון", "Главная Body Institut с фотографией института") },
+      { src: "/projects/bodyinstitut-services.jpg", device: "desktop", alt: alt("Treatments section", "Section des soins", "אזור הטיפולים", "Раздел процедур") },
+      { src: "/projects/bodyinstitut-mobile.jpg", device: "mobile", alt: alt("Mobile view", "Vue mobile", "תצוגת נייד", "Мобильная версия") },
+    ],
+    tagline: alt("A demonstration site for a beauty institute.", "Un site de démonstration pour un institut de beauté.", "אתר הדגמה למכון יופי.", "Демонстрационный сайт для института красоты."),
+    summary: alt("A commercial demonstration for a slimming and body-care institute in Paris, built with its own photos: treatments, a call-back request and an admin area.", "Une démonstration commerciale pour un institut minceur et soins du corps à Paris, construite avec ses propres photos : soins, demande de rappel et espace d'administration.", "הדגמה מסחרית למכון הרזיה וטיפוח בפריז, עם הצילומים של המכון: טיפולים, בקשת חזרה ואזור ניהול.", "Коммерческая демонстрация для института коррекции фигуры в Париже на его собственных фото: процедуры, заявка на звонок и админка."),
+    context: alt("A demonstration prepared to present to the institute's owner. It is not a delivered client contract.", "Une démonstration préparée pour la présenter à la propriétaire de l'institut. Ce n'est pas un contrat client livré.", "הדגמה שהוכנה כדי להציג לבעלת המכון. זה לא פרויקט לקוח שנמסר.", "Демонстрация, подготовленная для владелицы института. Это не выполненный заказ."),
+    problem: alt("Showing what a premium site could do for a local institute, with its real visual identity.", "Montrer ce qu'un site premium peut apporter à un institut local, avec sa vraie identité visuelle.", "להראות מה אתר פרימיום יכול לתת למכון מקומי, עם הזהות החזותית האמיתית שלו.", "Показать, что премиальный сайт может дать местному институту с его настоящим стилем."),
+    solution: alt("A focused Next.js landing page around the institute's photos and treatments, with a call-back form and an admin area.", "Une landing page Next.js centrée sur les photos et les soins de l'institut, avec formulaire de rappel et espace d'administration.", "דף נחיתה ממוקד ב-Next.js סביב הצילומים והטיפולים של המכון, עם טופס חזרה ואזור ניהול.", "Лендинг на Next.js вокруг фотографий и процедур института, с формой обратного звонка и админкой."),
+    features: [
+      alt("Treatments: radiofrequency, cryolipolysis, wood therapy", "Soins : radiofréquence, cryolipolyse, madérothérapie", "טיפולים: רדיו־פרקוונסי, קריוליפוליזה, עיסוי בעץ", "Процедуры: радиочастотный лифтинг, криолиполиз, вуд-терапия"),
+      alt("Call-back request form", "Formulaire de demande de rappel", "טופס בקשה לחזרה", "Форма заявки на звонок"),
+      alt("Admin area behind authentication", "Espace d'administration protégé", "אזור ניהול מוגן", "Защищённая админка"),
+      alt("Mobile-first layout", "Mise en page pensée d'abord pour le mobile", "עיצוב שמתחיל מהנייד", "Вёрстка mobile-first"),
+    ],
+    architecture: [
+      { label: "Next.js 14", detail: alt("App Router, TypeScript, Tailwind CSS", "App Router, TypeScript, Tailwind CSS", "App Router, ‏TypeScript, ‏Tailwind CSS", "App Router, TypeScript, Tailwind CSS") },
+      { label: "Render", detail: alt("Free web service with a waiting screen in this portfolio", "Service web gratuit, avec écran d'attente dans ce portfolio", "שירות ווב חינמי עם מסך המתנה בתיק העבודות", "Бесплатный веб-сервис с экраном ожидания в портфолио") },
+    ],
+    challenges: [
+      alt("Respecting the institute: original photos only, no invented testimonials or before/after results.", "Respecter l'institut : uniquement ses photos, aucun faux témoignage ni résultat avant/après.", "כבוד למכון: רק הצילומים המקוריים, בלי המלצות או תוצאות לפני/אחרי מומצאות.", "Уважение к институту: только оригинальные фото, без выдуманных отзывов и «до/после»."),
+    ],
+    quality: alt("Checked live: page and the four original photos load.", "Vérifié en ligne : la page et les quatre photos originales se chargent.", "נבדק באתר החי: הדף וארבעת הצילומים המקוריים נטענים.", "Проверено вживую: страница и четыре оригинальных фото загружаются."),
+    limits: alt("Booking is not connected to a real calendar. The code is private.", "La réservation n'est pas reliée à un vrai agenda. Le code est privé.", "ההזמנה לא מחוברת ליומן אמיתי. הקוד פרטי.", "Бронирование не подключено к реальному календарю. Код закрыт."),
+    ai: alt("Built with AI-assisted development.", "Réalisé avec un développement assisté par IA.", "נבנה בפיתוח בסיוע AI.", "Создано с помощью ИИ."),
+  },
+]

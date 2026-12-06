@@ -1,0 +1,120 @@
+import { test, expect, type Page } from "@playwright/test"
+import { mkdirSync } from "node:fs"
+
+const WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]
+const LANGS = ["en", "fr", "he", "ru"] as const
+const PAGES = ["/", "/projects/futuristcards", "/projects/flavors-of-israel", "/projects/fitwell", "/projects/opticglass", "/projects/body-institut", "/resume"]
+const SHOTS = process.env.SHOTS_DIR
+
+async function setLang(page: Page, lang: string) {
+  await page.addInitScript((l) => localStorage.setItem("language", l), lang)
+}
+
+// Elements wider than the viewport (ignoring decorative, clipped layers).
+const overflow = () => {
+  const vw = document.documentElement.clientWidth
+  return [...document.querySelectorAll("body *")]
+    .filter((el) => {
+      const r = el.getBoundingClientRect()
+      if (!r.width || getComputedStyle(el).position === "fixed") return false
+      let p: Element | null = el.parentElement
+      while (p) { const s = getComputedStyle(p); if (s.overflow.includes("hidden") || s.overflowX === "hidden" || s.overflowX === "auto") return false; p = p.parentElement }
+      return r.right > vw + 1 || r.left < -1
+    })
+    .slice(0, 5)
+    .map((el) => `${el.tagName}.${String((el as HTMLElement).className).slice(0, 50)}`)
+}
+
+test.describe("pages, languages and widths", () => {
+  for (const lang of LANGS) {
+    test(`every page renders in ${lang} without errors, broken images or overflow`, async ({ page }) => {
+      const errors: string[] = []
+      page.on("pageerror", (e) => errors.push(e.message))
+      page.on("console", (m) => m.type() === "error" && !/Failed to load resource.*(onrender|github)/.test(m.text()) && errors.push(m.text()))
+      await setLang(page, lang)
+      for (const path of PAGES) {
+        await page.goto(path)
+        await page.waitForLoadState("networkidle")
+        await expect(page.locator("html")).toHaveAttribute("lang", lang)
+        await expect(page.locator("html")).toHaveAttribute("dir", lang === "he" ? "rtl" : "ltr")
+        await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)) } })
+        const broken = await page.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src))
+        expect(broken, `${path} broken images`).toEqual([])
+      }
+      expect(errors).toEqual([])
+    })
+  }
+
+  for (const width of WIDTHS) {
+    test(`no horizontal overflow at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      for (const lang of ["en", "he"]) {
+        await setLang(page, lang)
+        for (const path of ["/", "/projects/flavors-of-israel"]) {
+          await page.goto(path)
+          await page.waitForLoadState("networkidle")
+          expect(await page.evaluate(overflow), `${path} ${lang} at ${width}px`).toEqual([])
+          const sw = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+          expect(sw, `${path} ${lang} scroll width at ${width}px`).toBeLessThanOrEqual(1)
+        }
+      }
+    })
+  }
+})
+
+test("navigation, CV and contact work", async ({ page, request }) => {
+  await setLang(page, "en")
+  await page.goto("/")
+  for (const file of ["/Shay_Acoca_CV_EN.pdf", "/Shay_Acoca_CV_FR.pdf"]) {
+    const res = await request.get(file)
+    expect(res.status()).toBe(200)
+    expect(res.headers()["content-type"]).toContain("pdf")
+  }
+  await expect(page.locator('a[href^="mailto:shayacoca20@gmail.com"]')).toHaveCount(1)
+  await expect(page.locator('a[href="#projects"]').first()).toBeVisible()
+  for (const slug of ["futuristcards", "flavors-of-israel", "fitwell", "opticglass", "body-institut"]) {
+    await expect(page.locator(`a[href="/projects/${slug}"]`)).toHaveCount(1)
+  }
+  const internal = await page.evaluate(() => [...new Set([...document.querySelectorAll("a[href^='/']")].map((a) => (a as HTMLAnchorElement).getAttribute("href")!))])
+  for (const href of internal.filter((h) => !h.startsWith("/launch/"))) {
+    const res = await request.get(href.split("#")[0])
+    expect(res.status(), href).toBeLessThan(400)
+  }
+  expect((await request.get("/sitemap.xml")).status()).toBe(200)
+  expect((await request.get("/robots.txt")).status()).toBe(200)
+})
+
+test("keyboard: skip link and mobile menu", async ({ page }) => {
+  await setLang(page, "en")
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/")
+  await page.keyboard.press("Tab")
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused()
+  await page.getByRole("button", { name: "Menu" }).click()
+  const dialog = page.getByRole("dialog", { name: "Menu" })
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+})
+
+test("screenshots for the docs", async ({ page }) => {
+  test.skip(!SHOTS, "set SHOTS_DIR to capture")
+  mkdirSync(SHOTS!, { recursive: true })
+  for (const [name, w, h] of [["desktop", 1440, 900], ["tablet", 820, 1180], ["mobile", 390, 844]] as const) {
+    await page.setViewportSize({ width: w, height: h })
+    for (const lang of ["en", "he"]) {
+      await setLang(page, lang)
+      await page.goto("/")
+      await page.waitForLoadState("networkidle")
+      await page.waitForTimeout(1500)
+      await page.screenshot({ path: `${SHOTS}/home-${lang}-${name}.jpg`, type: "jpeg", quality: 75 })
+      await page.goto("/#projects")
+      await page.waitForTimeout(1800)
+      await page.screenshot({ path: `${SHOTS}/projects-${lang}-${name}.jpg`, type: "jpeg", quality: 75 })
+    }
+    await setLang(page, "en")
+    await page.goto("/projects/futuristcards")
+    await page.waitForTimeout(1500)
+    await page.screenshot({ path: `${SHOTS}/case-futuristcards-${name}.jpg`, type: "jpeg", quality: 75 })
+  }
+})

@@ -1,0 +1,12 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npm run start",
+      "startServerReadyPattern": "Ready",
+      "url": ["http://localhost:3000/", "http://localhost:3000/projects/futuristcards"],
+      "numberOfRuns": 1,
+      "settings": { "preset": "desktop" }
+    },
+    "upload": { "target": "filesystem", "outputDir": "./lighthouse" }
+  }
+}

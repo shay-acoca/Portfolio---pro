@@ -19,7 +19,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // Load language from localStorage
     const savedLang = localStorage.getItem("language") as Language
     // Only use saved language if it's valid, otherwise default to "en" and clear invalid value
-    if (savedLang === "en" || savedLang === "fr") {
+    if (["en", "fr", "he", "ru"].includes(savedLang)) {
       setLanguage(savedLang)
     } else {
       // Clear invalid language and default to "en"
@@ -27,6 +27,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       setLanguage("en")
     }
   }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = language === "he" ? "rtl" : "ltr"
+  }, [language])
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang)

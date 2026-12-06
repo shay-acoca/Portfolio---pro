@@ -1,25 +1,50 @@
-# Shay Acoca — Full Stack Developer Portfolio
+# Shay Acoca — Portfolio 2026
 
-**Live site:** https://portfolio-pro-1-27wk.onrender.com
-(free hosting: the first visit after a quiet period can take up to a minute)
+**Live site:** https://portfolio-pro-1-27wk.onrender.com — free hosting, so the first visit after a quiet period can take up to a minute.
 
-Next.js 14 · TypeScript · Tailwind CSS · Framer Motion · MongoDB Atlas (contact form and comments)
+A personal portfolio built with Next.js 14, TypeScript, Tailwind CSS and Framer Motion:
+- a floating glass navigation;
+- a cinematic hero;
+- a bento grid of skills;
+- a full-size scene for each project, with real screenshots in device frames;
+- a case study for each project;
+- a timeline;
+- the CV, with preview and download;
+- a contact section.
 
-## Projects shown
+It is available in **English, French, Hebrew (RTL) and Russian**.
 
-| Project | Live demo | Code |
-| --- | --- | --- |
-| FitWell, sport and nutrition platform (Django) | https://app-fitwell.onrender.com | [App-Fitwell](https://github.com/shay-acoca/App-Fitwell) |
-| Flavors of Israel, restaurant guide (React + Express) | https://flavors-of-israel.onrender.com | [restaurant_app](https://github.com/shay-acoca/restaurant_app) |
-| FuturistCards, 3D digital business cards (React + Express) | https://futuristcards-web.onrender.com | [FuturistCards](https://github.com/shay-acoca/FuturistCards) |
-| OpticGlass, eyewear e-commerce (React + Express) | https://opticglass-web.onrender.com | [OpticGlass](https://github.com/shay-acoca/OpticGlass) |
-| Body Institut, beauty institute site (Next.js) | https://bodyinstitut.onrender.com | private (client project) |
+## Projects
 
-## Hosting, at no cost
+| Project | Live demo | Code | Case study |
+|---|---|---|---|
+| FuturistCards | https://futuristcards-web.onrender.com | [FuturistCards](https://github.com/shay-acoca/FuturistCards) | `/projects/futuristcards` |
+| Flavors of Israel | https://flavors-of-israel.onrender.com | [restaurant_app](https://github.com/shay-acoca/restaurant_app) | `/projects/flavors-of-israel` |
+| FitWell | https://app-fitwell.onrender.com | [App-Fitwell](https://github.com/shay-acoca/App-Fitwell) | `/projects/fitwell` |
+| OpticGlass | https://opticglass-web.onrender.com | [OpticGlass](https://github.com/shay-acoca/OpticGlass) | `/projects/opticglass` |
+| Body Institut | https://bodyinstitut.onrender.com | private (demonstration for an institute) | `/projects/body-institut` |
 
-- Render free web service, deployed automatically from `main`.
-- Projects on a free server that sleeps (FitWell, Body Institut) open through `/launch/<app>`. That page wakes the server, shows progress, and redirects as soon as it answers.
-- Card screenshots come from the live sites. `.github/workflows/screenshots.yml` recaptures them (`scripts/capture-live.mjs`).
+## Editing the content
+
+All the content lives in three files, so no component needs rewriting:
+- `content/site.ts`: profile, links, CV files, timeline, skills;
+- `content/projects.ts`: the projects and their case studies;
+- `content/ui.ts`: interface strings.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how to add a project.
+
+## Docs
+
+[Design system](docs/DESIGN_SYSTEM.md) · [Architecture](docs/ARCHITECTURE.md) · [Performance](docs/PERFORMANCE.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Progress](MASTER_PROGRESS.md) · Screenshots in `docs/screenshots/`
+
+## Development
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run build
+npx playwright test  # after a build
+```
 
 ---
 
