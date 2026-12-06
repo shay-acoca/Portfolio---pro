@@ -139,7 +139,7 @@ export const cvContentSummaryEN: CVContent = {
       "French: Native | Hebrew: Professional | English: Professional"
     ]
   },
-  footer: "Shay Acoca · Full Stack Developer · shay-acoca-portfolio.vercel.app"
+  footer: "Shay Acoca · Full Stack Developer · portfolio-pro-1-27wk.onrender.com"
 }
 
 export const cvContentSummaryFR: CVContent = {
@@ -232,7 +232,7 @@ export const cvContentSummaryFR: CVContent = {
       "Français : Langue maternelle | Hébreu : Professionnel | Anglais : Professionnel"
     ]
   },
-  footer: "Shay Acoca · Développeur Full Stack · shay-acoca-portfolio.vercel.app"
+  footer: "Shay Acoca · Développeur Full Stack · portfolio-pro-1-27wk.onrender.com"
 }
 
 export const cvContentEN: CVContent = {
@@ -353,7 +353,7 @@ export const cvContentEN: CVContent = {
       "English (Professional)"
     ]
   },
-  footer: "Shay Acoca · Full Stack Developer · shay-acoca-portfolio.vercel.app"
+  footer: "Shay Acoca · Full Stack Developer · portfolio-pro-1-27wk.onrender.com"
 }
 
 export const cvContentFR: CVContent = {
@@ -474,5 +474,5 @@ export const cvContentFR: CVContent = {
       "Anglais (Professionnel)"
     ]
   },
-  footer: "Shay Acoca · Développeur Full Stack · shay-acoca-portfolio.vercel.app"
+  footer: "Shay Acoca · Développeur Full Stack · portfolio-pro-1-27wk.onrender.com"
 }

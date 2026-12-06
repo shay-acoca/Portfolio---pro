@@ -26,6 +26,7 @@ export interface Project {
     en: string
     fr: string
   }
+  // Empty when the project has no working public deployment: the card then shows GitHub only.
   liveUrl: string
   githubUrl: string
   images: string[]
@@ -128,7 +129,7 @@ export const projects: Project[] = [
       en: "This project showcases my skills in React, MongoDB, e-commerce structure and responsive design with a premium visual identity.",
       fr: "Ce projet présente mes compétences en React, MongoDB, structure e-commerce et design responsive avec une identité visuelle premium."
     },
-    liveUrl: "https://optic-glass.vercel.app",
+    liveUrl: "",
     githubUrl: "https://github.com/shay-acoca/OpticGlass",
     images: [
       "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80",
@@ -286,7 +287,7 @@ export const projects: Project[] = [
       en: "This project demonstrates my ability to build premium client forms with advanced features like simulators, automated pipelines, and admin dashboards using modern Next.js.",
       fr: "Ce projet démontre ma capacité à construire des formulaires clients premium avec fonctionnalités avancées comme simulateurs, pipelines automatisés et dashboards admin en utilisant Next.js moderne."
     },
-    liveUrl: "https://bodyinstitut.vercel.app",
+    liveUrl: "",
     githubUrl: "https://github.com/Sy2force/BodyInstitut",
     images: [
       "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80",
