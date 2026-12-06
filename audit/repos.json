@@ -1,0 +1,60 @@
+[
+  {
+    "repo": "Portfolio---pro",
+    "fork": false,
+    "archived": false,
+    "pushed": "2026-12-06T11:33:51Z",
+    "homepage": "https://shay-acoca-portfolio.vercel.app/",
+    "description": "Personal portfolio of Shay Acoca, Full Stack Developer. Built with Next.js, TypeScript and Tailwind CSS.",
+    "readmeLinks": []
+  },
+  {
+    "repo": "OpticGlass",
+    "fork": false,
+    "archived": false,
+    "pushed": "2026-12-06T11:27:06Z",
+    "homepage": "https://optic-glass.vercel.app",
+    "description": "Premium eyewear e-commerce site with catalog, cart, orders and admin dashboard. React, Node.js, Express and MongoDB.",
+    "readmeLinks": [
+      "https://opticglass-web.onrender.com",
+      "https://opticglass.onrender.com/api/products",
+      "https://your-backend.onrender.com/api`"
+    ]
+  },
+  {
+    "repo": "FuturistCards",
+    "fork": false,
+    "archived": false,
+    "pushed": "2026-12-06T11:07:23Z",
+    "homepage": "https://frontend-ohi649fkf-projet-607a8e5b.vercel.app/",
+    "description": "Digital business cards platform with accounts, roles and favorites. React, Node.js, Express and MongoDB.",
+    "readmeLinks": [
+      "https://futuristcards-web.onrender.com",
+      "https://futuristcards.onrender.com/api/health"
+    ]
+  },
+  {
+    "repo": "App-Fitwell",
+    "fork": false,
+    "archived": false,
+    "pushed": "2026-12-05T23:14:18Z",
+    "homepage": "https://app-fitwell.onrender.com",
+    "description": "Full-stack fitness and wellness platform built with Django: programs, studio sessions, nutrition tracking and a shop, in English and French.",
+    "readmeLinks": [
+      "https://app-fitwell.onrender.com",
+      "https://.onrender.com"
+    ]
+  },
+  {
+    "repo": "restaurant_app",
+    "fork": false,
+    "archived": false,
+    "pushed": "2026-12-05T20:35:34Z",
+    "homepage": "https://restaurant-app-one-rosy.vercel.app",
+    "description": "Restaurant discovery platform for Israel: restaurants, dishes, recipes and community posts. React, Node.js, Express and MongoDB.",
+    "readmeLinks": [
+      "https://flavors-of-israel.onrender.com",
+      "https://restaurant-app-wm0p.onrender.com/api/health"
+    ]
+  }
+]

@@ -1,0 +1,414 @@
+[
+  {
+    "url": "https://.onrender.com",
+    "ok": false,
+    "error": "page.goto: net::ERR_INVALID_URL at https://.onrender.com/",
+    "seconds": 0,
+    "consoleErrors": [],
+    "failedRequests": [
+      "net::ERR_INVALID_URL https://.onrender.com/"
+    ]
+  },
+  {
+    "url": "https://app-fitwell.onrender.com",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://app-fitwell.onrender.com/en/",
+    "title": "FitWell - Your Optimized Daily Life",
+    "textLength": 4363,
+    "textStart": "FITWELL PROGRAMS STUDIO NUTRITION SHOP LIFESTYLE EN FR LOGIN JOIN WELCOME TO FITWELL MOVE BETTER. EAT WELL. LIVE STRONGER. FitWell brings together two simple ideas: Fit, being in physical shape, and Well, feeling mentall",
+    "blank": false,
+    "seconds": 4,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "url": "https://bodyinstitut.onrender.com",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://bodyinstitut.onrender.com/",
+    "title": "Body Institut — Soin minceur & silhouette à Paris 18",
+    "textLength": 737,
+    "textStart": "Body Institut Être rappelée Body Institut Soin minceur & silhouette · Paris 18 Drainage, madérothérapie, radiofréquence — affinez et raffermissez votre silhouette. Prendre rendez-vous Un accompagnement minceur personnali",
+    "blank": false,
+    "seconds": 5,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "url": "https://bodyinstitut.vercel.app",
+    "ok": false,
+    "status": 402,
+    "finalUrl": "https://bodyinstitut.vercel.app/",
+    "title": "Deployment Paused",
+    "textLength": 76,
+    "textStart": "This deployment is temporarily paused pdx1::lz59q-1796556968162-6a77deb4c0a6",
+    "blank": false,
+    "seconds": 3,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 402 ()"
+    ],
+    "failedRequests": [
+      "402 https://bodyinstitut.vercel.app/"
+    ]
+  },
+  {
+    "url": "https://fitwell-kpc7.onrender.com",
+    "ok": false,
+    "status": 503,
+    "finalUrl": "https://fitwell-kpc7.onrender.com/en/",
+    "title": "FitWell - Ton Quotidien Optimisé",
+    "textLength": 4842,
+    "textStart": "FITWELL PROGRAMMES STUDIO NUTRITION BOUTIQUE LIFESTYLE EN FR CONNEXION Rejoindre BIENVENUE SUR FITWELL BOUGE MIEUX. MANGE BIEN. VIS PLUS FORT. FitWell réunit deux idées simples : Fit, être en forme physiquement, et Well,",
+    "blank": false,
+    "seconds": 104,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Refused to apply style from 'https://fitwell-kpc7.onrender.com/static/web/css/main.css' because its MIME type ('text/html') is not a supported stylesheet MIME type, and strict MIME checking is enabled",
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      "503 https://fitwell-kpc7.onrender.com/",
+      "net::ERR_ABORTED https://fitwell-kpc7.onrender.com/",
+      "net::ERR_ABORTED https://fitwell-kpc7.onrender.com/static/web/css/main.css",
+      "404 https://fitwell-kpc7.onrender.com/static/web/js/theme.js",
+      "net::ERR_ABORTED https://fitwell-kpc7.onrender.com/static/web/js/theme.js"
+    ]
+  },
+  {
+    "url": "https://flavors-of-israel.onrender.com",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://flavors-of-israel.onrender.com/",
+    "title": "Flavors of Israel · Restaurant guide",
+    "textLength": 3708,
+    "textStart": "Skip to content F Flavors of Israel RESTAURANT GUIDE Restaurants Dishes About Project EN Login Explore live demo A GUIDE TO EATING WELL IN ISRAEL From the Carmel market to a Jerusalem tasting counter. Find restaurants an",
+    "blank": false,
+    "seconds": 5,
+    "consoleErrors": [],
+    "failedRequests": [
+      "net::ERR_BLOCKED_BY_ORB https://images.unsplash.com/photo-1627662236879-c29019672689?q=70&w=640&auto=format&fit=crop",
+      "net::ERR_BLOCKED_BY_ORB https://images.unsplash.com/photo-1630151317382-042c10b42c8d?q=70&w=640&auto=format&fit=crop",
+      "net::ERR_BLOCKED_BY_ORB https://images.unsplash.com/photo-1605209586025-7f12ec61bf63?q=70&w=640&auto=format&fit=crop",
+      "net::ERR_BLOCKED_BY_ORB https://images.unsplash.com/photo-1565977935492-35d64e9c7456?q=70&w=640&auto=format&fit=crop"
+    ]
+  },
+  {
+    "url": "https://frontend-ohi649fkf-projet-607a8e5b.vercel.app/",
+    "ok": false,
+    "status": 404,
+    "finalUrl": "https://frontend-ohi649fkf-projet-607a8e5b.vercel.app/",
+    "title": "404: NOT_FOUND",
+    "textLength": 175,
+    "textStart": "This page doesn’t exist It may have been moved, removed, or never existed. 404 DEPLOYMENT_NOT_FOUND pdx1::lz59q-1796556867016-a3dda8ef9ec6 VIEW DOCUMENTATION COPY DEBUG PROMPT",
+    "blank": false,
+    "seconds": 3,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      "404 https://frontend-ohi649fkf-projet-607a8e5b.vercel.app/"
+    ]
+  },
+  {
+    "url": "https://futuristcards-web.onrender.com",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://futuristcards-web.onrender.com/",
+    "title": "FuturistCards · Digital business cards in 3D",
+    "textLength": 2438,
+    "textStart": "Skip to content FuturistCards Explore Studio My cards Case study EN FR HE Sign in DIGITAL BUSINESS CARDS Business cards that float off the screen. Design a 3D card in a live studio, share it with a link or a QR code, and",
+    "blank": false,
+    "seconds": 4,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "url": "https://futuristcards.onrender.com/api/health",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://futuristcards.onrender.com/api/health",
+    "title": "",
+    "textLength": 74,
+    "textStart": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":840}",
+    "blank": false,
+    "seconds": 3,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "url": "https://optic-glass.vercel.app",
+    "ok": false,
+    "status": 402,
+    "finalUrl": "https://optic-glass.vercel.app/",
+    "title": "Deployment Paused",
+    "textLength": 76,
+    "textStart": "This deployment is temporarily paused pdx1::pvvbt-1796556863682-7569b9af9bcd",
+    "blank": false,
+    "seconds": 3,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 402 ()"
+    ],
+    "failedRequests": [
+      "402 https://optic-glass.vercel.app/"
+    ]
+  },
+  {
+    "url": "https://opticglass-web.onrender.com",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://opticglass-web.onrender.com/",
+    "title": "Optic Glass - Lunettes Premium | Soléra, Zenith, Aurélia",
+    "textLength": 2883,
+    "textStart": "OPTIC GLASS COLLECTION SUNGLASSES BRANDS ABOUT CONTACT SIGN IN -20% on your first order with code WELCOME20 Free shipping on orders over ₪100 Free premium case with every order New Spring 2026 collection available -20% o",
+    "blank": false,
+    "seconds": 4,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "url": "https://opticglass-web.onrender.com/glasses",
+    "ok": false,
+    "status": 404,
+    "finalUrl": "https://opticglass-web.onrender.com/glasses",
+    "title": "Optic Glass - Lunettes Premium | Soléra, Zenith, Aurélia",
+    "textLength": 2749,
+    "textStart": "OPTIC GLASS COLLECTION SUNGLASSES BRANDS ABOUT CONTACT SIGN IN OPTICAL COLLECTION The Art of Vision Discover our exclusive selection of optical frames, combining precision engineering and refined aesthetics. Our Collecti",
+    "blank": false,
+    "seconds": 4,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      "404 https://opticglass-web.onrender.com/glasses",
+      "404 https://opticglass-web.onrender.com/images/products/optical-20.jpg",
+      "404 https://opticglass-web.onrender.com/images/products/optical-17.jpg",
+      "404 https://opticglass-web.onrender.com/images/products/optical-16.jpg",
+      "404 https://opticglass-web.onrender.com/images/products/optical-18.jpg",
+      "404 https://opticglass-web.onrender.com/images/products/optical-19.jpg",
+      "404 https://opticglass-web.onrender.com/images/products/optical-27.jpg",
+      "404 https://opticglass-web.onrender.com/images/products/optical-28.jpg"
+    ]
+  },
+  {
+    "url": "https://opticglass.onrender.com/api/products",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://opticglass.onrender.com/api/products",
+    "title": "",
+    "textLength": 7801,
+    "textStart": "{\"success\":true,\"data\":[{\"_id\":\"6b1546ac7137de1f42feb565\",\"name\":\"Beach Tint Glam\",\"brand\":\"Rossi\",\"price\":334,\"originalPrice\":245,\"category\":\"optical\",\"frameShape\":\"square\",\"gender\":\"women\",\"season\":\"summer\",\"colors\":[\"",
+    "blank": false,
+    "seconds": 4,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "url": "https://portfolio-pro-1-27wk.onrender.com",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://portfolio-pro-1-27wk.onrender.com/",
+    "title": "Shay Acoca | Full Stack Developer",
+    "textLength": 6172,
+    "textStart": "Shay Acoca About Projects Skills Experience Resume Contact FR Contact Shay Acoca Full Stack Developer I build modern, responsive and user-focused web applications with React, Next.js, Node.js and MongoDB. Based in Jerusa",
+    "blank": false,
+    "seconds": 24,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "url": "https://portfolio-pro-2026.onrender.com",
+    "ok": false,
+    "status": 503,
+    "finalUrl": "https://portfolio-pro-2026.onrender.com/",
+    "title": "",
+    "textLength": 29,
+    "textStart": "{\"error\":\"Route non trouvée\"}",
+    "blank": true,
+    "seconds": 24,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      "503 https://portfolio-pro-2026.onrender.com/",
+      "net::ERR_ABORTED https://portfolio-pro-2026.onrender.com/",
+      "404 https://portfolio-pro-2026.onrender.com/"
+    ]
+  },
+  {
+    "url": "https://portfolio-pro-o14a.onrender.com",
+    "ok": false,
+    "status": 503,
+    "stuckWaking": true,
+    "finalUrl": "https://portfolio-pro-o14a.onrender.com/",
+    "title": "Render - Application loading",
+    "textLength": 2223,
+    "textStart": "11:37:14 INCOMING HTTP REQUEST DETECTED ... 11:37:17 SERVICE WAKING UP ... __| |______________________________________________________________________________________________________________________________| |__ __ _____",
+    "blank": false,
+    "seconds": 183,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 502 ()"
+    ],
+    "failedRequests": [
+      "503 https://portfolio-pro-o14a.onrender.com/",
+      "net::ERR_ABORTED https://portfolio-pro-o14a.onrender.com/",
+      "502 https://portfolio-pro-o14a.onrender.com/"
+    ]
+  },
+  {
+    "url": "https://restaurant-app-one-rosy.vercel.app",
+    "ok": false,
+    "status": 404,
+    "finalUrl": "https://restaurant-app-one-rosy.vercel.app/",
+    "title": "404: NOT_FOUND",
+    "textLength": 175,
+    "textStart": "This page doesn’t exist It may have been moved, removed, or never existed. 404 DEPLOYMENT_NOT_FOUND pdx1::t4g8t-1796556870321-8214b0f5b2d6 VIEW DOCUMENTATION COPY DEBUG PROMPT",
+    "blank": false,
+    "seconds": 3,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      "404 https://restaurant-app-one-rosy.vercel.app/"
+    ]
+  },
+  {
+    "url": "https://restaurant-app-wm0p.onrender.com/api/health",
+    "ok": true,
+    "status": 200,
+    "finalUrl": "https://restaurant-app-wm0p.onrender.com/api/health",
+    "title": "",
+    "textLength": 74,
+    "textStart": "{\"status\":\"ok\",\"database\":\"connected\",\"demoMode\":true,\"uptimeSeconds\":890}",
+    "blank": false,
+    "seconds": 3,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "url": "https://service-digital.onrender.com",
+    "ok": false,
+    "status": 503,
+    "finalUrl": "https://service-digital.onrender.com/fr",
+    "title": "WebEasy — Sites web et marketing digital pour commerces en Israël",
+    "textLength": 9485,
+    "textStart": "W WebEasy Accueil Services Tarifs realisations Packs Confiance FAQ Contact À propos 🇫🇷 FR Connexion S'inscrire Devis IA Acheter Sites web Google Maps SEO local Réseaux sociaux Packs business Maintenance Paiement en lig",
+    "blank": false,
+    "seconds": 52,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "failedRequests": [
+      "503 https://service-digital.onrender.com/",
+      "net::ERR_ABORTED https://service-digital.onrender.com/"
+    ]
+  },
+  {
+    "url": "https://shay-acoca-portfolio.vercel.app/",
+    "ok": false,
+    "status": 404,
+    "finalUrl": "https://shay-acoca-portfolio.vercel.app/",
+    "title": "404: NOT_FOUND",
+    "textLength": 175,
+    "textStart": "This page doesn’t exist It may have been moved, removed, or never existed. 404 DEPLOYMENT_NOT_FOUND pdx1::g2ttr-1796556863682-341ee9224e23 VIEW DOCUMENTATION COPY DEBUG PROMPT",
+    "blank": false,
+    "seconds": 3,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      "404 https://shay-acoca-portfolio.vercel.app/"
+    ]
+  },
+  {
+    "url": "https://shay-strategy.onrender.com",
+    "ok": false,
+    "status": 503,
+    "finalUrl": "https://shay-strategy.onrender.com/",
+    "title": "Turn Instagram into Client Flow",
+    "textLength": 984,
+    "textStart": "✦ Limited spots available Turn visitors into clients Most businesses post content but don't convert it into revenue. We build systems that turn attention into acquisition. 🌐Web & SaaS 📈Growth 🤖AI & Automation 🎨Design",
+    "blank": false,
+    "seconds": 36,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "failedRequests": [
+      "503 https://shay-strategy.onrender.com/",
+      "net::ERR_ABORTED https://shay-strategy.onrender.com/"
+    ]
+  },
+  {
+    "url": "https://taxe-p7u4.onrender.com",
+    "ok": false,
+    "status": 503,
+    "finalUrl": "https://taxe-p7u4.onrender.com/",
+    "title": "Error",
+    "textLength": 12,
+    "textStart": "Cannot GET /",
+    "blank": true,
+    "seconds": 31,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      "503 https://taxe-p7u4.onrender.com/",
+      "net::ERR_ABORTED https://taxe-p7u4.onrender.com/",
+      "404 https://taxe-p7u4.onrender.com/"
+    ]
+  },
+  {
+    "url": "https://velo-9h9e.onrender.com",
+    "ok": false,
+    "status": 503,
+    "stuckWaking": true,
+    "finalUrl": "https://velo-9h9e.onrender.com/",
+    "title": "Render - Application loading",
+    "textLength": 2223,
+    "textStart": "11:38:55 INCOMING HTTP REQUEST DETECTED ... 11:38:58 SERVICE WAKING UP ... __| |______________________________________________________________________________________________________________________________| |__ __ _____",
+    "blank": false,
+    "seconds": 183,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "failedRequests": [
+      "503 https://velo-9h9e.onrender.com/",
+      "net::ERR_ABORTED https://velo-9h9e.onrender.com/"
+    ]
+  },
+  {
+    "url": "https://your-backend.onrender.com/api`",
+    "ok": false,
+    "status": 404,
+    "finalUrl": "https://your-backend.onrender.com/api%60",
+    "title": "Error",
+    "textLength": 18,
+    "textStart": "Cannot GET /api%60",
+    "blank": true,
+    "seconds": 3,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      "404 https://your-backend.onrender.com/api%60"
+    ]
+  }
+]
