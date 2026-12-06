@@ -53,7 +53,7 @@ export const cvContentSummaryEN: CVContent = {
   header: {
     name: "SHAY ACOCA",
     location: "Jerusalem, Israel",
-    phone: "+972 50 123 4567",
+    phone: "+972 53 370 0551",
     email: "shayacoca20@gmail.com",
     age: "26 ans (1 juin 2000)"
   },
@@ -146,7 +146,7 @@ export const cvContentSummaryFR: CVContent = {
   header: {
     name: "SHAY ACOCA",
     location: "Jérusalem, Israël",
-    phone: "+972 50 123 4567",
+    phone: "+972 53 370 0551",
     email: "shayacoca20@gmail.com",
     age: "26 ans (1 juin 2000)"
   },
@@ -239,7 +239,7 @@ export const cvContentEN: CVContent = {
   header: {
     name: "SHAY ACOCA",
     location: "Jerusalem, Israel",
-    phone: "+972 50 123 4567",
+    phone: "+972 53 370 0551",
     email: "shayacoca20@gmail.com",
     age: "26 ans (1 juin 2000)"
   },
@@ -360,7 +360,7 @@ export const cvContentFR: CVContent = {
   header: {
     name: "SHAY ACOCA",
     location: "Jérusalem, Israël",
-    phone: "+972 50 123 4567",
+    phone: "+972 53 370 0551",
     email: "shayacoca20@gmail.com",
     age: "26 ans (1 juin 2000)"
   },

@@ -37,6 +37,6 @@ Body Institut is no longer in the portfolio. It stays online on its own at https
 
 ## Open points
 
-- The CV phone number `+972 50 123 4567` is a placeholder, and the English CV shows the age in French. Waiting for the owner's decision.
+- CV phone number set to +972 53 370 0551 (confirmed by the owner). The English CV still shows the age in French ("26 ans"), left as is.
 - Vercel team paused (402), so the portfolio stays on Render.
 - Cardify / CardPro not in the portfolio until the owner chooses which repository is the real project.
