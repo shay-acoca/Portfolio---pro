@@ -45,8 +45,9 @@ export const translations = {
       subtitle: "A selection of web applications and digital products built with modern frontend and backend technologies.",
       techStack: "Tech Stack",
       features: "Features",
-      liveDemo: "Live Demo",
-      github: "GitHub"
+      liveDemo: "View site",
+      github: "Source code",
+      screenshot: "Screenshot"
     },
     // Other Projects
     otherProjects: {
@@ -163,8 +164,9 @@ export const translations = {
       subtitle: "Une sélection d'applications web et produits digitaux construits avec des technologies frontend et backend modernes.",
       techStack: "Stack technique",
       features: "Fonctionnalités",
-      liveDemo: "Démo en ligne",
-      github: "GitHub"
+      liveDemo: "Voir le site",
+      github: "Code source",
+      screenshot: "Capture"
     },
     // Other Projects
     otherProjects: {

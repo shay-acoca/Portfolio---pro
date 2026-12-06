@@ -13,7 +13,7 @@ const SHOTS = [
   { name: 'flavors-home', url: 'https://flavors-of-israel.onrender.com/' },
   { name: 'flavors-restaurants', url: 'https://flavors-of-israel.onrender.com/restaurants' },
   { name: 'flavors-restaurant', url: 'https://flavors-of-israel.onrender.com/restaurants/machneyuda-jerusalem' },
-  { name: 'flavors-dishes', url: 'https://flavors-of-israel.onrender.com/dishes', fullPage: true },
+  { name: 'flavors-dishes', url: 'https://flavors-of-israel.onrender.com/dishes' },
   { name: 'opticglass-home', url: 'https://opticglass-web.onrender.com/' },
   { name: 'opticglass-glasses', url: 'https://opticglass-web.onrender.com/glasses' },
   { name: 'futuristcards-landing', url: 'https://futuristcards-web.onrender.com/' },
