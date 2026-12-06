@@ -10,10 +10,10 @@ mkdirSync(out, { recursive: true });
 const SHOTS = [
   { name: 'fitwell-home', url: 'https://app-fitwell.onrender.com/en/' },
   { name: 'fitwell-dashboard', url: 'https://app-fitwell.onrender.com/en/', demo: true },
-  { name: 'flavors-home', url: 'https://flavors-of-israel.onrender.com/' },
-  { name: 'flavors-restaurants', url: 'https://flavors-of-israel.onrender.com/restaurants' },
-  { name: 'flavors-restaurant', url: 'https://flavors-of-israel.onrender.com/restaurants/machneyuda-jerusalem' },
-  { name: 'flavors-dishes', url: 'https://flavors-of-israel.onrender.com/dishes' },
+  { name: 'flavors-home', url: 'https://flavors-of-israel.onrender.com/?lng=en' },
+  { name: 'flavors-restaurants', url: 'https://flavors-of-israel.onrender.com/restaurants?view=map&lng=en', wait: 6000 },
+  { name: 'flavors-restaurant', url: 'https://flavors-of-israel.onrender.com/restaurants/machneyuda-jerusalem?lng=en' },
+  { name: 'flavors-dishes', url: 'https://flavors-of-israel.onrender.com/assistant?lng=en&q=Kosher%20restaurant%20in%20Jerusalem%20for%202%2C%20400%20shekels' },
   { name: 'opticglass-home', url: 'https://opticglass-web.onrender.com/' },
   { name: 'opticglass-glasses', url: 'https://opticglass-web.onrender.com/glasses' },
   { name: 'bodyinstitut-home', url: 'https://bodyinstitut.onrender.com/' },
@@ -38,6 +38,7 @@ for (const shot of SHOTS) {
       await page.waitForLoadState('networkidle');
     }
     await page.waitForTimeout(3000);
+    if (shot.wait) await page.waitForTimeout(shot.wait);
     if (shot.scrollY) {
       await page.evaluate((y) => window.scrollTo(0, y), shot.scrollY);
       await page.waitForTimeout(1500);
