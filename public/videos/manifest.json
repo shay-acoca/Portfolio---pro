@@ -1,0 +1,200 @@
+{
+  "futuristcards-desktop": {
+    "project": "futuristcards",
+    "kind": "desktop",
+    "source": "https://futuristcards-web.onrender.com",
+    "recordedAt": "2026-12-06T16:15:18.635Z",
+    "duration": 12.5,
+    "speed": 1.8,
+    "files": [
+      {
+        "file": "futuristcards-desktop.mp4",
+        "bytes": 432166
+      },
+      {
+        "file": "futuristcards-desktop.webm",
+        "bytes": 276981
+      },
+      {
+        "file": "futuristcards-desktop.webp",
+        "bytes": 40264
+      }
+    ]
+  },
+  "futuristcards-mobile": {
+    "project": "futuristcards",
+    "kind": "mobile",
+    "source": "https://futuristcards-web.onrender.com",
+    "recordedAt": "2026-12-06T16:15:34.069Z",
+    "duration": 8.8,
+    "speed": 1,
+    "files": [
+      {
+        "file": "futuristcards-mobile.mp4",
+        "bytes": 248747
+      },
+      {
+        "file": "futuristcards-mobile.webm",
+        "bytes": 149849
+      },
+      {
+        "file": "futuristcards-mobile.webp",
+        "bytes": 17094
+      }
+    ]
+  },
+  "flavors-mobile": {
+    "project": "flavors",
+    "kind": "mobile",
+    "source": "https://flavors-of-israel.onrender.com",
+    "recordedAt": "2026-12-06T16:16:49.339Z",
+    "duration": 8.77,
+    "speed": 1,
+    "files": [
+      {
+        "file": "flavors-mobile.mp4",
+        "bytes": 525227
+      },
+      {
+        "file": "flavors-mobile.webm",
+        "bytes": 382556
+      },
+      {
+        "file": "flavors-mobile.webp",
+        "bytes": 28330
+      }
+    ]
+  },
+  "fitwell-desktop": {
+    "project": "fitwell",
+    "kind": "desktop",
+    "source": "https://app-fitwell.onrender.com",
+    "recordedAt": "2026-12-06T16:17:54.809Z",
+    "duration": 11.03,
+    "speed": 1.32,
+    "files": [
+      {
+        "file": "fitwell-desktop.mp4",
+        "bytes": 1277635
+      },
+      {
+        "file": "fitwell-desktop.webm",
+        "bytes": 658968
+      },
+      {
+        "file": "fitwell-desktop.webp",
+        "bytes": 55500
+      }
+    ]
+  },
+  "fitwell-mobile": {
+    "project": "fitwell",
+    "kind": "mobile",
+    "source": "https://app-fitwell.onrender.com",
+    "recordedAt": "2026-12-06T16:18:17.517Z",
+    "duration": 10.13,
+    "speed": 1,
+    "files": [
+      {
+        "file": "fitwell-mobile.mp4",
+        "bytes": 453003
+      },
+      {
+        "file": "fitwell-mobile.webm",
+        "bytes": 310076
+      },
+      {
+        "file": "fitwell-mobile.webp",
+        "bytes": 31266
+      }
+    ]
+  },
+  "opticglass-desktop": {
+    "project": "opticglass",
+    "kind": "desktop",
+    "source": "https://opticglass-web.onrender.com",
+    "recordedAt": "2026-12-06T16:18:46.032Z",
+    "duration": 11,
+    "speed": 1.05,
+    "files": [
+      {
+        "file": "opticglass-desktop.mp4",
+        "bytes": 712974
+      },
+      {
+        "file": "opticglass-desktop.webm",
+        "bytes": 452909
+      },
+      {
+        "file": "opticglass-desktop.webp",
+        "bytes": 31948
+      }
+    ]
+  },
+  "opticglass-mobile": {
+    "project": "opticglass",
+    "kind": "mobile",
+    "source": "https://opticglass-web.onrender.com",
+    "recordedAt": "2026-12-06T16:19:03.152Z",
+    "duration": 9,
+    "speed": 1,
+    "files": [
+      {
+        "file": "opticglass-mobile.mp4",
+        "bytes": 387369
+      },
+      {
+        "file": "opticglass-mobile.webm",
+        "bytes": 255112
+      },
+      {
+        "file": "opticglass-mobile.webp",
+        "bytes": 19102
+      }
+    ]
+  },
+  "aureus-desktop": {
+    "project": "aureus",
+    "kind": "desktop",
+    "source": "https://aureus-market-intelligence.onrender.com",
+    "recordedAt": "2026-12-06T16:19:29.145Z",
+    "duration": 11,
+    "speed": 1.07,
+    "files": [
+      {
+        "file": "aureus-desktop.mp4",
+        "bytes": 901205
+      },
+      {
+        "file": "aureus-desktop.webm",
+        "bytes": 785170
+      },
+      {
+        "file": "aureus-desktop.webp",
+        "bytes": 76354
+      }
+    ]
+  },
+  "aureus-mobile": {
+    "project": "aureus",
+    "kind": "mobile",
+    "source": "https://aureus-market-intelligence.onrender.com",
+    "recordedAt": "2026-12-06T16:19:43.807Z",
+    "duration": 8.77,
+    "speed": 1,
+    "files": [
+      {
+        "file": "aureus-mobile.mp4",
+        "bytes": 584358
+      },
+      {
+        "file": "aureus-mobile.webm",
+        "bytes": 466524
+      },
+      {
+        "file": "aureus-mobile.webp",
+        "bytes": 30496
+      }
+    ]
+  }
+}
