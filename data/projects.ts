@@ -144,47 +144,43 @@ export const projects: Project[] = [
     id: 3,
     title: "Flavors of Israel",
     type: {
-      en: "Full Stack Restaurant & Dish Guide",
-      fr: "Guide Full Stack de Restaurants & Plats"
+      en: "Full Stack Restaurant Discovery Platform (V3)",
+      fr: "Plateforme full stack de découverte de restaurants (V3)"
     },
     description: {
-      en: "A guide to Israeli restaurants and their signature dishes, with filters by city, cuisine, kashrut and budget, a live demo that needs no sign-up, and a workspace where restaurant owners manage their places and dishes. English, French and Hebrew.",
-      fr: "Un guide des restaurants israéliens et de leurs plats signatures, avec des filtres par ville, cuisine, cacherout et budget, une démo en direct sans inscription et un espace où les restaurateurs gèrent leurs établissements et leurs plats. Anglais, français et hébreu."
+      en: "103 real restaurants in 9 Israeli cities, built from OpenStreetMap with a source and date on every page: interactive map, rule-based Flavors AI, budget planner, evening planner, comparator and booking demo.",
+      fr: "103 vrais restaurants dans 9 villes d'Israël, issus d'OpenStreetMap avec source et date sur chaque fiche : carte interactive, Flavors AI à base de règles, budget, planificateur de soirée, comparateur et réservation de démonstration."
     },
     problemSolved: {
-      en: "Choosing where to eat in Israel means juggling maps, reviews and social media, with little help for kashrut or for a specific dish. The app gathers 40 restaurants and 60 signature dishes and filters them in one place.",
-      fr: "Choisir où manger en Israël oblige à jongler entre cartes, avis et réseaux sociaux, avec peu d'aide pour la cacherout ou pour un plat précis. L'application réunit 40 restaurants et 60 plats signatures et les filtre au même endroit."
+      en: "Choosing where to eat in Israel means juggling maps, kashrut and budget. Flavors of Israel answers a plain-language request with explained suggestions from verified data, and says clearly what still needs checking.",
+      fr: "Choisir où manger en Israël oblige à jongler entre cartes, cacheroute et budget. Flavors of Israel répond à une demande en langage naturel par des suggestions expliquées, tirées de données vérifiées, et indique clairement ce qui reste à confirmer."
     },
     role: {
-      en: "Full stack development: React interface, Express REST API, MongoDB data model, authentication and roles, internationalisation with right-to-left Hebrew, tests and deployment.",
-      fr: "Développement full stack : interface React, API REST Express, modèle de données MongoDB, authentification et rôles, internationalisation avec l'hébreu de droite à gauche, tests et déploiement."
+      en: "Full stack: OpenStreetMap data pipeline in GitHub Actions (Overpass, website checks, Wikimedia Commons photos), React 19 front end with Leaflet, Express API, Vitest, Jest and Playwright tests, free Render hosting.",
+      fr: "Full stack : pipeline de données OpenStreetMap dans GitHub Actions (Overpass, vérification des sites, photos Wikimedia Commons), front React 19 avec Leaflet, API Express, tests Vitest, Jest et Playwright, hébergement gratuit sur Render."
     },
-    techStack: ["React 19", "Vite", "Tailwind CSS", "Zustand", "Node.js", "Express", "MongoDB", "JWT", "Playwright", "Jest"],
+    techStack: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "Leaflet", "Node.js", "Express", "MongoDB", "OpenStreetMap", "Playwright"],
     keyFeatures: {
       en: [
-        "Filters by city, cuisine, kashrut and budget, kept in the URL",
-        "Restaurant and dish pages with an OpenStreetMap map",
-        "Live demo without sign-up, demo data reset every 24 hours",
-        "Owner workspace to add, edit and delete restaurants and dishes",
-        "Moderation: new restaurants stay private until approved",
-        "Works offline with a bundled copy of the catalog",
-        "English, French and Hebrew (right-to-left)",
-        "API tests against MongoDB and end-to-end tests on six screen sizes"
+        "103 sourced restaurants, 9 cities",
+        "Interactive map with clustering",
+        "Flavors AI, explainable rules",
+        "Budget and evening planner",
+        "Compare up to 4 restaurants",
+        "Booking demo, EN/FR/HE with RTL"
       ],
       fr: [
-        "Filtres par ville, cuisine, cacherout et budget, conservés dans l'URL",
-        "Pages restaurant et plat avec carte OpenStreetMap",
-        "Démo en direct sans inscription, données réinitialisées toutes les 24 heures",
-        "Espace restaurateur pour ajouter, modifier et supprimer restaurants et plats",
-        "Modération : les nouveaux restaurants restent privés jusqu'à validation",
-        "Fonctionne hors ligne grâce à une copie intégrée du catalogue",
-        "Anglais, français et hébreu (de droite à gauche)",
-        "Tests de l'API avec MongoDB et tests de bout en bout sur six tailles d'écran"
+        "103 restaurants sourcés, 9 villes",
+        "Carte interactive avec regroupement",
+        "Flavors AI, règles explicables",
+        "Budget et planificateur de soirée",
+        "Comparateur jusqu'à 4 restaurants",
+        "Réservation démo, EN/FR/HE avec RTL"
       ]
     },
     demonstrates: {
-      en: "This project shows that I can ship a multilingual full stack product with secure ownership rules, a demo recruiters can try in one click, and automated tests in continuous integration.",
-      fr: "Ce projet montre que je sais livrer un produit full stack multilingue avec des règles de propriété sécurisées, une démo testable en un clic et des tests automatisés en intégration continue."
+      en: "This project shows data engineering with honest, sourced data, an explainable recommendation engine, and a product that stays usable on free hosting even when its API sleeps.",
+      fr: "Ce projet montre une ingénierie de données honnête et sourcée, un moteur de recommandation explicable et un produit qui reste utilisable sur un hébergement gratuit, même quand son API est en veille."
     },
     liveUrl: "https://flavors-of-israel.onrender.com",
     githubUrl: "https://github.com/shay-acoca/restaurant_app",
