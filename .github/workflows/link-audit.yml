@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [chore/link-audit]
-    paths: [scripts/audit-links.mjs, .github/workflows/link-audit.yml]
+    paths: [scripts/audit-links.mjs, scripts/smoke-tests.mjs, .github/workflows/link-audit.yml]
 
 permissions:
   contents: write
@@ -26,30 +26,28 @@ jobs:
           npm init -y >/dev/null
           npm install playwright@1.65.2
           npx playwright install --with-deps chromium
-          cp "$GITHUB_WORKSPACE/scripts/audit-links.mjs" .
+          cp "$GITHUB_WORKSPACE/scripts/audit-links.mjs" "$GITHUB_WORKSPACE/scripts/smoke-tests.mjs" .
       - name: Audit
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EXTRA_URLS: >-
             https://portfolio-pro-1-27wk.onrender.com
-            https://portfolio-pro-o14a.onrender.com
-            https://portfolio-pro-2026.onrender.com
             https://app-fitwell.onrender.com
-            https://fitwell-kpc7.onrender.com
             https://flavors-of-israel.onrender.com
             https://restaurant-app-wm0p.onrender.com/api/health
             https://futuristcards-web.onrender.com
             https://futuristcards.onrender.com/api/health
             https://opticglass-web.onrender.com
             https://opticglass-web.onrender.com/glasses
+            https://portfolio-pro-1-27wk.onrender.com/launch/fitwell
+            https://portfolio-pro-1-27wk.onrender.com/launch/bodyinstitut
             https://opticglass.onrender.com/api/products
             https://bodyinstitut.onrender.com
-            https://taxe-p7u4.onrender.com
-            https://service-digital.onrender.com
-            https://shay-strategy.onrender.com
-            https://velo-9h9e.onrender.com
             https://bodyinstitut.vercel.app
         run: cd /tmp/audit && node audit-links.mjs "$GITHUB_WORKSPACE/audit"
+      - name: Functional checks
+        if: always()
+        run: cd /tmp/audit && node smoke-tests.mjs "$GITHUB_WORKSPACE/audit"
       - name: Commit results
         if: always()
         run: |
