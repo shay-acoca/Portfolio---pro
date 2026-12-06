@@ -3,7 +3,7 @@
     "repo": "Portfolio---pro",
     "fork": false,
     "archived": false,
-    "pushed": "2026-12-06T11:33:51Z",
+    "pushed": "2026-12-06T11:44:38Z",
     "homepage": "https://shay-acoca-portfolio.vercel.app/",
     "description": "Personal portfolio of Shay Acoca, Full Stack Developer. Built with Next.js, TypeScript and Tailwind CSS.",
     "readmeLinks": []
@@ -12,13 +12,25 @@
     "repo": "OpticGlass",
     "fork": false,
     "archived": false,
-    "pushed": "2026-12-06T11:27:06Z",
+    "pushed": "2026-12-06T11:43:50Z",
     "homepage": "https://optic-glass.vercel.app",
     "description": "Premium eyewear e-commerce site with catalog, cart, orders and admin dashboard. React, Node.js, Express and MongoDB.",
     "readmeLinks": [
       "https://opticglass-web.onrender.com",
       "https://opticglass.onrender.com/api/products",
       "https://your-backend.onrender.com/api`"
+    ]
+  },
+  {
+    "repo": "App-Fitwell",
+    "fork": false,
+    "archived": false,
+    "pushed": "2026-12-06T11:42:25Z",
+    "homepage": "https://app-fitwell.onrender.com",
+    "description": "Full-stack fitness and wellness platform built with Django: programs, studio sessions, nutrition tracking and a shop, in English and French.",
+    "readmeLinks": [
+      "https://app-fitwell.onrender.com",
+      "https://.onrender.com"
     ]
   },
   {
@@ -31,18 +43,6 @@
     "readmeLinks": [
       "https://futuristcards-web.onrender.com",
       "https://futuristcards.onrender.com/api/health"
-    ]
-  },
-  {
-    "repo": "App-Fitwell",
-    "fork": false,
-    "archived": false,
-    "pushed": "2026-12-05T23:14:18Z",
-    "homepage": "https://app-fitwell.onrender.com",
-    "description": "Full-stack fitness and wellness platform built with Django: programs, studio sessions, nutrition tracking and a shop, in English and French.",
-    "readmeLinks": [
-      "https://app-fitwell.onrender.com",
-      "https://.onrender.com"
     ]
   },
   {
