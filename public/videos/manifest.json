@@ -113,21 +113,21 @@
     "project": "opticglass",
     "kind": "desktop",
     "source": "https://opticglass-web.onrender.com",
-    "recordedAt": "2026-12-06T20:38:41.227Z",
-    "duration": 11.2,
-    "speed": 1.8,
+    "recordedAt": "2026-12-07T18:44:09.989Z",
+    "duration": 11,
+    "speed": 1.44,
     "files": [
       {
         "file": "opticglass-desktop.mp4",
-        "bytes": 1017605
+        "bytes": 1181873
       },
       {
         "file": "opticglass-desktop.webm",
-        "bytes": 614143
+        "bytes": 841816
       },
       {
         "file": "opticglass-desktop.webp",
-        "bytes": 30374
+        "bytes": 29618
       }
     ]
   },
@@ -135,21 +135,21 @@
     "project": "opticglass",
     "kind": "mobile",
     "source": "https://opticglass-web.onrender.com",
-    "recordedAt": "2026-12-06T20:38:56.013Z",
-    "duration": 8.27,
+    "recordedAt": "2026-12-07T18:44:24.734Z",
+    "duration": 7.53,
     "speed": 1,
     "files": [
       {
         "file": "opticglass-mobile.mp4",
-        "bytes": 347116
+        "bytes": 455825
       },
       {
         "file": "opticglass-mobile.webm",
-        "bytes": 201936
+        "bytes": 302674
       },
       {
         "file": "opticglass-mobile.webp",
-        "bytes": 18032
+        "bytes": 17560
       }
     ]
   },
