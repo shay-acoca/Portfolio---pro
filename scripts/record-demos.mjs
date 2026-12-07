@@ -297,44 +297,49 @@ const DEMOS = [
   {
     id: 'opticglass',
     base: 'https://opticglass-web.onrender.com',
-    // campaign → designers → 3D glasses → into the lens → tints → product
+    // 3D journey into the lens → ring of real photographed frames → catalogue
+    // filtered by brand → product page with its photo credit.
     async desktop(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(1100);
-      const journey = async () =>
-        page.evaluate(() => {
-          const s = [...document.querySelectorAll('section')].find((x) => x.getAttribute('aria-label')?.startsWith('Through the lens'));
+      await h.pause(900);
+      const section = (sel) =>
+        page.evaluate((sel) => {
+          const s = document.querySelector(sel);
           return { top: s.getBoundingClientRect().top + scrollY, height: s.offsetHeight, vh: innerHeight };
-        });
-      const j = await journey();
-      await h.scrollTo(j.top - j.vh * 0.9, 1300);
-      await h.pause(700);
-      await h.scrollTo(j.top, 900);
+        }, sel);
+      const j = await section('section[aria-label^="Through the lens"]');
+      await h.scrollTo(j.top, 1200);
+      await h.scrollTo(j.top + 0.5 * (j.height - j.vh), 1500);
+      const r = await section('[data-testid="collection-3d"]');
+      await h.scrollTo(r.top + 0.12 * (r.height - r.vh), 1000);
+      await h.scrollTo(r.top + 0.6 * (r.height - r.vh), 2600);
       await h.pause(500);
-      await h.scrollTo(j.top + 0.45 * (j.height - j.vh), 1800);
-      await h.scrollTo(j.top + 0.86 * (j.height - j.vh), 1300);
-      await h.pause(500);
-      await h.click(page.getByTestId('tint-brown'), { pause: 600 });
-      await h.click(page.getByTestId('env-road'), { pause: 900 });
       await h.goto(`${base}/glasses`);
       await visible(page, 'a[href^="/glasses/"]').first().waitFor({ timeout: 60000 });
-      await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 800 });
-      await h.hover(page.getByTestId('product-zoom'), 900);
-      await h.click(page.getByRole('button', { name: /Add to Cart/i }), { pause: 1000 });
+      await h.click(page.getByTestId('catalog-filters-toggle'), { pause: 500 });
+      await h.click(page.getByTestId('house-select'), { pause: 200 });
+      await page.getByTestId('house-select').selectOption('Persol');
+      await h.pause(900);
+      await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 900 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await h.hover(page.getByTestId('product-zoom'), 1200);
+      await h.pause(500);
     },
     async mobile(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(900);
-      const j = await page.evaluate(() => {
-        const s = [...document.querySelectorAll('section')].find((x) => x.getAttribute('aria-label')?.startsWith('Through the lens'));
+      await h.pause(700);
+      const r = await page.evaluate(() => {
+        const s = document.querySelector('[data-testid="collection-3d"]');
         return { top: s.getBoundingClientRect().top + scrollY, height: s.offsetHeight, vh: innerHeight };
       });
-      await h.scrollTo(j.top, 1400);
+      await h.scrollTo(r.top, 1400);
+      await h.scrollTo(r.top + 0.55 * (r.height - r.vh), 2400);
       await h.pause(400);
-      await h.scrollTo(j.top + 0.45 * (j.height - j.vh), 1600);
-      await h.scrollTo(j.top + 0.88 * (j.height - j.vh), 1200);
-      await h.click(page.getByTestId('tint-champagne'), { pause: 700 });
-      await h.click(page.getByTestId('tint-green'), { pause: 900 });
+      // The ring turns if the page scrolls: follow the link it shows.
+      const href = await page.getByTestId('collection-front').getAttribute('href');
+      await h.goto(`${base}${href}`);
+      await h.pause(900);
+      await h.scrollTo(360, 1200);
     },
   },
   {
