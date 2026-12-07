@@ -12,6 +12,9 @@ export type CaseProject = {
   launch?: string // waiting screen for free servers that sleep
   video?: string // base name of the recorded demo in /public/videos (desktop + mobile)
   githubUrl: string // empty for a private client repository
+  privateAccessUrl?: string // invitation-only area: replaces any source-code button
+  liveLabel?: "experience" // "Live experience" instead of "Live demo"
+  categories?: L10n[]
   stack: string[]
   shots: Shot[]
   tagline: L10n
@@ -30,6 +33,80 @@ export type CaseProject = {
 const alt = (en: string, fr: string, he: string, ru: string): L10n => ({ en, fr, he, ru })
 
 export const projects: CaseProject[] = [
+  {
+    slug: "elysium",
+    name: "ELYSIUM — The Hollywood Hills Estate",
+    year: "2026",
+    theme: { from: "#080A0C", to: "#1A1610", accent: "#C5A878", ink: "light" },
+    liveUrl: "https://elysium-luxury-estate.onrender.com",
+    launch: "elysium",
+    video: "elysium",
+    githubUrl: "", // private repository
+    privateAccessUrl: "https://elysium-luxury-estate.onrender.com/access",
+    liveLabel: "experience",
+    categories: [
+      alt("Full Stack Engineering", "Ingénierie full stack", "הנדסת Full Stack", "Full Stack-разработка"),
+      alt("Creative Development", "Développement créatif", "פיתוח קריאייטיב", "Креативная разработка"),
+      alt("Artificial Intelligence", "Intelligence artificielle", "בינה מלאכותית", "Искусственный интеллект"),
+      alt("Interactive 3D", "3D interactive", "תלת־ממד אינטראקטיבי", "Интерактивное 3D"),
+      alt("Real Estate Technology", "Technologie immobilière", "טכנולוגיית נדל״ן", "Технологии недвижимости"),
+      alt("UX/UI Design", "Design UX/UI", "עיצוב UX/UI", "UX/UI-дизайн"),
+    ],
+    stack: ["Next.js 15", "TypeScript", "Three.js", "React Three Fiber", "GSAP ScrollTrigger", "Zustand", "Tailwind CSS 4", "Vitest", "Playwright"],
+    shots: [
+      { src: "/projects/elysium-estate.jpg", device: "desktop", alt: alt("The ELYSIUM residence at golden hour, rendered in real time", "La résidence ELYSIUM à l'heure dorée, rendue en temps réel", "בית ELYSIUM בשעת הזהב, ברינדור בזמן אמת", "Резиденция ELYSIUM в золотой час, рендер в реальном времени") },
+      { src: "/projects/elysium-lounge.jpg", device: "desktop", alt: alt("The Grand Lounge in Night mode, with the glass wall facing Los Angeles", "Le grand salon en mode Nuit, avec la baie vitrée face à Los Angeles", "הסלון הגדול במצב לילה, עם קיר הזכוכית מול לוס אנג׳לס", "Большая гостиная в ночном режиме со стеклянной стеной на Лос-Анджелес") },
+      { src: "/projects/elysium-aquarium.jpg", device: "desktop", alt: alt("The glass bridge over the aquarium at the entrance", "Le pont de verre au-dessus de l'aquarium de l'entrée", "גשר הזכוכית מעל האקווריום בכניסה", "Стеклянный мост над аквариумом у входа") },
+      { src: "/projects/elysium-motor-court.jpg", device: "desktop", alt: alt("The motor court, the fountain and the garage with its concept cars", "La cour d'arrivée, la fontaine et le garage avec ses voitures concept", "חצר ההגעה, המזרקה והמוסך עם מכוניות הקונספט", "Подъездной двор, фонтан и гараж с концепт-карами") },
+      { src: "/projects/elysium-mobile.jpg", device: "mobile", alt: alt("Mobile view of the royal closet", "Vue mobile du dressing royal", "תצוגת נייד של חדר הארונות המלכותי", "Мобильный вид королевской гардеробной") },
+    ],
+    tagline: alt("Immersive Luxury Architecture & Intelligent Living", "Architecture de luxe immersive et vie intelligente", "אדריכלות יוקרה סוחפת וחיים חכמים", "Иммерсивная архитектура роскоши и умная жизнь"),
+    summary: alt(
+      "An exclusive digital real estate experience combining cinematic scroll-driven exploration, futuristic architectural visualization, luxury lifestyle design, interactive smart home technology and an intelligent private concierge.",
+      "Une expérience immobilière numérique exclusive qui réunit une exploration cinématique pilotée par le scroll, une visualisation architecturale futuriste, un design de vie de luxe, une maison connectée interactive et un concierge privé intelligent.",
+      "חוויית נדל״ן דיגיטלית בלעדית שמשלבת סיור קולנועי שמונע בגלילה, הדמיה אדריכלית עתידנית, עיצוב לייף־סטייל יוקרתי, טכנולוגיית בית חכם אינטראקטיבית וקונסיירז׳ פרטי חכם.",
+      "Эксклюзивный цифровой опыт в сфере недвижимости: кинематографичная прогулка по скроллу, футуристическая архитектурная визуализация, люксовый лайфстайл-дизайн, интерактивный умный дом и умный личный консьерж."),
+    context: alt(
+      "A personal 2026 project: a fictional estate in the Hollywood Hills, built to combine real-time 3D, scroll storytelling and a secure private area in one Next.js application.",
+      "Un projet personnel de 2026 : un domaine fictif dans les Hollywood Hills, conçu pour réunir 3D temps réel, narration au scroll et espace privé sécurisé dans une seule application Next.js.",
+      "פרויקט אישי מ-2026: אחוזה בדיונית בגבעות הוליווד, שנבנתה כדי לשלב תלת־ממד בזמן אמת, סיפור בגלילה ואזור פרטי מאובטח באפליקציית Next.js אחת.",
+      "Личный проект 2026 года: вымышленное поместье на Голливудских холмах, где 3D в реальном времени, история по скроллу и защищённая закрытая зона объединены в одном приложении Next.js."),
+    problem: alt(
+      "Luxury listings mostly show photo galleries and videos that cannot be explored, and the same house rarely looks consistent from one image to the next.",
+      "Les annonces de luxe montrent surtout des galeries de photos et des vidéos qu'on ne peut pas explorer, et la même maison change souvent d'une image à l'autre.",
+      "מודעות יוקרה מציגות בעיקר גלריות תמונות וסרטונים שאי אפשר לחקור, ולעתים קרובות אותו בית נראה שונה מתמונה לתמונה.",
+      "Объявления о люксовой недвижимости обычно показывают галереи фото и видео, которые нельзя исследовать, а один и тот же дом часто выглядит по-разному на разных снимках."),
+    solution: alt(
+      "One procedural 3D model of the whole estate, rendered with Three.js: an 18-stop scroll tour, a guided mode and free exploration, a smart home that changes the light, curtains, water and screens, and an invitation code checked on the server for the private dossier.",
+      "Un seul modèle 3D procédural de tout le domaine, rendu avec Three.js : une visite au scroll en 18 étapes, un mode guidé et l'exploration libre, une maison connectée qui change la lumière, les rideaux, l'eau et les écrans, et un code d'invitation vérifié sur le serveur pour le dossier privé.",
+      "מודל תלת־ממדי פרוצדורלי אחד של כל האחוזה, ברינדור Three.js: סיור גלילה ב-18 תחנות, מצב מודרך וחקירה חופשית, בית חכם שמשנה תאורה, וילונות, מים ומסכים, וקוד הזמנה שנבדק בשרת עבור התיק הפרטי.",
+      "Одна процедурная 3D-модель всего поместья на Three.js: тур по скроллу из 18 остановок, режим с гидом и свободное исследование, умный дом, меняющий свет, шторы, воду и экраны, и код приглашения, проверяемый на сервере, для закрытого досье."),
+    features: [
+      alt("Reversible 18-stop scroll tour, guided mode and free exploration", "Visite au scroll réversible en 18 étapes, mode guidé et exploration libre", "סיור גלילה הפיך ב-18 תחנות, מצב מודרך וחקירה חופשית", "Обратимый тур по скроллу из 18 остановок, режим с гидом и свободный осмотр"),
+      alt("Smart home: 10 modes from Sunrise to All Lights Off, 7 light zones, curtains, fireplaces, outdoor cinema", "Maison connectée : 10 modes du Lever du soleil à Tout éteindre, 7 zones de lumière, rideaux, cheminées, cinéma extérieur", "בית חכם: 10 מצבים מזריחה ועד כיבוי מלא, 7 אזורי תאורה, וילונות, קמינים וקולנוע חוץ", "Умный дом: 10 режимов от «Рассвета» до «Всё выключить», 7 зон света, шторы, камины, уличный кинотеатр"),
+      alt("AURA concierge in English and French: rule-based and fully in the browser", "Concierge AURA en anglais et en français : à base de règles, entièrement dans le navigateur", "קונסיירז׳ AURA באנגלית ובצרפתית: מבוסס כללים ופועל כולו בדפדפן", "Консьерж AURA на английском и французском: на правилах, полностью в браузере"),
+      alt("Clickable watch island, couture, original street art, Designer Oil Barrels and 16 concept cars", "Îlot de montres, couture, street art original, Designer Oil Barrels et 16 voitures concept, tous cliquables", "אי שעונים, אופנה עילית, אמנות רחוב מקורית, חביות מעוצבות ו-16 מכוניות קונספט — הכול לחיץ", "Остров с часами, кутюр, оригинальный стрит-арт, дизайнерские бочки и 16 концепт-каров — всё кликабельно"),
+      alt("Interactive plan on 4 levels and a dossier with a financing calculator", "Plan interactif sur 4 niveaux et dossier avec calculateur de financement", "תוכנית אינטראקטיבית ב-4 קומות ותיק נכס עם מחשבון מימון", "Интерактивный план на 4 уровнях и досье с калькулятором финансирования"),
+      alt("Private access by invitation code: scrypt hash, signed HttpOnly session, rate limiting", "Accès privé par code d'invitation : hash scrypt, session HttpOnly signée, limitation des tentatives", "גישה פרטית בקוד הזמנה: גיבוב scrypt, סשן HttpOnly חתום והגבלת ניסיונות", "Закрытый доступ по коду приглашения: хеш scrypt, подписанная HttpOnly-сессия, ограничение попыток"),
+    ],
+    architecture: [
+      { label: "Next.js 15 App Router", detail: alt("Pages, API routes and middleware on one free Render web service", "Pages, routes API et middleware sur un seul service web Render gratuit", "דפים, נתיבי API ו-middleware בשירות Render חינמי אחד", "Страницы, API-маршруты и middleware в одном бесплатном веб-сервисе Render") },
+      { label: "React Three Fiber", detail: alt("Procedural geometry and canvas textures; instancing for cars, trees, city and shelves", "Géométrie procédurale et textures canvas ; instancing pour les voitures, arbres, la ville et les étagères", "גאומטריה פרוצדורלית וטקסטורות canvas; Instancing למכוניות, עצים, העיר והמדפים", "Процедурная геометрия и canvas-текстуры; инстансинг для машин, деревьев, города и полок") },
+      { label: "GSAP + Zustand", detail: alt("ScrollTrigger drives a pure, tested camera path; stores drive the smart home", "ScrollTrigger pilote un trajet caméra pur et testé ; les stores pilotent la maison connectée", "ScrollTrigger מניע מסלול מצלמה טהור ונבדק; ה-stores מניעים את הבית החכם", "ScrollTrigger ведёт чистую протестированную траекторию камеры; сторы управляют умным домом") },
+    ],
+    challenges: [
+      alt("One coherent house: every room, image and video comes from the same model, so views never contradict each other.", "Une maison cohérente : chaque pièce, image et vidéo vient du même modèle, donc les vues ne se contredisent jamais.", "בית אחד עקבי: כל חדר, תמונה וסרטון מגיעים מאותו מודל, ולכן התצוגות לעולם לא סותרות זו את זו.", "Один цельный дом: каждая комната, изображение и видео — из одной модели, поэтому виды никогда не противоречат друг другу."),
+      alt("Running on a laptop: three quality levels, instancing and an automatic downgrade under 30 fps.", "Tourner sur un portable : trois niveaux de qualité, de l'instancing et une baisse automatique sous 30 fps.", "לרוץ על מחשב נייד: שלוש רמות איכות, Instancing והורדת איכות אוטומטית מתחת ל-30 fps.", "Работа на ноутбуке: три уровня качества, инстансинг и автоматическое снижение качества ниже 30 fps."),
+      alt("A private area in a public 3D app: the code is checked on the server and only the dossier and renders are protected — the 3D code itself stays public.", "Un espace privé dans une app 3D publique : le code est vérifié sur le serveur et seuls le dossier et les rendus sont protégés — le code 3D reste public.", "אזור פרטי באפליקציית תלת־ממד ציבורית: הקוד נבדק בשרת ורק התיק והרינדורים מוגנים — קוד התלת־ממד עצמו נשאר ציבורי.", "Закрытая зона в публичном 3D-приложении: код проверяется на сервере, защищены только досье и рендеры — сам 3D-код остаётся публичным."),
+    ],
+    quality: alt("35 unit tests and 19 Playwright tests (desktop and mobile emulation) in CI; strict TypeScript and ESLint.", "35 tests unitaires et 19 tests Playwright (bureau et émulation mobile) en CI ; TypeScript strict et ESLint.", "35 בדיקות יחידה ו-19 בדיקות Playwright (דסקטופ והדמיית נייד) ב-CI; TypeScript קפדני ו-ESLint.", "35 модульных и 19 тестов Playwright (десктоп и эмуляция мобильного) в CI; строгий TypeScript и ESLint."),
+    limits: alt(
+      "A fictional estate, not for sale; the figures are design targets. AURA is rule-based, with no language model. The Presidential Suite and the Grand Lounge are modelled; the other suites and lounges are on the plan only. Free server: the first visit can take up to a minute.",
+      "Un domaine fictif, pas à vendre ; les chiffres sont des objectifs de conception. AURA fonctionne avec des règles, sans modèle de langage. La suite présidentielle et le grand salon sont modélisés ; les autres suites et salons figurent seulement sur le plan. Serveur gratuit : la première visite peut prendre jusqu'à une minute.",
+      "אחוזה בדיונית שאינה למכירה; המספרים הם יעדי תכנון. AURA מבוססת כללים, בלי מודל שפה. הסוויטה הנשיאותית והסלון הגדול ממודלים; שאר הסוויטות והטרקלינים מופיעים רק בתוכנית. שרת חינמי: הביקור הראשון עשוי לקחת עד דקה.",
+      "Вымышленное поместье, не продаётся; цифры — проектные ориентиры. AURA работает на правилах, без языковой модели. Президентский люкс и Большая гостиная смоделированы; остальные люксы и гостиные есть только на плане. Бесплатный сервер: первый визит может занять до минуты."),
+    ai: alt("Built with an AI coding assistant from my brief; I reviewed the result, the tests and the security model.", "Réalisé avec un assistant de code IA à partir de mon cahier des charges ; j'ai relu le résultat, les tests et le modèle de sécurité.", "נבנה בעזרת עוזר קוד AI לפי האפיון שלי; בדקתי את התוצאה, הבדיקות ומודל האבטחה.", "Сделано с ИИ-ассистентом по моему техзаданию; я проверил результат, тесты и модель безопасности."),
+  },
   {
     slug: "futuristcards",
     name: "FuturistCards",

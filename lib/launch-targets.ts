@@ -15,6 +15,11 @@ export const launchTargets: Record<string, LaunchTarget> = {
     url: "https://app-fitwell.onrender.com",
     probe: "https://app-fitwell.onrender.com/static/products/zenmat.svg",
   },
+  elysium: {
+    name: "ELYSIUM",
+    url: "https://elysium-luxury-estate.onrender.com",
+    probe: "https://elysium-luxury-estate.onrender.com/stills/estate.jpg",
+  },
   bodyinstitut: {
     name: "Body Institut",
     url: "https://bodyinstitut.onrender.com",

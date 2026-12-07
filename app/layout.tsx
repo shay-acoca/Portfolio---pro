@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", 
 const heebo = Heebo({ subsets: ["hebrew"], variable: "--font-heebo", display: "swap" })
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-pro-1-27wk.onrender.com"
-const description = "Shay Acoca — Full Stack Developer in Jerusalem. React, Next.js, TypeScript, Node.js, Express, Django, MongoDB and PostgreSQL. Five deployed projects with case studies."
+const description = "Shay Acoca — Full Stack Developer in Jerusalem. React, Next.js, TypeScript, Node.js, Express, Django, MongoDB and PostgreSQL. Six deployed projects with case studies."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

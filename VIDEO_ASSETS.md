@@ -40,3 +40,12 @@ Total on disk: 11.2 MB for 10 clips. A visitor only downloads the clips of the s
 ## Re-recording
 
 Run the "Demo videos" workflow (Actions → Demo videos → Run workflow). Optional `only` input, for example `aureus,flavors`. It commits the new files to the branch it ran on.
+
+## ELYSIUM (different method)
+
+ELYSIUM is a real-time 3D scene, so its clips are rendered rather than screen-recorded: the app's own recorder (`scripts/record-video.mjs` in the ELYSIUM repository) opens a production build with `?record=1`, advances the 3D scene exactly 1/24 s per frame and captures each frame, then FFmpeg encodes MP4, WebM and a poster. Every frame is a real render of the model with the real interface captions; nothing is edited.
+
+| Clip | Size | Length | Content |
+|---|---|---|---|
+| `elysium-desktop` | 1280×720 | 14 s | Teaser: estate at golden hour, pivot doors, royal closet, infinity pool in Cinema mode |
+| `elysium-mobile` | 390×844 | 8.5 s | Motor court, watch island, pool at night |

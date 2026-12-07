@@ -3,7 +3,7 @@ import { mkdirSync } from "node:fs"
 
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]
 const LANGS = ["en", "fr", "he", "ru"] as const
-const PAGES = ["/", "/projects/futuristcards", "/projects/flavors-of-israel", "/projects/fitwell", "/projects/opticglass", "/projects/aureus", "/resume"]
+const PAGES = ["/", "/projects/elysium", "/projects/futuristcards", "/projects/flavors-of-israel", "/projects/fitwell", "/projects/opticglass", "/projects/aureus", "/resume"]
 const SHOTS = process.env.SHOTS_DIR
 
 async function setLang(page: Page, lang: string) {
@@ -73,9 +73,12 @@ test("navigation, CV and contact work", async ({ page, request }) => {
   await expect(page.locator('a[href="mailto:shayacoca20@gmail.com"]')).toHaveCount(1)
   await expect(page.locator('a[href^="mailto:shayacoca20@gmail.com?subject="]')).toHaveCount(1) // Aureus: source code on request
   await expect(page.locator('a[href="#projects"]').first()).toBeVisible()
-  for (const slug of ["futuristcards", "flavors-of-israel", "fitwell", "opticglass", "aureus"]) {
+  for (const slug of ["elysium", "futuristcards", "flavors-of-israel", "fitwell", "opticglass", "aureus"]) {
     await expect(page.locator(`a[href="/projects/${slug}"]`)).toHaveCount(1)
   }
+  // ELYSIUM: invitation-only area, no source-code button
+  await expect(page.locator('a[href="https://elysium-luxury-estate.onrender.com/access"]')).toHaveCount(1)
+  await expect(page.locator('a[href="/launch/elysium"]')).toHaveCount(1)
   const internal = await page.evaluate(() => [...new Set([...document.querySelectorAll("a[href^='/']")].map((a) => (a as HTMLAnchorElement).getAttribute("href")!))])
   for (const href of internal.filter((h) => !h.startsWith("/launch/"))) {
     const res = await request.get(href.split("#")[0])

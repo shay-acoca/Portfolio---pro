@@ -20,8 +20,8 @@ const en = {
   },
   skills: { eyebrow: "02 · Skills", title: "What I build with.", subtitle: "Technologies I use in the projects below — no invented percentages." },
   work: {
-    eyebrow: "03 · Projects", title: "Selected work.", subtitle: "Five deployed applications. Real screenshots, real links, honest limits.",
-    live: "Live demo", code: "Source code", private: "Source code on request", caseStudy: "Case study", features: "Highlights", stack: "Stack", wakes: "Free server: may take up to a minute to wake.", demo: "Recorded demo", pause: "Pause the demo video", play: "Play the demo video",
+    eyebrow: "03 · Projects", title: "Selected work.", subtitle: "Six deployed applications. Real screenshots, real links, honest limits.",
+    live: "Live demo", experience: "Live experience", requestAccess: "Request private access", code: "Source code", private: "Source code on request", caseStudy: "Case study", features: "Highlights", stack: "Stack", wakes: "Free server: may take up to a minute to wake.", demo: "Recorded demo", pause: "Pause the demo video", play: "Play the demo video",
   },
   journey: { eyebrow: "04 · Journey", title: "The path so far.", present: "present" },
   cv: { eyebrow: "05 · CV", title: "My CV, ready to read.", subtitle: "One page, kept up to date. Available in the languages below.", download: "Download", open: "Open", print: "Printable version" },
@@ -57,8 +57,8 @@ const fr: Dict = {
   },
   skills: { eyebrow: "02 · Compétences", title: "Avec quoi je construis.", subtitle: "Les technologies utilisées dans les projets ci-dessous, sans pourcentages inventés." },
   work: {
-    eyebrow: "03 · Projets", title: "Réalisations.", subtitle: "Cinq applications déployées. Vraies captures, vrais liens, limites assumées.",
-    live: "Voir la démo", code: "Code source", private: "Code source sur demande", caseStudy: "Étude de cas", features: "Points forts", stack: "Technologies", wakes: "Serveur gratuit : jusqu'à une minute pour se réveiller.", demo: "Démo enregistrée", pause: "Mettre la vidéo en pause", play: "Lire la vidéo de démonstration",
+    eyebrow: "03 · Projets", title: "Réalisations.", subtitle: "Six applications déployées. Vraies captures, vrais liens, limites assumées.",
+    live: "Voir la démo", experience: "Vivre l'expérience", requestAccess: "Demander un accès privé", code: "Code source", private: "Code source sur demande", caseStudy: "Étude de cas", features: "Points forts", stack: "Technologies", wakes: "Serveur gratuit : jusqu'à une minute pour se réveiller.", demo: "Démo enregistrée", pause: "Mettre la vidéo en pause", play: "Lire la vidéo de démonstration",
   },
   journey: { eyebrow: "04 · Parcours", title: "Le chemin parcouru.", present: "aujourd'hui" },
   cv: { eyebrow: "05 · CV", title: "Mon CV, prêt à lire.", subtitle: "Une page, tenue à jour. Disponible dans les langues ci-dessous.", download: "Télécharger", open: "Ouvrir", print: "Version imprimable" },
@@ -92,8 +92,8 @@ const he: Dict = {
   },
   skills: { eyebrow: "02 · כישורים", title: "עם מה אני בונה.", subtitle: "הטכנולוגיות שבהן השתמשתי בפרויקטים למטה, בלי אחוזים מומצאים." },
   work: {
-    eyebrow: "03 · פרויקטים", title: "עבודות נבחרות.", subtitle: "חמש אפליקציות פרוסות. צילומי מסך אמיתיים, קישורים אמיתיים ומגבלות כנות.",
-    live: "לדמו החי", code: "קוד מקור", private: "קוד מקור לפי בקשה", caseStudy: "חקר מקרה", features: "עיקרי הדברים", stack: "טכנולוגיות", wakes: "שרת חינמי: עשוי לקחת עד דקה להתעורר.", demo: "הדגמה מוקלטת", pause: "השהיית סרטון ההדגמה", play: "הפעלת סרטון ההדגמה",
+    eyebrow: "03 · פרויקטים", title: "עבודות נבחרות.", subtitle: "שש אפליקציות פרוסות. צילומי מסך אמיתיים, קישורים אמיתיים ומגבלות כנות.",
+    live: "לדמו החי", experience: "לחוויה החיה", requestAccess: "בקשת גישה פרטית", code: "קוד מקור", private: "קוד מקור לפי בקשה", caseStudy: "חקר מקרה", features: "עיקרי הדברים", stack: "טכנולוגיות", wakes: "שרת חינמי: עשוי לקחת עד דקה להתעורר.", demo: "הדגמה מוקלטת", pause: "השהיית סרטון ההדגמה", play: "הפעלת סרטון ההדגמה",
   },
   journey: { eyebrow: "04 · מסלול", title: "הדרך עד כה.", present: "היום" },
   cv: { eyebrow: "05 · קורות חיים", title: "קורות החיים שלי.", subtitle: "עמוד אחד, מעודכן. זמין בשפות הבאות.", download: "הורדה", open: "פתיחה", print: "גרסה להדפסה" },
@@ -127,8 +127,8 @@ const ru: Dict = {
   },
   skills: { eyebrow: "02 · Навыки", title: "Чем я пользуюсь.", subtitle: "Технологии из проектов ниже — без выдуманных процентов." },
   work: {
-    eyebrow: "03 · Проекты", title: "Избранные работы.", subtitle: "Пять развёрнутых приложений. Настоящие скриншоты, рабочие ссылки, честные ограничения.",
-    live: "Открыть демо", code: "Исходный код", private: "Код по запросу", caseStudy: "Кейс", features: "Главное", stack: "Технологии", wakes: "Бесплатный сервер: пробуждение может занять до минуты.", demo: "Запись демо", pause: "Поставить видео на паузу", play: "Воспроизвести демо-видео",
+    eyebrow: "03 · Проекты", title: "Избранные работы.", subtitle: "Шесть развёрнутых приложений. Настоящие скриншоты, рабочие ссылки, честные ограничения.",
+    live: "Открыть демо", experience: "Открыть 3D-тур", requestAccess: "Запросить закрытый доступ", code: "Исходный код", private: "Код по запросу", caseStudy: "Кейс", features: "Главное", stack: "Технологии", wakes: "Бесплатный сервер: пробуждение может занять до минуты.", demo: "Запись демо", pause: "Поставить видео на паузу", play: "Воспроизвести демо-видео",
   },
   journey: { eyebrow: "04 · Путь", title: "Пройденный путь.", present: "сейчас" },
   cv: { eyebrow: "05 · Резюме", title: "Моё резюме.", subtitle: "Одна страница, всегда актуальна. Доступна на языках ниже.", download: "Скачать", open: "Открыть", print: "Версия для печати" },
