@@ -1,22 +1,16 @@
 import { NextRequest, NextResponse } from "next/server"
 import { connectToDatabase } from "@/lib/mongodb"
 import ContactMessage from "@/lib/models/ContactMessage"
+import { isAdminAuthorized, rateLimited, tooManyRequests } from "@/lib/security"
 
 export const dynamic = 'force-dynamic'
 
 const ALLOWED_TYPES = ["recruteur", "startup", "partenariat", "autre"]
 
-function isAdminAuthorized(request: NextRequest): boolean {
-  const adminPassword = process.env.ADMIN_PASSWORD
-  if (!adminPassword) return false
-
-  const authHeader = request.headers.get("authorization") || ""
-  const expected = `Bearer ${adminPassword}`
-  return authHeader === expected
-}
 
 export async function POST(request: NextRequest) {
   try {
+    if (rateLimited(request, "contact", 5, 10 * 60_000)) return tooManyRequests()
     const body = await request.json()
     const { name, email, company, type, subject, message } = body
 
@@ -25,6 +19,11 @@ export async function POST(request: NextRequest) {
         { success: false, error: "Name, email and message are required" },
         { status: 400 }
       )
+    }
+
+    const tooLong = String(name).length > 100 || String(email).length > 254 || String(company ?? "").length > 120 || String(subject ?? "").length > 200 || String(message).length > 5000
+    if (tooLong || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim())) {
+      return NextResponse.json({ success: false, error: "Invalid fields" }, { status: 400 })
     }
 
     const safeType = ALLOWED_TYPES.includes(type) ? type : "autre"
@@ -42,7 +41,7 @@ export async function POST(request: NextRequest) {
     })
 
     return NextResponse.json(
-      { success: true, message: created },
+      { success: true, id: String(created._id) },
       { status: 201 }
     )
   } catch (error) {
@@ -56,6 +55,7 @@ export async function POST(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
+    if (rateLimited(request, "admin", 60, 15 * 60_000)) return tooManyRequests()
     if (!isAdminAuthorized(request)) {
       return NextResponse.json(
         { success: false, error: "Unauthorized" },

@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
+import { rateLimited, safeEqual, tooManyRequests } from "@/lib/security"
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(request: NextRequest) {
   try {
+    // 10 attempts per 15 minutes and per address: slows down password guessing.
+    if (rateLimited(request, "auth", 10, 15 * 60_000)) return tooManyRequests()
     const adminPassword = process.env.ADMIN_PASSWORD
 
     if (!adminPassword) {
@@ -23,7 +26,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    if (password === adminPassword) {
+    if (safeEqual(password, adminPassword)) {
       return NextResponse.json({ success: true })
     }
 

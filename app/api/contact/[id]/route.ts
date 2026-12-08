@@ -1,19 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
 import { connectToDatabase } from "@/lib/mongodb"
 import ContactMessage from "@/lib/models/ContactMessage"
+import { isAdminAuthorized, rateLimited, tooManyRequests } from "@/lib/security"
 
 export const dynamic = 'force-dynamic'
 
 const ALLOWED_STATUS = ["nouveau", "lu", "archive"]
 
-function isAdminAuthorized(request: NextRequest): boolean {
-  const adminPassword = process.env.ADMIN_PASSWORD
-  if (!adminPassword) return false
-
-  const authHeader = request.headers.get("authorization") || ""
-  const expected = `Bearer ${adminPassword}`
-  return authHeader === expected
-}
 
 export async function PATCH(
   request: NextRequest,
@@ -21,6 +14,7 @@ export async function PATCH(
 ) {
   const { id } = await params
   try {
+    if (rateLimited(request, "admin", 60, 15 * 60_000)) return tooManyRequests()
     if (!isAdminAuthorized(request)) {
       return NextResponse.json(
         { success: false, error: "Unauthorized" },
@@ -69,6 +63,7 @@ export async function DELETE(
 ) {
   const { id } = await params
   try {
+    if (rateLimited(request, "admin", 60, 15 * 60_000)) return tooManyRequests()
     if (!isAdminAuthorized(request)) {
       return NextResponse.json(
         { success: false, error: "Unauthorized" },
