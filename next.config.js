@@ -1,7 +1,13 @@
 /** @type {import('next').NextConfig} */
+// STATIC_EXPORT=1 builds the public site as plain files (Render static site: free, never sleeps).
+// The admin page and the API routes only exist in the server build.
+const staticExport = process.env.STATIC_EXPORT === "1"
+
 const nextConfig = {
   reactStrictMode: true,
+  ...(staticExport ? { output: "export", trailingSlash: true } : {}),
   images: {
+    unoptimized: staticExport,
     remotePatterns: [
       {
         protocol: 'https',
