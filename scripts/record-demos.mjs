@@ -191,6 +191,16 @@ function helpers(page, t0, kind) {
 
 const visible = (page, selector) => page.locator(`${selector} >> visible=true`);
 
+// Still capture for a project card (public/projects/<name>.jpg), cut out of the video, cursor hidden.
+async function still(page, h, name) {
+  h.off();
+  await page.evaluate(() => document.getElementById('__demo_cursor')?.style.setProperty('visibility', 'hidden'));
+  mkdirSync(`${OUT}/../projects`, { recursive: true });
+  await page.screenshot({ path: `${OUT}/../projects/${name}.jpg`, type: 'jpeg', quality: 82 });
+  await page.evaluate(() => document.getElementById('__demo_cursor')?.style.removeProperty('visibility'));
+  h.on();
+}
+
 const DEMOS = [
   {
     id: 'futuristcards',
@@ -366,6 +376,46 @@ const DEMOS = [
       await h.click(page.getByTestId('event-CPI'), { pause: 600 });
       await h.scroll(-640);
       await h.pause(1200);
+    },
+  },
+  {
+    id: 'voltroute',
+    base: 'https://voltroute-ai-qnvj.onrender.com',
+    // identity → choose a car → compatible chargers on the map of Israel → home charging → dashboard
+    async desktop(page, h, base) {
+      await h.goto(`${base}/`);
+      await h.pause(1500);
+      await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 900 }));
+      await still(page, h, 'voltroute-home');
+      await h.scroll(650, 1300);
+      await h.goto(`${base}/vehicles`);
+      await h.pause(700);
+      await h.maybe('set vehicle', () => h.click(visible(page, '[data-testid="vehicle-card"]').first().getByRole('button', { name: 'Set as my vehicle' }), { pause: 800 }));
+      await h.goto(`${base}/map`);
+      await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
+      await h.pause(1200);
+      await h.maybe('fastest compatible', () => h.click(page.getByRole('tab', { name: 'Fastest compatible' }), { pause: 1400 }));
+      await still(page, h, 'voltroute-map');
+      await h.goto(`${base}/home-charging`);
+      await h.pause(600);
+      await h.maybe('villa', () => h.click(page.getByRole('radio', { name: 'Modern villa' }), { pause: 1100 }));
+      await still(page, h, 'voltroute-home-charging');
+      await h.goto(`${base}/dashboard`);
+      await h.pause(1300);
+      await still(page, h, 'voltroute-dashboard');
+    },
+    async mobile(page, h, base) {
+      await h.goto(`${base}/`);
+      await h.pause(1300);
+      await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 700 }));
+      await still(page, h, 'voltroute-mobile');
+      await h.goto(`${base}/map`);
+      await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
+      await h.pause(900);
+      await h.maybe('fastest compatible', () => h.click(page.getByRole('tab', { name: 'Fastest compatible' }), { pause: 1200 }));
+      await h.scroll(480, 1200);
+      await h.goto(`${base}/home-charging`);
+      await h.pause(1400);
     },
   },
 ];
