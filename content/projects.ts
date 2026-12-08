@@ -387,8 +387,8 @@ export const projects: CaseProject[] = [
     year: "2026",
     theme: { from: "#080A0C", to: "#15191E", accent: "#3984FF", ink: "light" },
     liveUrl: "https://voltroute-ai-qnvj.onrender.com",
+    githubUrl: "", // private repository: available upon request
     video: "voltroute",
-    githubUrl: "https://github.com/shay-acoca/VOLROUTE",
     stack: ["React 19", "TypeScript", "Vite", "three.js", "React Router", "MapLibre GL", "Tailwind CSS 4", "OpenStreetMap", "Vitest", "Playwright"],
     shots: [
       { src: "/projects/voltroute-3d.jpg", device: "desktop", alt: alt("Real-time 3D tour: the see-through car shows its battery modules, motors and cooling loop", "Visite 3D en temps réel : la voiture transparente montre ses modules de batterie, ses moteurs et son circuit de refroidissement", "סיור תלת־ממד בזמן אמת: הרכב השקוף מציג את מודולי הסוללה, המנועים ומעגל הקירור", "3D-тур в реальном времени: прозрачная машина показывает модули батареи, моторы и контур охлаждения") },

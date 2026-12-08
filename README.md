@@ -35,7 +35,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how to add a project.
 
 ## Docs
 
-[Design system](docs/DESIGN_SYSTEM.md) · [Architecture](docs/ARCHITECTURE.md) · [Performance](docs/PERFORMANCE.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Progress](MASTER_PROGRESS.md) · Screenshots in `docs/screenshots/`
+[Design system](docs/DESIGN_SYSTEM.md) · [Architecture](docs/ARCHITECTURE.md) · [Performance](docs/PERFORMANCE.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · Screenshots in `docs/screenshots/`
 
 ## Development
 
@@ -73,11 +73,6 @@ npx playwright test  # after a build
 ### Fichiers de Documentation
 
 - README.md - Documentation principale du projet
-- PROJECT_STRUCTURE.md - Ce fichier, structure du projet
-- RENDER_DEPLOYMENT_GUIDE.md - Guide de deploiement sur Render
-- RENDER_SETUP_INSTRUCTIONS.md - Instructions de setup Render
-- LINKEDIN_TEXTS.md - Textes pour LinkedIn
-- PORTFOLIO_COMPLETE_CONTENT.md - Contenu complet du portfolio
 
 ### Fichiers de Deploiement
 
