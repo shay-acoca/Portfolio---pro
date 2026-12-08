@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-pro-1-27wk.onrender.com"
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://shay-acoca.onrender.com"
 
 // Generated at build time (also required by the static export).
 export const dynamic = "force-static"

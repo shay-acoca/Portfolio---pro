@@ -6,7 +6,7 @@
 
 Mon portfolio de développeur. Il présente sept projets déployés, chacun avec une démo enregistrée, une étude de cas, les technologies et des limites honnêtes. Il est disponible en anglais, français, hébreu et russe.
 
-**En ligne :** https://portfolio-pro-1-27wk.onrender.com
+**En ligne :** https://shay-acoca.onrender.com (toujours disponible). La version serveur, avec la page d'administration, tourne aussi sur https://portfolio-pro-1-27wk.onrender.com.
 
 ## Ce qu'il fait
 

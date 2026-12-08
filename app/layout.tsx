@@ -8,7 +8,7 @@ import { projects } from "@/content/projects"
 const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" })
 const heebo = Heebo({ subsets: ["hebrew"], variable: "--font-heebo", display: "swap" })
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-pro-1-27wk.onrender.com"
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://shay-acoca.onrender.com"
 const description = "Shay Acoca — Full Stack Developer in Jerusalem. React, Next.js, TypeScript, Node.js, Express, Django, MongoDB and PostgreSQL. Seven deployed projects with case studies."
 
 export const metadata: Metadata = {
