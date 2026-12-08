@@ -4,8 +4,6 @@ import { motion } from "framer-motion"
 import { useLanguage } from "@/lib/language-context"
 import Link from "next/link"
 
-export const dynamic = 'force-dynamic'
-
 export default function ResumePage() {
   const { language, setLanguage } = useLanguage()
 
