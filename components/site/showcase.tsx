@@ -43,22 +43,23 @@ function ProjectScene({ p, index }: { p: CaseProject; index: number }) {
   // The phone slides in from the side as the scene arrives (movement only, never hidden).
   const slide = useTransform(scrollYProgress, [0.05, 0.4], [reduce ? 0 : 48, 0])
   const dark = p.theme.ink === "dark"
+  const c = p.card ?? p
   const main = p.shots[0]
   const second = p.shots[1]
   const phone = p.shots.find((s) => s.device === "mobile")
 
   return (
-    <article ref={ref} aria-labelledby={`p-${p.slug}`} className="relative isolate overflow-hidden rounded-[2.5rem] ring-1 ring-white/10" style={{ background: `linear-gradient(160deg, ${p.theme.from}, ${p.theme.to})` }}>
+    <article ref={ref} aria-labelledby={`p-${p.slug}`} className="relative isolate flex flex-col justify-center overflow-hidden rounded-[2.5rem] ring-1 ring-white/10" style={{ background: `linear-gradient(160deg, ${p.theme.from}, ${p.theme.to})` }}>
       <div aria-hidden className="absolute -top-40 end-0 -z-10 h-[36rem] w-[36rem] rounded-full opacity-30 blur-3xl" style={{ background: p.theme.accent }} />
       <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-14 lg:p-14">
         <div className={dark ? "text-obsidian" : "text-porcelain"}>
           <p className={`text-xs font-semibold uppercase tracking-[0.28em] ${dark ? "text-obsidian/60" : "text-titanium"}`}>{String(index + 1).padStart(2, "0")} · {p.year}</p>
-          <h3 id={`p-${p.slug}`} className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">{p.name}</h3>
-          <p className="mt-3 text-xl font-medium" style={{ color: p.theme.accent }}>{l(p.tagline)}</p>
-          <p className={`mt-5 leading-relaxed ${dark ? "text-obsidian/75" : "text-silver"}`}>{l(p.summary)}</p>
+          <h3 id={`p-${p.slug}`} className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">{p.card?.name ?? p.name}</h3>
+          <p className="mt-3 text-xl font-medium" style={{ color: p.theme.accent }}>{l(c.tagline)}</p>
+          <p className={`mt-5 leading-relaxed ${dark ? "text-obsidian/75" : "text-silver"}`}>{l(c.summary)}</p>
           <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] opacity-70">{t.work.features}</p>
           <ul className="mt-3 space-y-2">
-            {p.features.slice(0, 4).map((f) => (
+            {c.features.slice(0, 4).map((f) => (
               <li key={f.en} className={`flex gap-3 text-[15px] ${dark ? "text-obsidian/85" : "text-silver"}`}>
                 <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: p.theme.accent }} />{l(f)}
               </li>
@@ -95,7 +96,8 @@ export function Showcase() {
   return (
     <section id="projects" className="section">
       <Heading eyebrow={t.work.eyebrow} title={t.work.title} subtitle={t.work.subtitle} />
-      <div className="space-y-10 md:space-y-16">
+      {/* Equal rows: every project card takes the height of the tallest one, content centred inside. */}
+      <div className="grid gap-10 [grid-auto-rows:1fr] md:gap-16">
         {projects.map((p, i) => <ProjectScene key={p.slug} p={p} index={i} />)}
       </div>
     </section>
