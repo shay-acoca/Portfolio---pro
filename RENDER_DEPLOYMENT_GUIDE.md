@@ -40,7 +40,7 @@ Ajoutez les variables d'environnement suivantes:
 
 ```bash
 NODE_VERSION=18
-MONGODB_URI=mongodb+srv://shayaco05_db_user:jLzjvbSdYJlwntcB@cluster0.ticelk0.mongodb.net/portfolio?retryWrites=true&w=majority&appName=Cluster0
+MONGODB_URI=mongodb+srv://<DB_USER>:<DB_PASSWORD>@<CLUSTER_HOST>/portfolio?retryWrites=true&w=majority&appName=Cluster0
 ADMIN_PASSWORD=Givenchy26@
 ```
 

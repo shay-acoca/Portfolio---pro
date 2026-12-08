@@ -14,11 +14,20 @@ export function ProjectLinks({ p, withCase = true }: { p: CaseProject; withCase?
   const { t } = useT()
   return (
     <div className="flex flex-wrap gap-3">
-      <a href={demoHref(p)} target="_blank" rel="noreferrer" className="btn-primary">{t.work.live} ↗</a>
-      {p.githubUrl
-        ? <a href={p.githubUrl} target="_blank" rel="noreferrer" className="btn-ghost">{t.work.code} ↗</a>
-        : <a href={`mailto:shayacoca20@gmail.com?subject=${encodeURIComponent(`Source code request: ${p.name}`)}`} className="btn-ghost">{t.work.private} ✉</a>}
-      {withCase && <Link href={`/projects/${p.slug}`} className="btn-ghost">{t.work.caseStudy} →</Link>}
+      <a href={demoHref(p)} target="_blank" rel="noreferrer" className="btn-primary">{p.liveLabel === "experience" ? t.work.experience : t.work.live} ↗</a>
+      {p.privateAccessUrl ? (
+        <>
+          {withCase && <Link href={`/projects/${p.slug}`} className="btn-ghost">{t.work.caseStudy} →</Link>}
+          <a href={p.privateAccessUrl} target="_blank" rel="noreferrer" className="btn-ghost">{t.work.requestAccess} ↗</a>
+        </>
+      ) : (
+        <>
+          {p.githubUrl
+            ? <a href={p.githubUrl} target="_blank" rel="noreferrer" className="btn-ghost">{t.work.code} ↗</a>
+            : <a href={`mailto:shayacoca20@gmail.com?subject=${encodeURIComponent(`Source code request: ${p.name}`)}`} className="btn-ghost">{t.work.private} ✉</a>}
+          {withCase && <Link href={`/projects/${p.slug}`} className="btn-ghost">{t.work.caseStudy} →</Link>}
+        </>
+      )}
     </div>
   )
 }

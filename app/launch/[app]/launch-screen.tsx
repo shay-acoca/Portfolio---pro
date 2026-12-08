@@ -79,6 +79,8 @@ export function LaunchScreen({ target }: { target: LaunchTarget }) {
           >
             {t.openNow}
           </a>
+          {/* A full page load lands on the projects section; kept as a plain link on purpose. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/#projects"
             className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-sm font-medium rounded-lg transition-all border border-gray-700"

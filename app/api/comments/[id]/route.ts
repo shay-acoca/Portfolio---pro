@@ -6,8 +6,9 @@ export const dynamic = 'force-dynamic'
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     const { searchParams } = new URL(request.url)
     const authorEmail = searchParams.get("authorEmail")
@@ -21,7 +22,7 @@ export async function DELETE(
 
     await connectToDatabase()
 
-    const comment = await Comment.findById(params.id)
+    const comment = await Comment.findById(id)
 
     if (!comment) {
       return NextResponse.json(
@@ -37,7 +38,7 @@ export async function DELETE(
       )
     }
 
-    await Comment.findByIdAndDelete(params.id)
+    await Comment.findByIdAndDelete(id)
 
     return NextResponse.json({ success: true })
   } catch (error) {

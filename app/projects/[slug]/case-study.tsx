@@ -29,6 +29,7 @@ export function CaseStudy({ index }: { index: number }) {
             <h1 className="mt-4 text-display font-semibold text-porcelain">{p.name}</h1>
             <p className="mt-4 text-2xl font-medium" style={{ color: p.theme.accent }}>{l(p.tagline)}</p>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-silver">{l(p.summary)}</p>
+            {p.categories && <ul className="mt-6 flex flex-wrap gap-2" aria-label="Categories">{p.categories.map((c) => <li key={c.en} className="rounded-full border px-3 py-1 text-xs" style={{ borderColor: `${p.theme.accent}66`, color: p.theme.accent }}>{l(c)}</li>)}</ul>}
             <div className="mt-8"><ProjectLinks p={p} withCase={false} /></div>
             <a href="#architecture" className="mt-2 inline-flex min-h-[44px] items-center text-sm text-titanium underline-offset-4 hover:underline">{t.cs.arch} ↓</a>
             <div className="mt-14"><BrowserFrame src={p.shots[0].src} alt={l(p.shots[0].alt)} url={p.liveUrl} priority /></div>

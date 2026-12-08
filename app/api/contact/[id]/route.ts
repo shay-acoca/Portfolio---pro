@@ -17,8 +17,9 @@ function isAdminAuthorized(request: NextRequest): boolean {
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     if (!isAdminAuthorized(request)) {
       return NextResponse.json(
@@ -40,7 +41,7 @@ export async function PATCH(
     await connectToDatabase()
 
     const updated = await ContactMessage.findByIdAndUpdate(
-      params.id,
+      id,
       { status },
       { new: true }
     )
@@ -64,8 +65,9 @@ export async function PATCH(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params
   try {
     if (!isAdminAuthorized(request)) {
       return NextResponse.json(
@@ -76,7 +78,7 @@ export async function DELETE(
 
     await connectToDatabase()
 
-    const deleted = await ContactMessage.findByIdAndDelete(params.id)
+    const deleted = await ContactMessage.findByIdAndDelete(id)
 
     if (!deleted) {
       return NextResponse.json(

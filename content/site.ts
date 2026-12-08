@@ -78,10 +78,10 @@ export const journey: { period: string; title: L10n; place: L10n; text: L10n }[]
     title: { en: "Full Stack Developer — personal projects", fr: "Développeur Full Stack — projets personnels", he: "מפתח Full Stack — פרויקטים אישיים", ru: "Full Stack-разработчик — личные проекты" },
     place: { en: "Portfolio & web creation", fr: "Portfolio et création web", he: "תיק עבודות ובניית אתרים", ru: "Портфолио и веб-разработка" },
     text: {
-      en: "Five deployed applications: REST APIs, JWT auth, tests, CI, free cloud hosting. Rebuilt in 2026 with AI-assisted development.",
-      fr: "Cinq applications déployées : API REST, authentification JWT, tests, CI, hébergement cloud gratuit. Reconstruites en 2026 avec un développement assisté par IA.",
-      he: "חמש אפליקציות פרוסות: ממשקי REST, אימות JWT, בדיקות, CI ואחסון ענן חינמי. נבנו מחדש ב-2026 בפיתוח בסיוע AI.",
-      ru: "Пять развёрнутых приложений: REST API, JWT-аутентификация, тесты, CI, бесплатный хостинг. Переработаны в 2026 году с помощью ИИ.",
+      en: "Six deployed applications: REST APIs, JWT auth, real-time 3D, tests, CI, free cloud hosting. Built or rebuilt in 2026 with AI-assisted development.",
+      fr: "Six applications déployées : API REST, authentification JWT, 3D temps réel, tests, CI, hébergement cloud gratuit. Créées ou reconstruites en 2026 avec un développement assisté par IA.",
+      he: "שש אפליקציות פרוסות: ממשקי REST, אימות JWT, תלת־ממד בזמן אמת, בדיקות, CI ואחסון ענן חינמי. נבנו או נבנו מחדש ב-2026 בפיתוח בסיוע AI.",
+      ru: "Шесть развёрнутых приложений: REST API, JWT-аутентификация, 3D в реальном времени, тесты, CI, бесплатный хостинг. Созданы или переработаны в 2026 году с помощью ИИ.",
     },
   },
 ]
