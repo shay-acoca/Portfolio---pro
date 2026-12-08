@@ -381,12 +381,22 @@ const DEMOS = [
   {
     id: 'voltroute',
     base: 'https://voltroute-ai-qnvj.onrender.com',
-    // identity → 3D car tour (turn, charge port, see-through platform) → tilted 3D map → interactive 3D anatomy
+    // identity → your car and battery (gauge, range) → 3D car tour → dashboard cockpit → tilted 3D map
     async desktop(page, h, base) {
       await h.goto(`${base}/`);
       await h.pause(1000);
       if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 700 }));
-      await still(page, h, 'voltroute-home');
+      const quick = page.getByTestId('quick-start');
+      await h.maybe('quick start', async () => {
+        const qTop = await quick.evaluate((el) => el.getBoundingClientRect().top + scrollY - 260);
+        await h.scrollTo(qTop, 900);
+        await h.hover(quick.locator('select').first(), 300);
+        await quick.locator('select').first().selectOption('tesla-model-y-rwd-juniper-2025');
+        await h.pause(700);
+        await page.getByTestId('soc-slider').fill('45');
+        await h.pause(1200);
+        await still(page, h, 'voltroute-home');
+      });
       const tour = page.locator('section[aria-label="The car in 3D, view by view"]');
       const top = await tour.evaluate((el) => el.getBoundingClientRect().top + scrollY - 64);
       await h.scrollTo(top, 1000);
@@ -396,10 +406,20 @@ const DEMOS = [
       await h.pause(900);
       const travel = await tour.evaluate((el) => el.offsetHeight - innerHeight + 64);
       for (let k = 1; k <= 5; k++) {
-        await h.scrollTo(top + (travel * k) / 5, 1100);
-        await h.pause(k === 4 ? 2000 : 800);
+        await h.scrollTo(top + (travel * k) / 5, 1000);
+        await h.pause(k === 4 ? 1600 : 600);
         if (k === 4) await still(page, h, 'voltroute-3d');
       }
+      await h.goto(`${base}/dashboard`);
+      await h.maybe('dashboard', async () => {
+        h.off();
+        await page.getByTestId('next-charger').getByText('To 80 %').waitFor({ timeout: 60000 });
+        h.on();
+        await h.pause(1400);
+        await still(page, h, 'voltroute-dashboard');
+        await h.hover(page.getByTestId('route-card').locator('select'), 400);
+        await h.pause(900);
+      });
       await h.goto(`${base}/map`);
       h.off();
       await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
@@ -407,19 +427,20 @@ const DEMOS = [
       h.on();
       await h.pause(1600);
       await still(page, h, 'voltroute-map');
-      await h.goto(`${base}/anatomy`);
-      h.off();
-      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
-      h.on();
-      await h.pause(800);
-      await h.maybe('motor', () => h.click(page.getByTestId('part-motor'), { pause: 2000 }));
-      await still(page, h, 'voltroute-anatomy');
     },
     async mobile(page, h, base) {
       await h.goto(`${base}/`);
       await h.pause(900);
       if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 600 }));
-      await still(page, h, 'voltroute-mobile');
+      await h.maybe('quick start', async () => {
+        const quick = page.getByTestId('quick-start');
+        const qTop = await quick.evaluate((el) => el.getBoundingClientRect().top + scrollY - 70);
+        await h.scrollTo(qTop, 900);
+        await quick.locator('select').first().selectOption('tesla-model-y-rwd-juniper-2025');
+        await page.getByTestId('soc-slider').fill('45');
+        await h.pause(1200);
+        await still(page, h, 'voltroute-mobile');
+      });
       const tour = page.locator('section[aria-label="The car in 3D, view by view"]');
       const top = await tour.evaluate((el) => el.getBoundingClientRect().top + scrollY - 64);
       await h.scrollTo(top, 900);
