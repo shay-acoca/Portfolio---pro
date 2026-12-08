@@ -381,56 +381,62 @@ const DEMOS = [
   {
     id: 'voltroute',
     base: 'https://voltroute-ai-qnvj.onrender.com',
-    // identity → choose a car → compatible chargers on the map of Israel → home charging → dashboard
+    // identity → 3D car tour (turn, charge port, see-through platform) → tilted 3D map → interactive 3D anatomy
     async desktop(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(1500);
-      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 900 }));
+      await h.pause(1000);
+      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 700 }));
       await still(page, h, 'voltroute-home');
-      await h.scroll(650, 1300);
-      await h.goto(`${base}/vehicles`);
-      await h.pause(700);
-      await h.maybe('set vehicle', () => h.click(visible(page, '[data-testid="vehicle-card"]').first().getByRole('button', { name: 'Set as my vehicle' }), { pause: 800 }));
+      const tour = page.locator('section[aria-label="The car in 3D, view by view"]');
+      const top = await tour.evaluate((el) => el.getBoundingClientRect().top + scrollY - 64);
+      await h.scrollTo(top, 1000);
+      h.off();
+      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
+      h.on();
+      await h.pause(900);
+      const travel = await tour.evaluate((el) => el.offsetHeight - innerHeight + 64);
+      for (let k = 1; k <= 5; k++) {
+        await h.scrollTo(top + (travel * k) / 5, 1100);
+        await h.pause(k === 4 ? 2000 : 800);
+        if (k === 4) await still(page, h, 'voltroute-3d');
+      }
       await h.goto(`${base}/map`);
       h.off();
       await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
       await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
       h.on();
-      await h.pause(1200);
-      await h.maybe('fastest compatible', () => h.click(page.getByRole('tab', { name: 'Fastest compatible' }), { pause: 1400 }));
+      await h.pause(1600);
       await still(page, h, 'voltroute-map');
-      await h.goto(`${base}/home-charging`);
-      await h.pause(600);
-      await h.maybe('villa', () => h.click(page.getByRole('radio', { name: 'Modern villa' }), { pause: 1100 }));
-      await still(page, h, 'voltroute-home-charging');
-      await h.goto(`${base}/garage`);
-      await h.maybe('demo data', () => h.click(page.getByTestId('load-demo'), { pause: 600 }));
-      await h.goto(`${base}/dashboard`);
-      await h.pause(1300);
-      await still(page, h, 'voltroute-dashboard');
+      await h.goto(`${base}/anatomy`);
+      h.off();
+      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
+      h.on();
+      await h.pause(800);
+      await h.maybe('motor', () => h.click(page.getByTestId('part-motor'), { pause: 2000 }));
+      await still(page, h, 'voltroute-anatomy');
     },
     async mobile(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(1300);
-      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 700 }));
-      await still(page, h, 'voltroute-mobile');
-      await h.goto(`${base}/map`);
-      h.off();
-      await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
-      await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
-      h.on();
       await h.pause(900);
-      await h.maybe('fastest compatible', () => h.click(page.getByRole('tab', { name: 'Fastest compatible' }), { pause: 1200 }));
-      await h.scroll(480, 1200);
-      await h.maybe('map view', async () => {
-        await h.click(page.getByRole('button', { name: 'Charging Map' }), { pause: 400 });
-        h.off();
-        await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
-        h.on();
-        await h.pause(1600);
-      });
-      await h.goto(`${base}/home-charging`);
-      await h.pause(1400);
+      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 600 }));
+      await still(page, h, 'voltroute-mobile');
+      const tour = page.locator('section[aria-label="The car in 3D, view by view"]');
+      const top = await tour.evaluate((el) => el.getBoundingClientRect().top + scrollY - 64);
+      await h.scrollTo(top, 900);
+      h.off();
+      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
+      h.on();
+      await h.pause(700);
+      const travel = await tour.evaluate((el) => el.offsetHeight - innerHeight + 64);
+      for (const k of [1, 3, 4, 5]) {
+        await h.scrollTo(top + (travel * k) / 5, 1000);
+        await h.pause(1300);
+      }
+      await h.goto(`${base}/anatomy`);
+      h.off();
+      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
+      h.on();
+      await h.pause(1600);
     },
   },
 ];
