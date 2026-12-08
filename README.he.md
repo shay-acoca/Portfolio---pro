@@ -1,34 +1,64 @@
-<div dir="rtl">
-
-# Shay Acoca — פורטפוליו
+# Shay Acoca — Portfolio
 
 [English](README.md) · [Français](README.fr.md) · **עברית**
 
 [![CI](https://github.com/shay-acoca/Portfolio---pro/actions/workflows/ci.yml/badge.svg)](https://github.com/shay-acoca/Portfolio---pro/actions/workflows/ci.yml)
 
-הפורטפוליו שלי כמפתח. הוא מציג שבעה פרויקטים שעלו לאוויר, כל אחד עם דמו מוקלט, חקר מקרה, הטכנולוגיות ומגבלות שנאמרות בכנות. הוא זמין באנגלית, צרפתית, עברית ורוסית.
+<div dir="rtl">
 
-**באוויר:** https://shay-acoca.onrender.com (זמין תמיד). גרסת השרת, עם עמוד הניהול, רצה גם ב-https://portfolio-pro-1-27wk.onrender.com.
+תיק העבודות שלי כמפתח: שבעה פרויקטים באוויר, לכל אחד סרטון שהוקלט מהאתר האמיתי, תיאור מקרה, הטכנולוגיות האמיתיות והמגבלות שלו. באנגלית, צרפתית, עברית ורוסית.
 
-## מה הוא עושה
+## סקירה
 
-- כרטיס לכל פרויקט, עם סרטון קצר שהוקלט מהאתר החי, קישור לדמו, קישור לקוד (או "זמין לפי בקשה" למאגרים פרטיים) ועמוד חקר מקרה.
-- מסכי פתיחה שמעירים את השרתים החינמיים של הדמואים לפני שהם נפתחים.
-- עמוד קורות חיים עם קבצים באנגלית ובצרפתית.
-- עמוד ניהול להודעות יצירת קשר (רק בגרסת השרת, מוגן בסיסמה ובהגבלת ניסיונות).
+מגייסים מקדישים כמה שניות לתיק עבודות, והרבה דמואים באחסון חינמי ישנים כשלוחצים עליהם. האתר הזה פותר את שתי הבעיות: כל כרטיס מציג סרטון קצר של האפליקציה האמיתית, ומסך השקה מעיר את השרתים לפני שפותחים את הדמו. האתר עצמו סטטי, ולכן אף פעם לא נרדם.
+
+## יכולות עיקריות
+
+- כרטיס לכל פרויקט: סרטון, קישור לדמו, קישור לקוד (או "Private repository — available upon request"), טכנולוגיות ודף תיאור מקרה.
+- מסכי השקה שמעירים את השרתים החינמיים של הדמואים לפני שפותחים אותם.
+- דף קורות חיים באנגלית ובצרפתית.
+- ארבע שפות, עם פריסה מימין לשמאל לעברית.
+- דף ניהול להודעות יצירת קשר, רק בגרסת השרת.
 
 ## טכנולוגיות
 
-Next.js 15 ‏(App Router), ‏React 19, ‏TypeScript, ‏Tailwind CSS, ‏Framer Motion, ‏MongoDB (הודעות יצירת קשר), ‏Playwright, ‏Jest, ‏Lighthouse CI, ‏GitHub Actions, ‏Render.
+</div>
+
+<p><img src="https://skillicons.dev/icons?i=ts,react,nextjs,tailwind,nodejs,mongodb,jest,githubactions" alt="TypeScript, React, Next.js, Tailwind CSS, Node.js, MongoDB, Jest, GitHub Actions" height="40"></p>
+
+<div dir="rtl">
+
+| שכבה | טכנולוגיות |
+| --- | --- |
+| אתר | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion |
+| גרסת שרת | Route handlers של Next.js, MongoDB (Mongoose) להודעות יצירת קשר |
+| בדיקות וכלים | Playwright, Jest, Lighthouse CI, GitHub Actions |
+| אחסון | אתר סטטי ב-Render (האתר הציבורי), שירות ווב ב-Render (גרסת השרת) |
 
 ## איך זה עובד
 
-- `content/projects.ts` מכיל את כל הפרויקטים: טקסטים בארבע שפות, טכנולוגיות, קישורים ומדיה. סדר הכרטיסים הוא סדר המערך.
-- `content/ui.ts` ו-`content/site.ts` מכילים את טקסטי הממשק.
-- `scripts/record-demos.mjs` מקליט את סרטוני הדמו מהאתרים החיים בעזרת Playwright. תהליך העבודה `Demo videos` מריץ אותו לפי דרישה.
-- שתי גרסאות בנייה:
-  - `npm run build` הוא השרת המלא, עם עמוד הניהול ונתיבי ה-API.
-  - `npm run build:static` הוא האתר הציבורי כקבצים סטטיים, לאירוח שלא נרדם אף פעם.
+1. **תוכן.** `content/projects.ts` מכיל את כל הפרויקטים: טקסטים בארבע שפות, טכנולוגיות, קישורים ומדיה. סדר המערך הוא סדר הכרטיסים. `content/ui.ts` ו-`content/site.ts` מכילים את טקסטי הממשק.
+2. **דפים.** Next.js מייצר את דף הבית, דף תיאור מקרה לכל פרויקט ודף קורות החיים. `npm run build:static` מייצא אותם כקבצי HTML.
+3. **סרטונים.** `scripts/record-demos.mjs` פותח כל אתר חי עם Playwright, עובר תרחיש קצר ומקליט אותו. ה-workflow‏ "Demo videos" מריץ אותו לפי דרישה ושומר את התוצאות במאגר.
+4. **ניהול (גרסת שרת).** `POST /api/auth` משווה את הסיסמה בזמן קבוע ומגביל ניסיונות. נתיבי יצירת הקשר בודקים את אותה סיסמה לפני שהם מחזירים הודעות מ-MongoDB.
+
+## ארכיטקטורה
+
+</div>
+
+```
+app/              pages (home, projects/[slug], launch/[app], resume), robots, sitemap
+app/api, app/admin   server build only: auth and contact routes, admin page
+components/site/  hero, showcase cards, demo video player, navigation
+content/          projects, interface texts, site settings
+lib/              translations, security helpers (constant-time compare, rate limit)
+scripts/          static build, demo recording
+public/           videos, posters, screenshots, CV files
+```
+
+<div dir="rtl">
+
+`scripts/build-static.mjs` מזיז את `app/api` ו-`app/admin` הצידה בזמן הבנייה הסטטית ומחזיר אותם אחר כך.
 
 ## הרצה מקומית
 
@@ -36,8 +66,9 @@ Next.js 15 ‏(App Router), ‏React 19, ‏TypeScript, ‏Tailwind CSS, ‏Fram
 
 ```bash
 npm ci
-cp .env.example .env.local     # MONGODB_URI and ADMIN_PASSWORD, only for the admin page
+cp .env.example .env.local     # MONGODB_URI and ADMIN_PASSWORD, only needed for the admin page
 npm run dev                    # http://localhost:3000
+npm run build:static           # static site in out/
 ```
 
 <div dir="rtl">
@@ -48,24 +79,24 @@ npm run dev                    # http://localhost:3000
 
 ```bash
 npx tsc --noEmit
-npm test
-npm run build && npx playwright test
-npm run build:static
+npm test                                  # 2 Jest unit tests
+npm run build && npx playwright test      # 20 Playwright tests: every page in 4 languages, 320–2560 px, links, CV files
 ```
 
 <div dir="rtl">
 
-הבדיקות עוברות על כל עמוד בארבע שפות וברוחבים 320–2560 פיקסלים, על הקישורים ועל קובצי קורות החיים. ה-CI מריץ גם Lighthouse; הציונים האחרונים נמצאים ב-`docs/lighthouse.json`.
+ה-CI מריץ בדיקת טיפוסים, build, את סוויטת Playwright, ‏Lighthouse והייצוא הסטטי בכל push. בדיקות Jest רצות מקומית.
 
-## מגבלות ידועות
+## מצב הפרויקט
 
-- הדמואים רצים על שרתים חינמיים, שעשויים לקחת עד דקה להתעורר.
-- התרגום לרוסית מכסה את הממשק ואת טקסטי הפרויקטים, אבל קורות החיים קיימים רק באנגלית ובצרפתית.
+**באוויר ומתוחזק.** אני מחליט על התוכן, המבנה והעיצוב, ובודק כל דבר שעולה לאוויר. עוזרי קוד מבוססי AI עוזרים לי לכתוב את הקוד, הבדיקות וסקריפטי ההקלטה.
 
-## איך עבדתי
+מגבלות ידועות: הדמואים רצים על שרתים חינמיים שיכולים לקחת עד דקה להתעורר, וקורות החיים קיימים באנגלית ובצרפתית בלבד.
 
-אני מחליט על התוכן, המבנה והעיצוב, ובודק כל דבר שעולה לאוויר. עוזרי קוד מבוססי AI ‏(Claude) עוזרים לכתוב את הקוד, את הבדיקות ואת סקריפטי ההקלטה.
+## דמו חי
 
-© 2026 Shay Acoca, כל הזכויות שמורות.
+**https://shay-acoca.onrender.com** (אתר סטטי, תמיד זמין)
+
+מאגר פרטי · © 2026 Shay Acoca, כל הזכויות שמורות.
 
 </div>
