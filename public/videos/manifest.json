@@ -223,21 +223,21 @@
     "project": "voltroute",
     "kind": "desktop",
     "source": "https://voltroute-ai-qnvj.onrender.com",
-    "recordedAt": "2026-12-08T13:25:06.737Z",
-    "duration": 11.1,
-    "speed": 1.14,
+    "recordedAt": "2026-12-08T13:29:22.724Z",
+    "duration": 11.03,
+    "speed": 1.24,
     "files": [
       {
         "file": "voltroute-desktop.mp4",
-        "bytes": 704564
+        "bytes": 696705
       },
       {
         "file": "voltroute-desktop.webm",
-        "bytes": 568108
+        "bytes": 549126
       },
       {
         "file": "voltroute-desktop.webp",
-        "bytes": 28204
+        "bytes": 28718
       }
     ]
   },
@@ -245,21 +245,21 @@
     "project": "voltroute",
     "kind": "mobile",
     "source": "https://voltroute-ai-qnvj.onrender.com",
-    "recordedAt": "2026-12-08T13:25:39.876Z",
-    "duration": 6.4,
+    "recordedAt": "2026-12-08T13:30:40.700Z",
+    "duration": 9.63,
     "speed": 1,
     "files": [
       {
         "file": "voltroute-mobile.mp4",
-        "bytes": 147744
+        "bytes": 241337
       },
       {
         "file": "voltroute-mobile.webm",
-        "bytes": 137357
+        "bytes": 197482
       },
       {
         "file": "voltroute-mobile.webp",
-        "bytes": 18140
+        "bytes": 18038
       }
     ]
   }
