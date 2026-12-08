@@ -22,12 +22,6 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
-      - name: Static export (public site for the Render static site)
-        run: |
-          rm -rf out && npm run build:static
-          for f in out/index.html out/projects/voltroute/index.html out/launch/elysium/index.html out/resume/index.html out/sitemap.xml out/robots.txt; do test -s "$f" || { echo "missing $f"; exit 1; }; done
-          test ! -e out/admin && test ! -e out/api
-          git status --porcelain app | grep . && { echo "app/ changed by the static build"; exit 1; } || true
       - run: npx playwright install --with-deps chromium
       - name: End-to-end tests
         run: SHOTS_DIR=docs/screenshots npx playwright test
@@ -44,3 +38,10 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "docs: screenshots and Lighthouse summary [skip ci]"
           git pull --rebase origin "$GITHUB_REF_NAME" && git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      # Last: the static export reuses .next, so it runs after the tests of the server build.
+      - name: Static export (public site for the Render static site)
+        run: |
+          rm -rf out && npm run build:static
+          for f in out/index.html out/projects/voltroute/index.html out/launch/elysium/index.html out/resume/index.html out/sitemap.xml out/robots.txt; do test -s "$f" || { echo "missing $f"; exit 1; }; done
+          test ! -e out/admin && test ! -e out/api
+          git status --porcelain app | grep . && { echo "app/ changed by the static build"; exit 1; } || true

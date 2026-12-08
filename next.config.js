@@ -5,8 +5,7 @@ const staticExport = process.env.STATIC_EXPORT === "1"
 
 const nextConfig = {
   reactStrictMode: true,
-  // Separate build folder so the static export never overwrites the server build in .next
-  ...(staticExport ? { output: "export", trailingSlash: true, distDir: ".next-static" } : {}),
+  ...(staticExport ? { output: "export", trailingSlash: true } : {}),
   images: {
     unoptimized: staticExport,
     remotePatterns: [
