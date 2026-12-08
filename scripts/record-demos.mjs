@@ -392,7 +392,10 @@ const DEMOS = [
       await h.pause(700);
       await h.maybe('set vehicle', () => h.click(visible(page, '[data-testid="vehicle-card"]').first().getByRole('button', { name: 'Set as my vehicle' }), { pause: 800 }));
       await h.goto(`${base}/map`);
+      h.off();
       await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
+      await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
+      h.on();
       await h.pause(1200);
       await h.maybe('fastest compatible', () => h.click(page.getByRole('tab', { name: 'Fastest compatible' }), { pause: 1400 }));
       await still(page, h, 'voltroute-map');
@@ -400,6 +403,8 @@ const DEMOS = [
       await h.pause(600);
       await h.maybe('villa', () => h.click(page.getByRole('radio', { name: 'Modern villa' }), { pause: 1100 }));
       await still(page, h, 'voltroute-home-charging');
+      await h.goto(`${base}/garage`);
+      await h.maybe('demo data', () => h.click(page.getByTestId('load-demo'), { pause: 600 }));
       await h.goto(`${base}/dashboard`);
       await h.pause(1300);
       await still(page, h, 'voltroute-dashboard');
@@ -410,10 +415,20 @@ const DEMOS = [
       if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 700 }));
       await still(page, h, 'voltroute-mobile');
       await h.goto(`${base}/map`);
+      h.off();
       await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
+      await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
+      h.on();
       await h.pause(900);
       await h.maybe('fastest compatible', () => h.click(page.getByRole('tab', { name: 'Fastest compatible' }), { pause: 1200 }));
       await h.scroll(480, 1200);
+      await h.maybe('map view', async () => {
+        await h.click(page.getByRole('button', { name: 'Charging Map' }), { pause: 400 });
+        h.off();
+        await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
+        h.on();
+        await h.pause(1600);
+      });
       await h.goto(`${base}/home-charging`);
       await h.pause(1400);
     },
