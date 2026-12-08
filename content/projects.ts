@@ -17,6 +17,8 @@ export type CaseProject = {
   categories?: L10n[]
   stack: string[]
   shots: Shot[]
+  /** Shorter texts for the home card so every card keeps the same size; the case study keeps the full texts. */
+  card?: { name: string; tagline: L10n; summary: L10n; features: L10n[] }
   tagline: L10n
   summary: L10n
   context: L10n
@@ -311,6 +313,22 @@ export const projects: CaseProject[] = [
       { src: "/projects/elysium-platform.jpg", device: "desktop", alt: alt("Property page: financing simulator with the repayment chart", "Fiche du bien : simulateur de financement avec le graphique de remboursement", "דף הנכס: סימולטור מימון עם גרף ההחזרים", "Страница объекта: симулятор финансирования с графиком погашения") },
       { src: "/projects/elysium-mobile.jpg", device: "mobile", alt: alt("The home page on a phone", "La page d'accueil sur téléphone", "דף הבית בטלפון", "Главная страница на телефоне") },
     ],
+    card: {
+      name: "ELYSIUM",
+      tagline: alt("A luxury estate, explored like a film", "Une propriété de luxe, explorée comme un film", "אחוזת יוקרה שנחקרת כמו סרט", "Роскошное поместье, которое смотришь как фильм"),
+      summary: alt(
+        "An immersive real estate platform: a scroll-driven film through the house, a 19-scene tour, a searchable catalogue, a financing simulator and AURA, a concierge in four languages.",
+        "Une plateforme immobilière immersive : un film au scroll à travers la maison, une visite en 19 scènes, un catalogue avec recherche, un simulateur de financement et AURA, un concierge en quatre langues.",
+        "פלטפורמת נדל״ן סוחפת: סרט בגלילה דרך הבית, סיור ב-19 סצנות, קטלוג עם חיפוש, סימולטור מימון ו-AURA, קונסיירז׳ בארבע שפות.",
+        "Иммерсивная платформа недвижимости: фильм по дому при прокрутке, тур из 19 сцен, каталог с поиском, симулятор финансирования и AURA — консьерж на четырёх языках."
+      ),
+      features: [
+        alt("Scroll-driven film through the house's real openings", "Film au scroll à travers les vraies ouvertures de la maison", "סרט בגלילה דרך הפתחים האמיתיים של הבית", "Фильм при прокрутке через настоящие проёмы дома"),
+        alt("Immersive 19-scene tour with cinematic transitions", "Visite immersive en 19 scènes avec transitions de cinéma", "סיור סוחף ב-19 סצנות עם מעברים קולנועיים", "Тур из 19 сцен с кинематографичными переходами"),
+        alt("Catalogue with filters, favourites and Smart Property Match", "Catalogue avec filtres, favoris et Smart Property Match", "קטלוג עם מסננים, מועדפים ו-Smart Property Match", "Каталог с фильтрами, избранным и Smart Property Match"),
+        alt("Financing simulator in USD, EUR and ILS", "Simulateur de financement en USD, EUR et ILS", "סימולטור מימון בדולר, ביורו ובשקל", "Симулятор финансирования в USD, EUR и ILS"),
+      ],
+    },
     tagline: alt("Cinematic property experiences, catalogue, financing and concierge", "Expériences immobilières cinématiques, catalogue, financement et concierge", "חוויות נדל״ן קולנועיות, קטלוג, מימון וקונסיירז׳", "Кинематографичные презентации недвижимости, каталог, финансирование и консьерж"),
     summary: alt(
       "A bespoke real estate platform transforming architectural photography into cinematic, interactive property experiences, combining immersive scroll-driven exploration, intelligent concierge services, smart-home simulation and professional real estate management tools.",
@@ -379,6 +397,22 @@ export const projects: CaseProject[] = [
       { src: "/projects/voltroute-home.jpg", device: "desktop", alt: alt("VOLTROUTE AI home page", "Page d'accueil de VOLTROUTE AI", "דף הבית של VOLTROUTE AI", "Главная страница VOLTROUTE AI") },
       { src: "/projects/voltroute-mobile.jpg", device: "mobile", alt: alt("The home page on a phone", "La page d'accueil sur téléphone", "דף הבית בטלפון", "Главная страница на телефоне") },
     ],
+    card: {
+      name: "VOLTROUTE AI",
+      tagline: alt("The right charger for your car, anywhere in Israel", "La bonne borne pour votre voiture, partout en Israël", "העמדה הנכונה לרכב שלך, בכל הארץ", "Нужная зарядка для вашей машины по всему Израилю"),
+      summary: alt(
+        "An electric mobility app for Israel with a real-time 3D car: chargers ranked for your car and battery, trip planning, home charging, battery guides and a local assistant.",
+        "Une application de mobilité électrique pour Israël avec une voiture en 3D temps réel : bornes classées selon votre voiture et votre batterie, trajets, recharge à domicile, guides batterie et assistant local.",
+        "אפליקציית ניידות חשמלית לישראל עם רכב בתלת־ממד בזמן אמת: עמדות מדורגות לפי הרכב והסוללה, תכנון נסיעות, טעינה ביתית, מדריכי סוללה ועוזר מקומי.",
+        "Приложение электромобильности для Израиля с 3D-машиной в реальном времени: станции под вашу машину и батарею, поездки, домашняя зарядка, гиды по батарее и локальный ассистент."
+      ),
+      features: [
+        alt("Real-time 3D car: scroll tour and clickable anatomy", "Voiture 3D temps réel : visite au scroll et anatomie cliquable", "רכב בתלת־ממד בזמן אמת: סיור בגלילה ואנטומיה לחיצה", "3D-машина в реальном времени: тур и кликабельная анатомия"),
+        alt("OpenStreetMap chargers on a tilted 3D map", "Bornes OpenStreetMap sur une carte inclinée en 3D", "עמדות OpenStreetMap על מפה מוטה בתלת־ממד", "Станции OpenStreetMap на наклонной 3D-карте"),
+        alt("Chargers ranked by reach, speed and known price", "Bornes classées par accessibilité, vitesse et prix connu", "עמדות מדורגות לפי הגעה, מהירות ומחיר ידוע", "Станции по достижимости, скорости и известной цене"),
+        alt("Route planner with charging stops and battery chart", "Trajets avec arrêts de recharge et courbe de batterie", "מתכנן מסלול עם עצירות טעינה וגרף סוללה", "Маршруты с остановками на зарядку и графиком батареи"),
+      ],
+    },
     tagline: alt("Find a charger that really fits your car, anywhere in Israel", "Trouver une borne vraiment compatible avec sa voiture, partout en Israël", "למצוא עמדת טעינה שבאמת מתאימה לרכב שלך, בכל הארץ", "Найти зарядку, которая действительно подходит вашей машине, по всему Израилю"),
     summary: alt(
       "An electric mobility web app for Israel with a real-time 3D car tour: OpenStreetMap chargers ranked for your car and battery level, trip planning with charging stops, a home-charging studio with a photo visualizer, battery and maintenance guides, and a local assistant.",
