@@ -8,13 +8,15 @@ export function generateStaticParams() {
 
 export const dynamicParams = false
 
-export function generateMetadata({ params }: { params: { app: string } }) {
-  const target = launchTargets[params.app]
+export async function generateMetadata({ params }: { params: Promise<{ app: string }> }) {
+  const { app } = await params
+  const target = launchTargets[app]
   return { title: target ? `${target.name} | Shay Acoca` : "Shay Acoca", robots: { index: false } }
 }
 
-export default function LaunchPage({ params }: { params: { app: string } }) {
-  const target = launchTargets[params.app]
+export default async function LaunchPage({ params }: { params: Promise<{ app: string }> }) {
+  const { app } = await params
+  const target = launchTargets[app]
   if (!target) notFound()
   return <LaunchScreen target={target} />
 }

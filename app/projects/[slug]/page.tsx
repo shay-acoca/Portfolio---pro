@@ -8,8 +8,9 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = projects.find((x) => x.slug === params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const p = projects.find((x) => x.slug === slug)
   if (!p) return {}
   return {
     title: `${p.name} — case study | Shay Acoca`,
@@ -19,8 +20,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const index = projects.findIndex((x) => x.slug === params.slug)
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const index = projects.findIndex((x) => x.slug === slug)
   if (index < 0) notFound()
   return <CaseStudy index={index} />
 }
