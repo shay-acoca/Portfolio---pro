@@ -4,56 +4,79 @@
 
 [![CI](https://github.com/shay-acoca/Portfolio---pro/actions/workflows/ci.yml/badge.svg)](https://github.com/shay-acoca/Portfolio---pro/actions/workflows/ci.yml)
 
-Mon portfolio de développeur. Il présente sept projets déployés, chacun avec une démo enregistrée, une étude de cas, les technologies et des limites honnêtes. Il est disponible en anglais, français, hébreu et russe.
+Mon portfolio de développeur : sept projets en ligne, chacun avec une vidéo enregistrée sur le vrai site, une étude de cas, les technologies réelles et ses limites. En anglais, français, hébreu et russe.
 
-**En ligne :** https://shay-acoca.onrender.com (toujours disponible). La version serveur, avec la page d'administration, tourne aussi sur https://portfolio-pro-1-27wk.onrender.com.
+## Présentation
 
-## Ce qu'il fait
+Un recruteur passe quelques secondes sur un portfolio, et beaucoup de démos hébergées gratuitement sont en veille quand il clique. Ce site répond aux deux problèmes : chaque carte montre une courte vidéo de la vraie application, et un écran de lancement réveille les serveurs avant d'ouvrir la démo. Le site lui-même est statique, il ne se met donc jamais en veille.
 
-- Une carte par projet, avec une courte vidéo enregistrée sur le site en ligne, un lien vers la démo, le lien vers le code (ou « disponible sur demande » pour les dépôts privés) et une page d'étude de cas.
+## Fonctionnalités principales
+
+- Une carte par projet : vidéo, lien vers la démo, lien vers le code (ou « Dépôt privé — disponible sur demande »), technologies et page d'étude de cas.
 - Des écrans de lancement qui réveillent les serveurs gratuits des démos avant de les ouvrir.
-- Une page CV avec des CV en anglais et en français.
-- Une page d'administration pour les messages de contact (uniquement dans la version serveur, protégée par un mot de passe et une limite de tentatives).
+- Une page CV avec les versions anglaise et française.
+- Quatre langues, avec une mise en page de droite à gauche pour l'hébreu.
+- Une page d'administration des messages de contact, uniquement dans la version serveur.
 
 ## Technologies
 
-Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, MongoDB (messages de contact), Playwright, Jest, Lighthouse CI, GitHub Actions, Render.
+<p><img src="https://skillicons.dev/icons?i=ts,react,nextjs,tailwind,nodejs,mongodb,jest,githubactions" alt="TypeScript, React, Next.js, Tailwind CSS, Node.js, MongoDB, Jest, GitHub Actions" height="40"></p>
+
+| Partie | Technologies |
+| --- | --- |
+| Site | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion |
+| Version serveur | Route handlers Next.js, MongoDB (Mongoose) pour les messages de contact |
+| Tests et outils | Playwright, Jest, Lighthouse CI, GitHub Actions |
+| Hébergement | Site statique Render (site public), service web Render (version serveur) |
 
 ## Fonctionnement
 
-- `content/projects.ts` contient tous les projets : textes en quatre langues, technologies, liens et médias. L'ordre des cartes suit l'ordre du tableau.
-- `content/ui.ts` et `content/site.ts` contiennent les textes de l'interface.
-- `scripts/record-demos.mjs` enregistre les vidéos de démo sur les sites en ligne avec Playwright. Le workflow `Demo videos` le lance à la demande.
-- Deux versions :
-  - `npm run build` est le serveur complet, avec la page d'administration et les routes API.
-  - `npm run build:static` est le site public en fichiers statiques, pour un hébergement qui ne se met jamais en veille.
+1. **Contenu.** `content/projects.ts` contient tous les projets : textes en quatre langues, technologies, liens et médias. L'ordre du tableau est l'ordre des cartes. `content/ui.ts` et `content/site.ts` contiennent les textes de l'interface.
+2. **Pages.** Next.js génère la page d'accueil, une étude de cas par projet et la page CV. `npm run build:static` les exporte en fichiers HTML.
+3. **Vidéos.** `scripts/record-demos.mjs` ouvre chaque site en ligne avec Playwright, suit un court scénario et l'enregistre. Le workflow « Demo videos » le lance à la demande et enregistre les résultats dans le dépôt.
+4. **Administration (version serveur).** `POST /api/auth` compare le mot de passe en temps constant et limite les essais. Les routes de contact vérifient le même mot de passe avant de renvoyer les messages stockés dans MongoDB.
 
-## Lancer en local
+## Architecture
+
+```
+app/              pages (accueil, projects/[slug], launch/[app], resume), robots, sitemap
+app/api, app/admin   version serveur uniquement : routes d'auth et de contact, page admin
+components/site/  en-tête, cartes de projets, lecteur vidéo, navigation
+content/          projets, textes de l'interface, réglages du site
+lib/              traductions, sécurité (comparaison en temps constant, limitation des requêtes)
+scripts/          export statique, enregistrement des démos
+public/           vidéos, affiches, captures, CV
+```
+
+`scripts/build-static.mjs` met `app/api` et `app/admin` de côté pendant l'export statique, puis les remet en place.
+
+## Lancer le projet
 
 ```bash
 npm ci
-cp .env.example .env.local     # MONGODB_URI et ADMIN_PASSWORD, seulement pour la page d'administration
+cp .env.example .env.local     # MONGODB_URI et ADMIN_PASSWORD, utiles seulement pour la page admin
 npm run dev                    # http://localhost:3000
+npm run build:static           # site statique dans out/
 ```
 
 ## Tests
 
 ```bash
 npx tsc --noEmit
-npm test                       # Jest
-npm run build && npx playwright test     # chaque page en 4 langues, largeurs de 320 à 2560 px, liens, fichiers CV
-npm run build:static           # vérification de l'export statique
+npm test                                  # 2 tests unitaires Jest
+npm run build && npx playwright test      # 20 tests Playwright : chaque page en 4 langues, de 320 à 2560 px, liens, CV
 ```
 
-La CI lance aussi Lighthouse. Les derniers scores sont dans `docs/lighthouse.json`.
+La CI lance la vérification des types, le build, la suite Playwright, Lighthouse et l'export statique à chaque push. Les tests Jest se lancent en local.
 
-## Limites connues
+## État du projet
 
-- Les démos tournent sur des serveurs gratuits, qui peuvent prendre jusqu'à une minute pour se réveiller.
-- La traduction russe couvre l'interface et les textes des projets, mais les CV existent seulement en anglais et en français.
+**En ligne et maintenu.** Je décide du contenu, de la structure et du design, et je vérifie tout ce qui est mis en ligne. Des assistants de code IA m'aident à écrire le code, les tests et les scripts d'enregistrement.
 
-## Ma façon de travailler
+Limites connues : les démos tournent sur des serveurs gratuits qui peuvent mettre jusqu'à une minute à se réveiller, et les CV n'existent qu'en anglais et en français.
 
-Je décide du contenu, de la structure et du design, et je vérifie tout ce qui est mis en ligne. Des assistants de code IA (Claude) aident à écrire le code, les tests et les scripts d'enregistrement.
+## Démo en ligne
 
-© 2026 Shay Acoca, tous droits réservés.
+**https://shay-acoca.onrender.com** (site statique, toujours disponible)
+
+Dépôt privé · © 2026 Shay Acoca, tous droits réservés.
