@@ -128,11 +128,17 @@ function helpers(page, t0, kind) {
     return box;
   }
 
+  async function scrollTo(y, ms = 1200) {
+    const from = await page.evaluate(() => window.scrollY);
+    await scroll(y - from, ms);
+  }
+
   return {
     keep,
     on,
     off,
     scroll,
+    scrollTo,
     pause: (ms) => page.waitForTimeout(ms),
     async goto(url) {
       off();
@@ -291,34 +297,49 @@ const DEMOS = [
   {
     id: 'opticglass',
     base: 'https://opticglass-web.onrender.com',
+    // 3D journey into the lens → ring of real photographed frames → catalogue
+    // filtered by brand → product page with its photo credit.
     async desktop(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(1100);
-      await h.scroll(560);
-      await h.pause(400);
+      await h.pause(900);
+      const section = (sel) =>
+        page.evaluate((sel) => {
+          const s = document.querySelector(sel);
+          return { top: s.getBoundingClientRect().top + scrollY, height: s.offsetHeight, vh: innerHeight };
+        }, sel);
+      const j = await section('section[aria-label^="Through the lens"]');
+      await h.scrollTo(j.top, 1200);
+      await h.scrollTo(j.top + 0.5 * (j.height - j.vh), 1500);
+      const r = await section('[data-testid="collection-3d"]');
+      await h.scrollTo(r.top + 0.12 * (r.height - r.vh), 1000);
+      await h.scrollTo(r.top + 0.6 * (r.height - r.vh), 2600);
+      await h.pause(500);
       await h.goto(`${base}/glasses`);
       await visible(page, 'a[href^="/glasses/"]').first().waitFor({ timeout: 60000 });
-      await h.pause(500);
-      await h.scroll(300);
+      await h.click(page.getByTestId('catalog-filters-toggle'), { pause: 500 });
+      await h.click(page.getByTestId('house-select'), { pause: 200 });
+      await page.getByTestId('house-select').selectOption('Persol');
+      await h.pause(900);
       await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 900 });
-      await h.maybe('colour', () =>
-        h.click(page.getByText('Available Colors').locator('xpath=following-sibling::div//button').nth(1), { pause: 700 }),
-      );
-      await h.click(page.getByRole('button', { name: /Add to Cart/i }), { pause: 1000 });
-      await h.goto(`${base}/cart`);
-      await h.pause(1200);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await h.hover(page.getByTestId('product-zoom'), 1200);
+      await h.pause(500);
     },
     async mobile(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(1000);
-      await h.scroll(600);
+      await h.pause(700);
+      const r = await page.evaluate(() => {
+        const s = document.querySelector('[data-testid="collection-3d"]');
+        return { top: s.getBoundingClientRect().top + scrollY, height: s.offsetHeight, vh: innerHeight };
+      });
+      await h.scrollTo(r.top, 1400);
+      await h.scrollTo(r.top + 0.55 * (r.height - r.vh), 2400);
       await h.pause(400);
-      await h.goto(`${base}/glasses`);
-      await visible(page, 'a[href^="/glasses/"]').first().waitFor({ timeout: 60000 });
-      await h.scroll(380);
-      await h.click(visible(page, 'a[href^="/glasses/"]'), { pause: 800 });
-      await h.scroll(520);
-      await h.click(page.getByRole('button', { name: /Add to Cart/i }), { pause: 1200 });
+      // The ring turns if the page scrolls: follow the link it shows.
+      const href = await page.getByTestId('collection-front').getAttribute('href');
+      await h.goto(`${base}${href}`);
+      await h.pause(900);
+      await h.scrollTo(360, 1200);
     },
   },
   {
@@ -328,8 +349,10 @@ const DEMOS = [
       await h.goto(`${base}/`);
       await h.pause(1200);
       await h.click(page.getByTestId('scenario-news'), { pause: 900 });
-      await h.click(page.getByTestId('layer-swings'), { pause: 900 });
-      await h.hover(page.getByTestId('price-chart'), 700);
+      await h.click(page.getByTestId('layer-swings'), { pause: 700 });
+      await h.click(page.getByTestId('tf-H4'), { pause: 800 });
+      await h.click(page.getByTestId('tf-H1'), { pause: 500 });
+      await h.hover(page.getByTestId('price-chart'), 500);
       await h.click(page.getByTestId('event-FOMC'), { pause: 1500 });
       await h.click(page.getByTestId('replay'), { pause: 2600 });
     },

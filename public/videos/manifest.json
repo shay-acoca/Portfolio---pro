@@ -113,21 +113,21 @@
     "project": "opticglass",
     "kind": "desktop",
     "source": "https://opticglass-web.onrender.com",
-    "recordedAt": "2026-12-06T17:01:47.272Z",
-    "duration": 11.03,
-    "speed": 1.03,
+    "recordedAt": "2026-12-07T18:44:09.989Z",
+    "duration": 11,
+    "speed": 1.44,
     "files": [
       {
         "file": "opticglass-desktop.mp4",
-        "bytes": 747523
+        "bytes": 1181873
       },
       {
         "file": "opticglass-desktop.webm",
-        "bytes": 472930
+        "bytes": 841816
       },
       {
         "file": "opticglass-desktop.webp",
-        "bytes": 29978
+        "bytes": 29618
       }
     ]
   },
@@ -135,21 +135,21 @@
     "project": "opticglass",
     "kind": "mobile",
     "source": "https://opticglass-web.onrender.com",
-    "recordedAt": "2026-12-06T17:02:03.336Z",
-    "duration": 9,
+    "recordedAt": "2026-12-07T18:44:24.734Z",
+    "duration": 7.53,
     "speed": 1,
     "files": [
       {
         "file": "opticglass-mobile.mp4",
-        "bytes": 375201
+        "bytes": 455825
       },
       {
         "file": "opticglass-mobile.webm",
-        "bytes": 253527
+        "bytes": 302674
       },
       {
         "file": "opticglass-mobile.webp",
-        "bytes": 19076
+        "bytes": 17560
       }
     ]
   },
@@ -157,21 +157,21 @@
     "project": "aureus",
     "kind": "desktop",
     "source": "https://aureus-market-intelligence.onrender.com",
-    "recordedAt": "2026-12-06T17:02:26.485Z",
+    "recordedAt": "2026-12-06T20:39:27.907Z",
     "duration": 11,
-    "speed": 1.07,
+    "speed": 1.25,
     "files": [
       {
         "file": "aureus-desktop.mp4",
-        "bytes": 914056
+        "bytes": 877536
       },
       {
         "file": "aureus-desktop.webm",
-        "bytes": 773156
+        "bytes": 794511
       },
       {
         "file": "aureus-desktop.webp",
-        "bytes": 76314
+        "bytes": 76972
       }
     ]
   },
@@ -179,21 +179,21 @@
     "project": "aureus",
     "kind": "mobile",
     "source": "https://aureus-market-intelligence.onrender.com",
-    "recordedAt": "2026-12-06T17:02:40.242Z",
-    "duration": 8.73,
+    "recordedAt": "2026-12-06T20:39:44.006Z",
+    "duration": 8.8,
     "speed": 1,
     "files": [
       {
         "file": "aureus-mobile.mp4",
-        "bytes": 530412
+        "bytes": 541378
       },
       {
         "file": "aureus-mobile.webm",
-        "bytes": 431693
+        "bytes": 438755
       },
       {
         "file": "aureus-mobile.webp",
-        "bytes": 30660
+        "bytes": 26382
       }
     ]
   },
