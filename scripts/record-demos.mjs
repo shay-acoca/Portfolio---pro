@@ -385,7 +385,7 @@ const DEMOS = [
     async desktop(page, h, base) {
       await h.goto(`${base}/`);
       await h.pause(1500);
-      await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 900 }));
+      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 900 }));
       await still(page, h, 'voltroute-home');
       await h.scroll(650, 1300);
       await h.goto(`${base}/vehicles`);
@@ -407,7 +407,7 @@ const DEMOS = [
     async mobile(page, h, base) {
       await h.goto(`${base}/`);
       await h.pause(1300);
-      await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 700 }));
+      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 700 }));
       await still(page, h, 'voltroute-mobile');
       await h.goto(`${base}/map`);
       await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
