@@ -387,6 +387,7 @@ export const projects: CaseProject[] = [
     year: "2026",
     theme: { from: "#080A0C", to: "#15191E", accent: "#3984FF", ink: "light" },
     liveUrl: "https://voltroute-ai-qnvj.onrender.com",
+    githubUrl: "", // private repository: available upon request
     video: "voltroute",
     stack: ["React 19", "TypeScript", "Vite", "three.js", "React Router", "MapLibre GL", "Tailwind CSS 4", "OpenStreetMap", "Vitest", "Playwright"],
     shots: [
