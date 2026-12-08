@@ -9,8 +9,6 @@ on:
         description: "Comma-separated project ids (empty = all)"
         required: false
         default: ""
-  push:
-    paths: [scripts/record-demos.mjs, .github/workflows/demo-videos.yml]
 
 permissions:
   contents: write
