@@ -9,7 +9,7 @@ const en = {
     title: "Building digital experiences with precision, intelligence and purpose.",
     subtitle: "Full Stack Developer based in Jerusalem, creating modern, scalable and thoughtfully designed digital products.",
     projects: "Discover my projects", cv: "Download my CV", contact: "Contact me", github: "GitHub",
-    stats: [["6", "deployed applications"], ["4", "languages on this site"], ["100+", "automated tests"]],
+    stats: [["7", "deployed applications"], ["4", "languages on this site"], ["100+", "automated tests"]],
   },
   about: {
     eyebrow: "01 · About", title: "A developer with a product eye.",
@@ -20,7 +20,7 @@ const en = {
   },
   skills: { eyebrow: "02 · Skills", title: "What I build with.", subtitle: "Technologies I use in the projects below — no invented percentages." },
   work: {
-    eyebrow: "03 · Projects", title: "Selected work.", subtitle: "Six deployed applications. Real screenshots, real links, honest limits.",
+    eyebrow: "03 · Projects", title: "Selected work.", subtitle: "Seven deployed applications. Real screenshots, real links, honest limits.",
     live: "Live demo", experience: "Live experience", requestAccess: "Request private access", code: "Source code", private: "Source code on request", caseStudy: "Case study", features: "Highlights", stack: "Stack", wakes: "Free server: may take up to a minute to wake.", demo: "Recorded demo", pause: "Pause the demo video", play: "Play the demo video",
   },
   journey: { eyebrow: "04 · Journey", title: "The path so far.", present: "present" },
@@ -46,7 +46,7 @@ const fr: Dict = {
     title: "Je crée des expériences numériques avec précision, intelligence et sens.",
     subtitle: "Développeur Full Stack basé à Jérusalem : je crée des produits numériques modernes, évolutifs et soigneusement conçus.",
     projects: "Découvrir mes projets", cv: "Télécharger mon CV", contact: "Me contacter", github: "GitHub",
-    stats: [["6", "applications déployées"], ["4", "langues sur ce site"], ["100+", "tests automatisés"]],
+    stats: [["7", "applications déployées"], ["4", "langues sur ce site"], ["100+", "tests automatisés"]],
   },
   about: {
     eyebrow: "01 · À propos", title: "Un développeur avec un regard produit.",
@@ -57,7 +57,7 @@ const fr: Dict = {
   },
   skills: { eyebrow: "02 · Compétences", title: "Avec quoi je construis.", subtitle: "Les technologies utilisées dans les projets ci-dessous, sans pourcentages inventés." },
   work: {
-    eyebrow: "03 · Projets", title: "Réalisations.", subtitle: "Six applications déployées. Vraies captures, vrais liens, limites assumées.",
+    eyebrow: "03 · Projets", title: "Réalisations.", subtitle: "Sept applications déployées. Vraies captures, vrais liens, limites assumées.",
     live: "Voir la démo", experience: "Vivre l'expérience", requestAccess: "Demander un accès privé", code: "Code source", private: "Code source sur demande", caseStudy: "Étude de cas", features: "Points forts", stack: "Technologies", wakes: "Serveur gratuit : jusqu'à une minute pour se réveiller.", demo: "Démo enregistrée", pause: "Mettre la vidéo en pause", play: "Lire la vidéo de démonstration",
   },
   journey: { eyebrow: "04 · Parcours", title: "Le chemin parcouru.", present: "aujourd'hui" },
@@ -81,7 +81,7 @@ const he: Dict = {
     title: "בונה חוויות דיגיטליות בדיוק, בתבונה ובמטרה.",
     subtitle: "מפתח Full Stack מירושלים, בונה מוצרים דיגיטליים מודרניים, סקיילביליים ומעוצבים בקפידה.",
     projects: "לפרויקטים שלי", cv: "להורדת קורות החיים", contact: "צרו קשר", github: "GitHub",
-    stats: [["6", "אפליקציות פרוסות"], ["4", "שפות באתר"], ["100+", "בדיקות אוטומטיות"]],
+    stats: [["7", "אפליקציות פרוסות"], ["4", "שפות באתר"], ["100+", "בדיקות אוטומטיות"]],
   },
   about: {
     eyebrow: "01 · אודות", title: "מפתח עם חשיבה מוצרית.",
@@ -92,7 +92,7 @@ const he: Dict = {
   },
   skills: { eyebrow: "02 · כישורים", title: "עם מה אני בונה.", subtitle: "הטכנולוגיות שבהן השתמשתי בפרויקטים למטה, בלי אחוזים מומצאים." },
   work: {
-    eyebrow: "03 · פרויקטים", title: "עבודות נבחרות.", subtitle: "שש אפליקציות פרוסות. צילומי מסך אמיתיים, קישורים אמיתיים ומגבלות כנות.",
+    eyebrow: "03 · פרויקטים", title: "עבודות נבחרות.", subtitle: "שבע אפליקציות פרוסות. צילומי מסך אמיתיים, קישורים אמיתיים ומגבלות כנות.",
     live: "לדמו החי", experience: "לחוויה החיה", requestAccess: "בקשת גישה פרטית", code: "קוד מקור", private: "קוד מקור לפי בקשה", caseStudy: "חקר מקרה", features: "עיקרי הדברים", stack: "טכנולוגיות", wakes: "שרת חינמי: עשוי לקחת עד דקה להתעורר.", demo: "הדגמה מוקלטת", pause: "השהיית סרטון ההדגמה", play: "הפעלת סרטון ההדגמה",
   },
   journey: { eyebrow: "04 · מסלול", title: "הדרך עד כה.", present: "היום" },
@@ -116,7 +116,7 @@ const ru: Dict = {
     title: "Создаю цифровые продукты точно, продуманно и со смыслом.",
     subtitle: "Full Stack-разработчик из Иерусалима. Создаю современные, масштабируемые и продуманные цифровые продукты.",
     projects: "Мои проекты", cv: "Скачать резюме", contact: "Связаться", github: "GitHub",
-    stats: [["6", "развёрнутых приложений"], ["4", "языка на сайте"], ["100+", "автотестов"]],
+    stats: [["7", "развёрнутых приложений"], ["4", "языка на сайте"], ["100+", "автотестов"]],
   },
   about: {
     eyebrow: "01 · Обо мне", title: "Разработчик с продуктовым мышлением.",
@@ -127,7 +127,7 @@ const ru: Dict = {
   },
   skills: { eyebrow: "02 · Навыки", title: "Чем я пользуюсь.", subtitle: "Технологии из проектов ниже — без выдуманных процентов." },
   work: {
-    eyebrow: "03 · Проекты", title: "Избранные работы.", subtitle: "Шесть развёрнутых приложений. Настоящие скриншоты, рабочие ссылки, честные ограничения.",
+    eyebrow: "03 · Проекты", title: "Избранные работы.", subtitle: "Семь развёрнутых приложений. Настоящие скриншоты, рабочие ссылки, честные ограничения.",
     live: "Открыть демо", experience: "Открыть 3D-тур", requestAccess: "Запросить закрытый доступ", code: "Исходный код", private: "Код по запросу", caseStudy: "Кейс", features: "Главное", stack: "Технологии", wakes: "Бесплатный сервер: пробуждение может занять до минуты.", demo: "Запись демо", pause: "Поставить видео на паузу", play: "Воспроизвести демо-видео",
   },
   journey: { eyebrow: "04 · Путь", title: "Пройденный путь.", present: "сейчас" },
