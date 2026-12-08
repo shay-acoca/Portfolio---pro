@@ -397,7 +397,7 @@ const DEMOS = [
       const travel = await tour.evaluate((el) => el.offsetHeight - innerHeight + 64);
       for (let k = 1; k <= 5; k++) {
         await h.scrollTo(top + (travel * k) / 5, 1100);
-        await h.pause(k === 4 ? 1300 : 700);
+        await h.pause(k === 4 ? 2000 : 800);
         if (k === 4) await still(page, h, 'voltroute-3d');
       }
       await h.goto(`${base}/map`);
@@ -429,8 +429,8 @@ const DEMOS = [
       await h.pause(700);
       const travel = await tour.evaluate((el) => el.offsetHeight - innerHeight + 64);
       for (const k of [1, 3, 4, 5]) {
-        await h.scrollTo(top + (travel * k) / 5, 900);
-        await h.pause(700);
+        await h.scrollTo(top + (travel * k) / 5, 1000);
+        await h.pause(1300);
       }
       await h.goto(`${base}/anatomy`);
       h.off();
