@@ -468,7 +468,8 @@ async function warm(browser, url) {
 
 const manifestPath = `${OUT}/manifest.json`;
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
-const browser = await chromium.launch();
+// Software WebGL: the runners have no GPU, and MapLibre maps stay blank without it.
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
 let failures = 0;
 let attempts = 0;
 
