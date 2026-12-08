@@ -6,7 +6,7 @@
 
 My developer portfolio. It shows seven deployed projects, each with a recorded demo, a case study, the stack and honest limits. It is available in English, French, Hebrew and Russian.
 
-**Live:** https://portfolio-pro-1-27wk.onrender.com
+**Live:** https://shay-acoca.onrender.com (always on). The server build with the admin page also runs at https://portfolio-pro-1-27wk.onrender.com.
 
 ## What it does
 
