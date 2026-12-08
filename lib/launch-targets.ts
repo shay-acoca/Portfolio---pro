@@ -18,7 +18,7 @@ export const launchTargets: Record<string, LaunchTarget> = {
   elysium: {
     name: "ELYSIUM",
     url: "https://elysium-luxury-estate.onrender.com",
-    probe: "https://elysium-luxury-estate.onrender.com/stills/estate.jpg",
+    probe: "https://elysium-luxury-estate.onrender.com/scenes/elysium-hero-640.webp",
   },
   bodyinstitut: {
     name: "Body Institut",

@@ -47,5 +47,5 @@ ELYSIUM is a real-time 3D scene, so its clips are rendered rather than screen-re
 
 | Clip | Size | Length | Content |
 |---|---|---|---|
-| `elysium-desktop` | 1280×720 | 14 s | Teaser: estate at golden hour, pivot doors, royal closet, infinity pool in Cinema mode |
-| `elysium-mobile` | 390×844 | 8.5 s | Motor court, watch island, pool at night |
+| `elysium-desktop` | 1280×720 | 12 s | Teaser cut from the AI concept renders: the residence at golden hour, the glass bridge, the founder's office, the pool and outdoor cinema |
+| `elysium-mobile` | 390×844 | 12 s | Same four views, vertical crop (no upscaling) |
