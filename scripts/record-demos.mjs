@@ -381,62 +381,50 @@ const DEMOS = [
   {
     id: 'voltroute',
     base: 'https://voltroute-ai-qnvj.onrender.com',
-    // identity → 3D car tour (turn, charge port, see-through platform) → tilted 3D map → interactive 3D anatomy
+    // The home film is real-time 3D: on a runner without a GPU it records at a few frames per second.
+    // Its published video is rendered frame by frame from the film's capture mode instead (npm run
+    // trailer in the app's repository), so this demo only runs when asked for by name (ONLY=voltroute).
+    manual: true,
+    // the home film (scroll-driven 3D: design, X-ray, exploded view, battery, drive, route, charge) → charging map
     async desktop(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(1000);
-      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 700 }));
-      await still(page, h, 'voltroute-home');
-      const tour = page.locator('section[aria-label="The car in 3D, view by view"]');
-      const top = await tour.evaluate((el) => el.getBoundingClientRect().top + scrollY - 64);
-      await h.scrollTo(top, 1000);
+      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 500 }));
       h.off();
-      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
+      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 90000 });
       h.on();
       await h.pause(900);
-      const travel = await tour.evaluate((el) => el.offsetHeight - innerHeight + 64);
-      for (let k = 1; k <= 5; k++) {
-        await h.scrollTo(top + (travel * k) / 5, 1100);
-        await h.pause(k === 4 ? 2000 : 800);
-        if (k === 4) await still(page, h, 'voltroute-3d');
+      const film = await page.evaluate(() => {
+        const el = document.getElementById('film');
+        return { top: el.getBoundingClientRect().top + scrollY, travel: el.offsetHeight - innerHeight };
+      });
+      // one stop per scene: design, X-ray, exploded view, battery, drive, route, charge
+      for (const p of [0.13, 0.23, 0.34, 0.44, 0.62, 0.75, 0.88]) {
+        await h.scrollTo(film.top + film.travel * p, 1100);
+        await h.pause(600);
       }
       await h.goto(`${base}/map`);
       h.off();
       await visible(page, '[data-testid="station-row"]').first().waitFor({ timeout: 60000 });
       await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
       h.on();
-      await h.pause(1600);
+      await h.pause(1400);
       await still(page, h, 'voltroute-map');
-      await h.goto(`${base}/anatomy`);
-      h.off();
-      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
-      h.on();
-      await h.pause(800);
-      await h.maybe('motor', () => h.click(page.getByTestId('part-motor'), { pause: 2000 }));
-      await still(page, h, 'voltroute-anatomy');
     },
     async mobile(page, h, base) {
       await h.goto(`${base}/`);
-      await h.pause(900);
-      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 600 }));
-      await still(page, h, 'voltroute-mobile');
-      const tour = page.locator('section[aria-label="The car in 3D, view by view"]');
-      const top = await tour.evaluate((el) => el.getBoundingClientRect().top + scrollY - 64);
-      await h.scrollTo(top, 900);
+      if (await page.getByTestId('intro').count()) await h.maybe('skip intro', () => h.click(page.getByTestId('intro'), { pause: 500 }));
       h.off();
-      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
+      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 90000 });
       h.on();
       await h.pause(700);
-      const travel = await tour.evaluate((el) => el.offsetHeight - innerHeight + 64);
-      for (const k of [1, 3, 4, 5]) {
-        await h.scrollTo(top + (travel * k) / 5, 1000);
-        await h.pause(1300);
+      const film = await page.evaluate(() => {
+        const el = document.getElementById('film');
+        return { top: el.getBoundingClientRect().top + scrollY, travel: el.offsetHeight - innerHeight };
+      });
+      for (const p of [0.13, 0.23, 0.34, 0.62, 0.88]) {
+        await h.scrollTo(film.top + film.travel * p, 1000);
+        await h.pause(800);
       }
-      await h.goto(`${base}/anatomy`);
-      h.off();
-      await page.locator('[data-testid="ev3d"][data-ready="true"]').waitFor({ timeout: 60000 });
-      h.on();
-      await h.pause(1600);
     },
   },
 ];
@@ -479,7 +467,7 @@ const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '-
 let failures = 0;
 let attempts = 0;
 
-for (const demo of DEMOS.filter((d) => !ONLY.length || ONLY.includes(d.id))) {
+for (const demo of DEMOS.filter((d) => (ONLY.length ? ONLY.includes(d.id) : !d.manual))) {
   console.log(`\n${demo.id}: waking ${demo.base}`);
   await warm(browser, demo.base);
   for (const kind of ['desktop', 'mobile']) {
