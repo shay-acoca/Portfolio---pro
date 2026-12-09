@@ -223,21 +223,22 @@
     "project": "voltroute",
     "kind": "desktop",
     "source": "https://voltroute-ai-qnvj.onrender.com",
-    "recordedAt": "2026-12-08T14:38:54.743Z",
-    "duration": 12.5,
-    "speed": 1.8,
+    "recordedAt": "2026-12-09T09:46:42.190Z",
+    "duration": 10.6,
+    "speed": 1,
+    "method": "rendered frame by frame from the film's capture mode (npm run trailer in the app's repository)",
     "files": [
       {
         "file": "voltroute-desktop.mp4",
-        "bytes": 628078
+        "bytes": 1534133
       },
       {
         "file": "voltroute-desktop.webm",
-        "bytes": 473718
+        "bytes": 1147960
       },
       {
         "file": "voltroute-desktop.webp",
-        "bytes": 28246
+        "bytes": 28178
       }
     ]
   },
@@ -245,21 +246,22 @@
     "project": "voltroute",
     "kind": "mobile",
     "source": "https://voltroute-ai-qnvj.onrender.com",
-    "recordedAt": "2026-12-08T14:39:26.353Z",
-    "duration": 10.67,
-    "speed": 1.41,
+    "recordedAt": "2026-12-09T09:55:43.172Z",
+    "duration": 8.6,
+    "speed": 1,
+    "method": "rendered frame by frame from the film's capture mode (npm run trailer in the app's repository)",
     "files": [
       {
         "file": "voltroute-mobile.mp4",
-        "bytes": 330174
+        "bytes": 454230
       },
       {
         "file": "voltroute-mobile.webm",
-        "bytes": 270714
+        "bytes": 364523
       },
       {
         "file": "voltroute-mobile.webp",
-        "bytes": 18292
+        "bytes": 12120
       }
     ]
   }
