@@ -387,7 +387,7 @@ export const projects: CaseProject[] = [
     year: "2026",
     theme: { from: "#080A0C", to: "#15191E", accent: "#3984FF", ink: "light" },
     liveUrl: "https://voltroute-ai-qnvj.onrender.com",
-    githubUrl: "", // private repository: available upon request
+    githubUrl: "https://github.com/shay-acoca/VOLROUTE",
     video: "voltroute",
     categories: [
       alt("Front-end Engineering", "Ingénierie front-end", "הנדסת Front-end", "Фронтенд-разработка"),
