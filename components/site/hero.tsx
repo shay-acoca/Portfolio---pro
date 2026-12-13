@@ -1,11 +1,14 @@
 "use client"
 
-import { useRef } from "react"
+import { useRef, type CSSProperties } from "react"
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { useT } from "./use-t"
 import { profile } from "@/content/site"
 
-const ease = [0.22, 1, 0.36, 1] as const
+// The entrance animations are CSS (globals.css, .hero-*): they start with the first paint
+// instead of waiting for React to load, so the text is not held back on slow phones.
+const enter = (delay: number, duration: number, dy?: string) =>
+  ({ "--hero-delay": `${delay}s`, "--hero-dur": `${duration}s`, ...(dy ? { "--hero-dy": dy } : {}) }) as CSSProperties
 
 export function Hero() {
   const { t, l, lang } = useT()
@@ -27,29 +30,27 @@ export function Hero() {
       </div>
 
       <motion.div style={{ y, opacity: fade }} className="mx-auto w-full max-w-site px-5 pb-20 pt-36 sm:px-8">
-        <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="eyebrow">
+        <p className="eyebrow hero-in" style={enter(0, 0.6, "10px")}>
           {t.hero.eyebrow} · {l(profile.location)}
-        </motion.p>
+        </p>
         <h1 className="mt-6 text-display font-semibold text-porcelain" aria-label="Shay Acoca" dir="ltr">
           {words.map((ch, i) => (
-            <motion.span
+            <span
               key={i}
               aria-hidden
-              initial={reduce ? false : { opacity: 0, y: "0.4em", filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.7, delay: 0.1 + i * 0.035, ease }}
-              className="inline-block bg-gradient-to-b from-porcelain via-porcelain to-silver/60 bg-clip-text text-transparent"
+              style={enter(0.1 + i * 0.035, 0.7)}
+              className="hero-letter inline-block bg-gradient-to-b from-porcelain via-porcelain to-silver/60 bg-clip-text text-transparent"
             >
               {ch === " " ? " " : ch}
-            </motion.span>
+            </span>
           ))}
         </h1>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }} className="mt-5 max-w-3xl text-lg font-medium text-silver md:text-xl">
+        <p className="hero-fade mt-5 max-w-3xl text-lg font-medium text-silver md:text-xl" style={enter(0.5, 0.8)}>
           {l(profile.role)}
-        </motion.p>
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.7, ease }} className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        </p>
+        <div className="hero-in mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end" style={enter(0.65, 0.7, "14px")}>
           <div>
-            <p className="max-w-2xl text-2xl font-medium leading-snug tracking-tight text-porcelain md:text-[1.75rem]" lang="en" dir="ltr">{t.hero.title}</p>
+            <p className="max-w-2xl text-2xl font-medium leading-snug tracking-tight text-porcelain md:text-[1.75rem]" lang={lang}>{t.hero.title}</p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-titanium md:text-lg">{t.hero.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className="btn-primary">{t.hero.projects}</a>
@@ -67,7 +68,7 @@ export function Hero() {
               </div>
             ))}
           </dl>
-        </motion.div>
+        </div>
       </motion.div>
       <div aria-hidden className="absolute bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2">
         <motion.div animate={reduce ? undefined : { y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2.2 }} className="h-10 w-6 rounded-full border border-white/20 p-1">

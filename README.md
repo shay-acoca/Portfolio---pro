@@ -14,7 +14,7 @@ Recruiters spend a few seconds on a portfolio, and many demos on free hosting ar
 
 - One card per project: demo video, live link, source link (or "Private repository — available upon request"), stack and a case study page.
 - Launch screens that wake the free servers of the demos before opening them.
-- A resume page with CVs in English and French.
+- A resume page with one-page, ATS-friendly CVs in English, Hebrew and French (PDF).
 - Four languages, with right-to-left layout for Hebrew.
 - An admin page for contact messages, in the server build only.
 
@@ -73,7 +73,7 @@ CI runs the type check, the build, the Playwright suite, Lighthouse and the stat
 
 **Live and maintained.** I decide the content, the structure and the design, and I check everything that goes live. AI coding assistants help write the code, the tests and the recording scripts.
 
-Known limits: the demos run on free servers that can take up to a minute to wake up, and the CVs exist in English and French only.
+Known limits: the demos run on free servers that can take up to a minute to wake up. The Russian version of the site has no Russian CV.
 
 ## Live demo
 

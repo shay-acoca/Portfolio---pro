@@ -14,7 +14,8 @@ function slowConnection() {
 
 /**
  * Short muted demo recorded from the live app (see scripts/record-demos.mjs).
- * - Nothing is downloaded until the frame is close to the viewport.
+ * - Nothing is downloaded until the frame is close to the viewport, not even the poster
+ *   (posters are not lazy-loaded by browsers, and 14 of them weighed ~700 KB on first load).
  * - Plays only while at least a third of it is visible, pauses when it leaves.
  * - No autoplay with prefers-reduced-motion or on a slow / data-saver
  *   connection: the poster (a real frame) stays, and the button starts it.
@@ -67,7 +68,7 @@ export function DemoVideo({ base, label, compact = false, className = "" }: { ba
       <video
         ref={ref}
         className="h-full w-full object-cover object-top"
-        poster={`${base}.webp`}
+        poster={load ? `${base}.webp` : undefined}
         muted
         loop
         playsInline

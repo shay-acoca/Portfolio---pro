@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, Heebo } from "next/font/google"
+// Self-hosted variable fonts: no request to Google at build time or in the browser.
+import "@fontsource-variable/inter"
+import "@fontsource-variable/heebo"
 import "./globals.css"
 import { LanguageProvider } from "@/lib/language-context"
 import { profile } from "@/content/site"
 import { projects } from "@/content/projects"
 
-const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" })
-const heebo = Heebo({ subsets: ["hebrew"], variable: "--font-heebo", display: "swap" })
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://shay-acoca.onrender.com"
 const description = "Shay Acoca — Full Stack Developer in Jerusalem. React, Next.js, TypeScript, Node.js, Express, Django, MongoDB and PostgreSQL. Seven deployed projects with case studies."
@@ -51,7 +51,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={`${inter.variable} ${heebo.variable}`}>
+    <html lang="en" dir="ltr">
       <body className="bg-obsidian font-[family-name:var(--font-inter),var(--font-heebo),system-ui,sans-serif] text-porcelain antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <LanguageProvider>{children}</LanguageProvider>

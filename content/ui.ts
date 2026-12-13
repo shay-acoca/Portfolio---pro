@@ -14,9 +14,9 @@ const en = {
   about: {
     eyebrow: "01 · About", title: "A developer with a product eye.",
     p1: "I am a Full Stack Developer based in Jerusalem. I trained in full-stack development at HackerU, after studying digital marketing and content creation, and I build web applications end to end: interface, API, database, tests and deployment.",
-    p2: "I care about clean interfaces, honest data and software that keeps working on modest infrastructure. I use AI coding assistants every day, and I stay responsible for the architecture, the review and the tests.",
+    p2: "I care about clean interfaces, honest data and software that keeps working on modest infrastructure. I test what I build, review every change before it goes live, and can explain each part of my code.",
     p3: "I am looking for a Full Stack or Frontend role in an Israeli tech team, where I can contribute to real products and keep growing.",
-    location: "Location", languages: "Languages", focus: "Focus", focusValue: "Full stack web · product UX · AI-assisted development",
+    location: "Location", languages: "Languages", focus: "Focus", focusValue: "Full stack web · APIs and databases · product UX",
   },
   skills: { eyebrow: "02 · Skills", title: "What I build with.", subtitle: "Technologies I use in the projects below — no invented percentages." },
   work: {
@@ -24,7 +24,7 @@ const en = {
     live: "Live demo", experience: "Live experience", requestAccess: "Request private access", code: "Source code", private: "Private repository — available upon request", caseStudy: "Case study", features: "Highlights", stack: "Stack", wakes: "Free server: may take up to a minute to wake.", demo: "Recorded demo", pause: "Pause the demo video", play: "Play the demo video",
   },
   journey: { eyebrow: "04 · Journey", title: "The path so far.", present: "present" },
-  cv: { eyebrow: "05 · CV", title: "My CV, ready to read.", subtitle: "One page, kept up to date. Available in the languages below.", download: "Download", open: "Open", print: "Printable version" },
+  cv: { eyebrow: "05 · CV", title: "My CV, ready to read.", subtitle: "One page, kept up to date. Available in the languages below.", download: "Download", open: "Open", print: "Printable version", back: "Back to the portfolio", letter: "Cover letter" },
   contact: {
     eyebrow: "06 · Contact", title: "Let's build something.", subtitle: "Open to Full Stack and Frontend opportunities in Israel. The fastest way to reach me is by email.",
     email: "Write an email", copy: "Copy address", copied: "Copied", location: "Based in",
@@ -51,9 +51,9 @@ const fr: Dict = {
   about: {
     eyebrow: "01 · À propos", title: "Un développeur avec un regard produit.",
     p1: "Je suis développeur Full Stack à Jérusalem. Formé au développement full stack chez HackerU, après des études de marketing digital et de création de contenu, je construis des applications web de bout en bout : interface, API, base de données, tests et déploiement.",
-    p2: "J'accorde de l'importance aux interfaces soignées, aux données honnêtes et aux logiciels qui fonctionnent sur une infrastructure modeste. J'utilise chaque jour des assistants de code IA, en restant responsable de l'architecture, de la relecture et des tests.",
+    p2: "J'accorde de l'importance aux interfaces soignées, aux données honnêtes et aux logiciels qui tiennent sur une infrastructure modeste. Je teste ce que je construis, je relis chaque changement avant sa mise en ligne et je peux expliquer chaque partie de mon code.",
     p3: "Je cherche un poste Full Stack ou Frontend dans une équipe tech en Israël, pour contribuer à de vrais produits et continuer à progresser.",
-    location: "Localisation", languages: "Langues", focus: "Domaines", focusValue: "Web full stack · UX produit · développement assisté par IA",
+    location: "Localisation", languages: "Langues", focus: "Domaines", focusValue: "Web full stack · API et bases de données · UX produit",
   },
   skills: { eyebrow: "02 · Compétences", title: "Avec quoi je construis.", subtitle: "Les technologies utilisées dans les projets ci-dessous, sans pourcentages inventés." },
   work: {
@@ -61,7 +61,7 @@ const fr: Dict = {
     live: "Voir la démo", experience: "Vivre l'expérience", requestAccess: "Demander un accès privé", code: "Code source", private: "Dépôt privé — disponible sur demande", caseStudy: "Étude de cas", features: "Points forts", stack: "Technologies", wakes: "Serveur gratuit : jusqu'à une minute pour se réveiller.", demo: "Démo enregistrée", pause: "Mettre la vidéo en pause", play: "Lire la vidéo de démonstration",
   },
   journey: { eyebrow: "04 · Parcours", title: "Le chemin parcouru.", present: "aujourd'hui" },
-  cv: { eyebrow: "05 · CV", title: "Mon CV, prêt à lire.", subtitle: "Une page, tenue à jour. Disponible dans les langues ci-dessous.", download: "Télécharger", open: "Ouvrir", print: "Version imprimable" },
+  cv: { eyebrow: "05 · CV", title: "Mon CV, prêt à lire.", subtitle: "Une page, tenue à jour. Disponible dans les langues ci-dessous.", download: "Télécharger", open: "Ouvrir", print: "Version imprimable", back: "Retour au portfolio", letter: "Lettre de motivation" },
   contact: {
     eyebrow: "06 · Contact", title: "Construisons quelque chose.", subtitle: "Ouvert aux postes Full Stack et Frontend en Israël. Le plus rapide pour me joindre : l'e-mail.",
     email: "Écrire un e-mail", copy: "Copier l'adresse", copied: "Copiée", location: "Basé à",
@@ -86,9 +86,9 @@ const he: Dict = {
   about: {
     eyebrow: "01 · אודות", title: "מפתח עם חשיבה מוצרית.",
     p1: "אני מפתח Full Stack מירושלים. למדתי פיתוח Full Stack ב-HackerU, אחרי לימודי שיווק דיגיטלי ויצירת תוכן, ואני בונה אפליקציות ווב מקצה לקצה: ממשק, ‏API, מסד נתונים, בדיקות ופריסה.",
-    p2: "חשובים לי ממשקים נקיים, נתונים אמינים ותוכנה שעובדת גם על תשתית צנועה. אני עובד כל יום עם עוזרי קוד מבוססי AI, ונשאר אחראי על הארכיטקטורה, הסקירה והבדיקות.",
+    p2: "חשובים לי ממשקים נקיים, נתונים אמינים ותוכנה שעובדת היטב גם על תשתית צנועה. אני בודק את מה שאני בונה, סוקר כל שינוי לפני שהוא עולה לאוויר, ויכול להסביר כל חלק בקוד שלי.",
     p3: "אני מחפש תפקיד Full Stack או Frontend בצוות הייטק בישראל, כדי לתרום למוצרים אמיתיים ולהמשיך להתפתח.",
-    location: "מיקום", languages: "שפות", focus: "תחומים", focusValue: "פיתוח ווב Full Stack · חוויית מוצר · פיתוח בסיוע AI",
+    location: "מיקום", languages: "שפות", focus: "תחומים", focusValue: "פיתוח ווב Full Stack · ‏API ובסיסי נתונים · חוויית משתמש",
   },
   skills: { eyebrow: "02 · כישורים", title: "עם מה אני בונה.", subtitle: "הטכנולוגיות שבהן השתמשתי בפרויקטים למטה, בלי אחוזים מומצאים." },
   work: {
@@ -96,7 +96,7 @@ const he: Dict = {
     live: "לדמו החי", experience: "לחוויה החיה", requestAccess: "בקשת גישה פרטית", code: "קוד מקור", private: "מאגר פרטי — זמין לפי בקשה", caseStudy: "חקר מקרה", features: "עיקרי הדברים", stack: "טכנולוגיות", wakes: "שרת חינמי: עשוי לקחת עד דקה להתעורר.", demo: "הדגמה מוקלטת", pause: "השהיית סרטון ההדגמה", play: "הפעלת סרטון ההדגמה",
   },
   journey: { eyebrow: "04 · מסלול", title: "הדרך עד כה.", present: "היום" },
-  cv: { eyebrow: "05 · קורות חיים", title: "קורות החיים שלי.", subtitle: "עמוד אחד, מעודכן. זמין בשפות הבאות.", download: "הורדה", open: "פתיחה", print: "גרסה להדפסה" },
+  cv: { eyebrow: "05 · קורות חיים", title: "קורות החיים שלי.", subtitle: "עמוד אחד, מעודכן. זמין בשפות הבאות.", download: "הורדה", open: "פתיחה", print: "גרסה להדפסה", back: "חזרה לתיק העבודות", letter: "מכתב מקדים" },
   contact: {
     eyebrow: "06 · צור קשר", title: "בואו נבנה משהו.", subtitle: "פתוח להזדמנויות Full Stack ו-Frontend בישראל. הדרך המהירה ביותר אליי היא במייל.",
     email: "לשליחת מייל", copy: "העתקת הכתובת", copied: "הועתק", location: "מבוסס ב",
@@ -121,9 +121,9 @@ const ru: Dict = {
   about: {
     eyebrow: "01 · Обо мне", title: "Разработчик с продуктовым мышлением.",
     p1: "Я Full Stack-разработчик из Иерусалима. Учился full-stack-разработке в HackerU, а до этого — цифровому маркетингу и созданию контента. Делаю веб-приложения целиком: интерфейс, API, базу данных, тесты и развёртывание.",
-    p2: "Для меня важны чистые интерфейсы, честные данные и программы, которые работают даже на скромной инфраструктуре. Каждый день использую ИИ-ассистентов для кода и сам отвечаю за архитектуру, ревью и тесты.",
+    p2: "Для меня важны чистые интерфейсы, честные данные и программы, которые надёжно работают на скромной инфраструктуре. Я тестирую то, что создаю, проверяю каждое изменение перед публикацией и могу объяснить каждую часть своего кода.",
     p3: "Ищу позицию Full Stack или Frontend в израильской технологической команде, чтобы работать над настоящими продуктами и расти.",
-    location: "Город", languages: "Языки", focus: "Направления", focusValue: "Full stack веб · продуктовый UX · разработка с ИИ",
+    location: "Город", languages: "Языки", focus: "Направления", focusValue: "Full stack веб · API и базы данных · продуктовый UX",
   },
   skills: { eyebrow: "02 · Навыки", title: "Чем я пользуюсь.", subtitle: "Технологии из проектов ниже — без выдуманных процентов." },
   work: {
@@ -131,7 +131,7 @@ const ru: Dict = {
     live: "Открыть демо", experience: "Открыть 3D-тур", requestAccess: "Запросить закрытый доступ", code: "Исходный код", private: "Закрытый репозиторий — по запросу", caseStudy: "Кейс", features: "Главное", stack: "Технологии", wakes: "Бесплатный сервер: пробуждение может занять до минуты.", demo: "Запись демо", pause: "Поставить видео на паузу", play: "Воспроизвести демо-видео",
   },
   journey: { eyebrow: "04 · Путь", title: "Пройденный путь.", present: "сейчас" },
-  cv: { eyebrow: "05 · Резюме", title: "Моё резюме.", subtitle: "Одна страница, всегда актуальна. Доступна на языках ниже.", download: "Скачать", open: "Открыть", print: "Версия для печати" },
+  cv: { eyebrow: "05 · Резюме", title: "Моё резюме.", subtitle: "Одна страница, всегда актуальна. Доступна на языках ниже.", download: "Скачать", open: "Открыть", print: "Версия для печати", back: "Назад к портфолио", letter: "Сопроводительное письмо" },
   contact: {
     eyebrow: "06 · Контакты", title: "Давайте создадим что-то вместе.", subtitle: "Открыт к позициям Full Stack и Frontend в Израиле. Быстрее всего — написать на почту.",
     email: "Написать письмо", copy: "Скопировать адрес", copied: "Скопировано", location: "Живу в",
