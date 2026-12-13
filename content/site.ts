@@ -14,7 +14,6 @@ export const LANGS: { code: Lang; label: string; dir: "ltr" | "rtl" }[] = [
 
 export const profile = {
   name: "Shay Acoca",
-  email: "shayacoca20@gmail.com",
   location: { en: "Jerusalem, Israel", fr: "Jérusalem, Israël", he: "ירושלים, ישראל", ru: "Иерусалим, Израиль" } as L10n,
   role: {
     en: "Full Stack Developer · Frontend & Backend · HackerU Graduate",

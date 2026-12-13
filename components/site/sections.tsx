@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
 import { useT } from "./use-t"
@@ -147,10 +146,6 @@ export function CV() {
 
 export function Contact() {
   const { t, l } = useT()
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(profile.email); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* clipboard blocked: the mailto link still works */ }
-  }
   return (
     <section id="contact" className="section">
       <div className="glass relative overflow-hidden rounded-[2.5rem] px-6 py-16 text-center sm:px-12 md:py-24">
@@ -159,11 +154,8 @@ export function Contact() {
           <p className="eyebrow">{t.contact.eyebrow}</p>
           <h2 className="mx-auto mt-4 max-w-3xl text-headline font-semibold text-porcelain">{t.contact.title}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-titanium">{t.contact.subtitle}</p>
-          <p className="mt-10 text-2xl font-medium tracking-tight text-porcelain sm:text-4xl" dir="ltr">{profile.email}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={`mailto:${profile.email}`} className="btn-primary">{t.contact.email}</a>
-            <button type="button" onClick={copy} className="btn-ghost" aria-live="polite">{copied ? `✓ ${t.contact.copied}` : t.contact.copy}</button>
-            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">LinkedIn ↗</a>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn-primary">{t.contact.email} ↗</a>
             <a href={profile.links.github} target="_blank" rel="noreferrer" className="btn-ghost">GitHub ↗</a>
           </div>
           <p className="mt-8 text-sm text-titanium">{t.contact.location} {l(profile.location)}</p>
