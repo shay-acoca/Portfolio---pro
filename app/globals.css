@@ -166,7 +166,29 @@
   outline-offset: 3px;
 }
 
+/* Hero entrance (components/site/hero.tsx): same timings as the former framer-motion version. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(var(--hero-dy, 10px)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hero-letter {
+  from { opacity: 0; transform: translateY(0.4em); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.hero-in { animation: hero-in var(--hero-dur, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0s) both; }
+.hero-fade { animation: hero-fade var(--hero-dur, 0.8s) ease-out var(--hero-delay, 0s) both; }
+.hero-letter { animation: hero-letter var(--hero-dur, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0s) both; }
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-fade,
+  .hero-letter {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

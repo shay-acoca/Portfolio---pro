@@ -34,7 +34,7 @@ export default function ResumePage() {
               <Reveal key={c.file} delay={i * 0.05}>
                 <article className={`glass flex h-full flex-col gap-4 rounded-3xl p-4 ${c.lang === lang ? "ring-1 ring-electric/50" : ""}`}>
                   <a href={c.file} target="_blank" rel="noreferrer" className="relative block aspect-[1/1.414] w-full overflow-hidden rounded-2xl bg-graphite" aria-label={`${t.cv.open} — CV ${c.label}`}>
-                    <Image src={c.preview} alt={`CV ${c.label}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" />
+                    <Image src={c.preview} alt={`CV ${c.label}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" priority={i === 0} />
                   </a>
                   <div className="flex items-center justify-between gap-2 px-2">
                     <p className="text-lg font-semibold text-porcelain" lang={c.lang} dir={c.lang === "he" ? "rtl" : "ltr"}>CV · {c.label}</p>
