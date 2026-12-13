@@ -1,15 +1,20 @@
 import { render, screen } from '@testing-library/react'
 import ResumePage from '../page'
+import { LanguageProvider } from '@/lib/language-context'
+
+const renderPage = () => render(<LanguageProvider><ResumePage /></LanguageProvider>)
 
 describe('Resume Page', () => {
   it('renders without crashing', () => {
-    render(<ResumePage />)
+    renderPage()
   })
 
-  it('renders the CV cards', () => {
-    render(<ResumePage />)
-    // Check if CV text is present
-    const cvElements = screen.getAllByText(/CV/i)
-    expect(cvElements.length).toBeGreaterThan(0)
+  it('offers the CV in English, Hebrew and French', () => {
+    renderPage()
+    for (const file of ['/Shay_Acoca_CV_EN.pdf', '/Shay_Acoca_CV_HE.pdf', '/Shay_Acoca_CV_FR.pdf']) {
+      const links = screen.getAllByRole('link').filter((a) => a.getAttribute('href') === file)
+      expect(links.length).toBeGreaterThanOrEqual(2) // open + download
+      expect(links.some((a) => a.hasAttribute('download'))).toBe(true)
+    }
   })
 })

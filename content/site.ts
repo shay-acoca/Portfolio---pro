@@ -1,5 +1,5 @@
 // Single source of truth for the person behind the portfolio. Every fact here
-// comes from the CV (lib/cv-content.ts) and public profiles: nothing invented.
+// comes from the CV (public/Shay_Acoca_CV_*.pdf) and public profiles: nothing invented.
 // To update the portfolio, edit this file and content/projects.ts only.
 
 export type Lang = "en" | "fr" | "he" | "ru"
@@ -29,6 +29,7 @@ export const profile = {
   // Only the CV files that exist. Add a language by dropping its PDF in /public.
   cv: [
     { lang: "en" as Lang, label: "English", file: "/Shay_Acoca_CV_EN.pdf", preview: "/cv-preview-en.jpg" },
+    { lang: "he" as Lang, label: "עברית", file: "/Shay_Acoca_CV_HE.pdf", preview: "/cv-preview-he.jpg" },
     { lang: "fr" as Lang, label: "Français", file: "/Shay_Acoca_CV_FR.pdf", preview: "/cv-preview-fr.jpg" },
   ],
   spoken: [

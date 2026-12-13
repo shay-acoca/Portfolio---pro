@@ -24,7 +24,7 @@ const en = {
     live: "Live demo", experience: "Live experience", requestAccess: "Request private access", code: "Source code", private: "Private repository — available upon request", caseStudy: "Case study", features: "Highlights", stack: "Stack", wakes: "Free server: may take up to a minute to wake.", demo: "Recorded demo", pause: "Pause the demo video", play: "Play the demo video",
   },
   journey: { eyebrow: "04 · Journey", title: "The path so far.", present: "present" },
-  cv: { eyebrow: "05 · CV", title: "My CV, ready to read.", subtitle: "One page, kept up to date. Available in the languages below.", download: "Download", open: "Open", print: "Printable version" },
+  cv: { eyebrow: "05 · CV", title: "My CV, ready to read.", subtitle: "One page, kept up to date. Available in the languages below.", download: "Download", open: "Open", print: "Printable version", back: "Back to the portfolio" },
   contact: {
     eyebrow: "06 · Contact", title: "Let's build something.", subtitle: "Open to Full Stack and Frontend opportunities in Israel. The fastest way to reach me is by email.",
     email: "Write an email", copy: "Copy address", copied: "Copied", location: "Based in",
@@ -61,7 +61,7 @@ const fr: Dict = {
     live: "Voir la démo", experience: "Vivre l'expérience", requestAccess: "Demander un accès privé", code: "Code source", private: "Dépôt privé — disponible sur demande", caseStudy: "Étude de cas", features: "Points forts", stack: "Technologies", wakes: "Serveur gratuit : jusqu'à une minute pour se réveiller.", demo: "Démo enregistrée", pause: "Mettre la vidéo en pause", play: "Lire la vidéo de démonstration",
   },
   journey: { eyebrow: "04 · Parcours", title: "Le chemin parcouru.", present: "aujourd'hui" },
-  cv: { eyebrow: "05 · CV", title: "Mon CV, prêt à lire.", subtitle: "Une page, tenue à jour. Disponible dans les langues ci-dessous.", download: "Télécharger", open: "Ouvrir", print: "Version imprimable" },
+  cv: { eyebrow: "05 · CV", title: "Mon CV, prêt à lire.", subtitle: "Une page, tenue à jour. Disponible dans les langues ci-dessous.", download: "Télécharger", open: "Ouvrir", print: "Version imprimable", back: "Retour au portfolio" },
   contact: {
     eyebrow: "06 · Contact", title: "Construisons quelque chose.", subtitle: "Ouvert aux postes Full Stack et Frontend en Israël. Le plus rapide pour me joindre : l'e-mail.",
     email: "Écrire un e-mail", copy: "Copier l'adresse", copied: "Copiée", location: "Basé à",
@@ -96,7 +96,7 @@ const he: Dict = {
     live: "לדמו החי", experience: "לחוויה החיה", requestAccess: "בקשת גישה פרטית", code: "קוד מקור", private: "מאגר פרטי — זמין לפי בקשה", caseStudy: "חקר מקרה", features: "עיקרי הדברים", stack: "טכנולוגיות", wakes: "שרת חינמי: עשוי לקחת עד דקה להתעורר.", demo: "הדגמה מוקלטת", pause: "השהיית סרטון ההדגמה", play: "הפעלת סרטון ההדגמה",
   },
   journey: { eyebrow: "04 · מסלול", title: "הדרך עד כה.", present: "היום" },
-  cv: { eyebrow: "05 · קורות חיים", title: "קורות החיים שלי.", subtitle: "עמוד אחד, מעודכן. זמין בשפות הבאות.", download: "הורדה", open: "פתיחה", print: "גרסה להדפסה" },
+  cv: { eyebrow: "05 · קורות חיים", title: "קורות החיים שלי.", subtitle: "עמוד אחד, מעודכן. זמין בשפות הבאות.", download: "הורדה", open: "פתיחה", print: "גרסה להדפסה", back: "חזרה לתיק העבודות" },
   contact: {
     eyebrow: "06 · צור קשר", title: "בואו נבנה משהו.", subtitle: "פתוח להזדמנויות Full Stack ו-Frontend בישראל. הדרך המהירה ביותר אליי היא במייל.",
     email: "לשליחת מייל", copy: "העתקת הכתובת", copied: "הועתק", location: "מבוסס ב",
@@ -131,7 +131,7 @@ const ru: Dict = {
     live: "Открыть демо", experience: "Открыть 3D-тур", requestAccess: "Запросить закрытый доступ", code: "Исходный код", private: "Закрытый репозиторий — по запросу", caseStudy: "Кейс", features: "Главное", stack: "Технологии", wakes: "Бесплатный сервер: пробуждение может занять до минуты.", demo: "Запись демо", pause: "Поставить видео на паузу", play: "Воспроизвести демо-видео",
   },
   journey: { eyebrow: "04 · Путь", title: "Пройденный путь.", present: "сейчас" },
-  cv: { eyebrow: "05 · Резюме", title: "Моё резюме.", subtitle: "Одна страница, всегда актуальна. Доступна на языках ниже.", download: "Скачать", open: "Открыть", print: "Версия для печати" },
+  cv: { eyebrow: "05 · Резюме", title: "Моё резюме.", subtitle: "Одна страница, всегда актуальна. Доступна на языках ниже.", download: "Скачать", open: "Открыть", print: "Версия для печати", back: "Назад к портфолио" },
   contact: {
     eyebrow: "06 · Контакты", title: "Давайте создадим что-то вместе.", subtitle: "Открыт к позициям Full Stack и Frontend в Израиле. Быстрее всего — написать на почту.",
     email: "Написать письмо", copy: "Скопировать адрес", copied: "Скопировано", location: "Живу в",

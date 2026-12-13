@@ -65,7 +65,7 @@ test.describe("pages, languages and widths", () => {
 test("navigation, CV and contact work", async ({ page, request }) => {
   await setLang(page, "en")
   await page.goto("/")
-  for (const file of ["/Shay_Acoca_CV_EN.pdf", "/Shay_Acoca_CV_FR.pdf"]) {
+  for (const file of ["/Shay_Acoca_CV_EN.pdf", "/Shay_Acoca_CV_HE.pdf", "/Shay_Acoca_CV_FR.pdf"]) {
     const res = await request.get(file)
     expect(res.status()).toBe(200)
     expect(res.headers()["content-type"]).toContain("pdf")

@@ -14,7 +14,7 @@ Un recruteur passe quelques secondes sur un portfolio, et beaucoup de démos hé
 
 - Une carte par projet : vidéo, lien vers la démo, lien vers le code (ou « Dépôt privé — disponible sur demande »), technologies et page d'étude de cas.
 - Des écrans de lancement qui réveillent les serveurs gratuits des démos avant de les ouvrir.
-- Une page CV avec les versions anglaise et française.
+- Une page CV avec des CV d'une page, lisibles par les ATS, en anglais, hébreu et français (PDF).
 - Quatre langues, avec une mise en page de droite à gauche pour l'hébreu.
 - Une page d'administration des messages de contact, uniquement dans la version serveur.
 
@@ -73,7 +73,7 @@ La CI lance la vérification des types, le build, la suite Playwright, Lighthous
 
 **En ligne et maintenu.** Je décide du contenu, de la structure et du design, et je vérifie tout ce qui est mis en ligne. Des assistants de code IA m'aident à écrire le code, les tests et les scripts d'enregistrement.
 
-Limites connues : les démos tournent sur des serveurs gratuits qui peuvent mettre jusqu'à une minute à se réveiller, et les CV n'existent qu'en anglais et en français.
+Limites connues : les démos tournent sur des serveurs gratuits qui peuvent mettre jusqu'à une minute à se réveiller. La version russe du site n'a pas de CV russe.
 
 ## Démo en ligne
 
