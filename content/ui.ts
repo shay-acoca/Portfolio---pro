@@ -26,8 +26,8 @@ const en = {
   journey: { eyebrow: "04 · Journey", title: "The path so far.", present: "present" },
   cv: { eyebrow: "05 · CV", title: "My CV, ready to read.", subtitle: "One page, kept up to date. Available in the languages below.", download: "Download", open: "Open", print: "Printable version", back: "Back to the portfolio", letter: "Cover letter" },
   contact: {
-    eyebrow: "06 · Contact", title: "Let's build something.", subtitle: "Open to Full Stack and Frontend opportunities in Israel. The fastest way to reach me is by email.",
-    email: "Write an email", copy: "Copy address", copied: "Copied", location: "Based in",
+    eyebrow: "06 · Contact", title: "Let's build something.", subtitle: "Open to Full Stack and Frontend opportunities in Israel. The fastest way to reach me is a message on LinkedIn.",
+    email: "Message me on LinkedIn", copy: "Copy address", copied: "Copied", location: "Based in",
   },
   footer: { built: "Designed and built by Shay Acoca with Next.js, TypeScript and Tailwind CSS.", top: "Back to top" },
   cs: {
@@ -63,8 +63,8 @@ const fr: Dict = {
   journey: { eyebrow: "04 · Parcours", title: "Le chemin parcouru.", present: "aujourd'hui" },
   cv: { eyebrow: "05 · CV", title: "Mon CV, prêt à lire.", subtitle: "Une page, tenue à jour. Disponible dans les langues ci-dessous.", download: "Télécharger", open: "Ouvrir", print: "Version imprimable", back: "Retour au portfolio", letter: "Lettre de motivation" },
   contact: {
-    eyebrow: "06 · Contact", title: "Construisons quelque chose.", subtitle: "Ouvert aux postes Full Stack et Frontend en Israël. Le plus rapide pour me joindre : l'e-mail.",
-    email: "Écrire un e-mail", copy: "Copier l'adresse", copied: "Copiée", location: "Basé à",
+    eyebrow: "06 · Contact", title: "Construisons quelque chose.", subtitle: "Ouvert aux postes Full Stack et Frontend en Israël. Le plus rapide pour me joindre : un message sur LinkedIn.",
+    email: "M'écrire sur LinkedIn", copy: "Copier l'adresse", copied: "Copiée", location: "Basé à",
   },
   footer: { built: "Conçu et développé par Shay Acoca avec Next.js, TypeScript et Tailwind CSS.", top: "Haut de page" },
   cs: {
@@ -98,8 +98,8 @@ const he: Dict = {
   journey: { eyebrow: "04 · מסלול", title: "הדרך עד כה.", present: "היום" },
   cv: { eyebrow: "05 · קורות חיים", title: "קורות החיים שלי.", subtitle: "עמוד אחד, מעודכן. זמין בשפות הבאות.", download: "הורדה", open: "פתיחה", print: "גרסה להדפסה", back: "חזרה לתיק העבודות", letter: "מכתב מקדים" },
   contact: {
-    eyebrow: "06 · צור קשר", title: "בואו נבנה משהו.", subtitle: "פתוח להזדמנויות Full Stack ו-Frontend בישראל. הדרך המהירה ביותר אליי היא במייל.",
-    email: "לשליחת מייל", copy: "העתקת הכתובת", copied: "הועתק", location: "מבוסס ב",
+    eyebrow: "06 · צור קשר", title: "בואו נבנה משהו.", subtitle: "פתוח להזדמנויות Full Stack ו-Frontend בישראל. הדרך המהירה ביותר אליי היא הודעה ב-LinkedIn.",
+    email: "לשליחת הודעה ב-LinkedIn", copy: "העתקת הכתובת", copied: "הועתק", location: "מבוסס ב",
   },
   footer: { built: "עוצב ונבנה על ידי שי אקוקה עם Next.js, ‏TypeScript ו-Tailwind CSS.", top: "לראש הדף" },
   cs: {
@@ -133,8 +133,8 @@ const ru: Dict = {
   journey: { eyebrow: "04 · Путь", title: "Пройденный путь.", present: "сейчас" },
   cv: { eyebrow: "05 · Резюме", title: "Моё резюме.", subtitle: "Одна страница, всегда актуальна. Доступна на языках ниже.", download: "Скачать", open: "Открыть", print: "Версия для печати", back: "Назад к портфолио", letter: "Сопроводительное письмо" },
   contact: {
-    eyebrow: "06 · Контакты", title: "Давайте создадим что-то вместе.", subtitle: "Открыт к позициям Full Stack и Frontend в Израиле. Быстрее всего — написать на почту.",
-    email: "Написать письмо", copy: "Скопировать адрес", copied: "Скопировано", location: "Живу в",
+    eyebrow: "06 · Контакты", title: "Давайте создадим что-то вместе.", subtitle: "Открыт к позициям Full Stack и Frontend в Израиле. Быстрее всего — написать в LinkedIn.",
+    email: "Написать в LinkedIn", copy: "Скопировать адрес", copied: "Скопировано", location: "Живу в",
   },
   footer: { built: "Дизайн и разработка — Шай Акока, Next.js, TypeScript и Tailwind CSS.", top: "Наверх" },
   cs: {

@@ -39,7 +39,6 @@ const jsonLd = {
       "@type": "Person",
       name: profile.name,
       jobTitle: "Full Stack Developer",
-      email: `mailto:${profile.email}`,
       address: { "@type": "PostalAddress", addressLocality: "Jerusalem", addressCountry: "IL" },
       sameAs: [profile.links.github, profile.links.linkedin],
       knowsLanguage: ["fr", "he", "en"],

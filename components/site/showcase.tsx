@@ -7,6 +7,7 @@ import { useT } from "./use-t"
 import { Heading } from "./sections"
 import { BrowserFrame, PhoneFrame } from "./frames"
 import { projects, type CaseProject } from "@/content/projects"
+import { profile } from "@/content/site"
 
 export const demoHref = (p: CaseProject) => (p.launch ? `/launch/${p.launch}` : p.liveUrl)
 
@@ -24,7 +25,7 @@ export function ProjectLinks({ p, withCase = true }: { p: CaseProject; withCase?
         <>
           {p.githubUrl
             ? <a href={p.githubUrl} target="_blank" rel="noreferrer" className="btn-ghost">{t.work.code} ↗</a>
-            : <a href={`mailto:shayacoca20@gmail.com?subject=${encodeURIComponent(`Source code request: ${p.name}`)}`} className="btn-ghost">{t.work.private} ✉</a>}
+            : <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">{t.work.private} ↗</a>}
           {withCase && <Link href={`/projects/${p.slug}`} className="btn-ghost">{t.work.caseStudy} →</Link>}
         </>
       )}

@@ -70,8 +70,9 @@ test("navigation, CV and contact work", async ({ page, request }) => {
     expect(res.status()).toBe(200)
     expect(res.headers()["content-type"]).toContain("pdf")
   }
-  await expect(page.locator('a[href="mailto:shayacoca20@gmail.com"]')).toHaveCount(1)
-  await expect(page.locator('a[href^="mailto:shayacoca20@gmail.com?subject="]')).toHaveCount(1) // Aureus: private repository, available upon request
+  // Contact goes through LinkedIn: no personal email address on the public site
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0)
+  await expect(page.locator('#contact a[href="https://www.linkedin.com/in/shay-acoca-046311302/"]')).toHaveCount(1)
   await expect(page.locator('a[href="#projects"]').first()).toBeVisible()
   for (const slug of ["elysium", "futuristcards", "flavors-of-israel", "fitwell", "opticglass", "aureus", "voltroute"]) {
     await expect(page.locator(`a[href="/projects/${slug}"]`)).toHaveCount(1)
