@@ -6,7 +6,7 @@ Only the `main` branch and the live deployment at https://shay-acoca.onrender.co
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Email **shayacoca20@gmail.com** with `Security: Portfolio` in the subject, the affected page, route or file, the steps to reproduce and the impact you expect. I reply within 7 days, and a confirmed issue is fixed before anything is made public. This is a portfolio project: there is no bug bounty.
+Please do not open a public issue. Report it privately through GitHub (**Security** tab, **Report a vulnerability**) or by a message on [LinkedIn](https://www.linkedin.com/in/shay-acoca-046311302/), with the affected page, route or file, the steps to reproduce and the impact you expect. I reply within 7 days, and a confirmed issue is fixed before anything is made public. This is a portfolio project: there is no bug bounty.
 
 ## Scope
 
