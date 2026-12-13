@@ -17,10 +17,10 @@ export const profile = {
   email: "shayacoca20@gmail.com",
   location: { en: "Jerusalem, Israel", fr: "Jérusalem, Israël", he: "ירושלים, ישראל", ru: "Иерусалим, Израиль" } as L10n,
   role: {
-    en: "Full Stack Developer · Software Engineering · AI-Assisted Development",
-    fr: "Développeur Full Stack · Ingénierie logicielle · Développement assisté par IA",
-    he: "מפתח Full Stack · הנדסת תוכנה · פיתוח בסיוע AI",
-    ru: "Full Stack-разработчик · Программная инженерия · Разработка с помощью ИИ",
+    en: "Full Stack Developer · Frontend & Backend · HackerU Graduate",
+    fr: "Développeur Full Stack · Frontend et Backend · Diplômé de HackerU",
+    he: "מפתח Full Stack · ‏Frontend ו-Backend · בוגר HackerU",
+    ru: "Full Stack-разработчик · Frontend и Backend · Выпускник HackerU",
   } as L10n,
   links: {
     github: "https://github.com/shay-acoca",
@@ -31,6 +31,12 @@ export const profile = {
     { lang: "en" as Lang, label: "English", file: "/Shay_Acoca_CV_EN.pdf", preview: "/cv-preview-en.jpg" },
     { lang: "he" as Lang, label: "עברית", file: "/Shay_Acoca_CV_HE.pdf", preview: "/cv-preview-he.jpg" },
     { lang: "fr" as Lang, label: "Français", file: "/Shay_Acoca_CV_FR.pdf", preview: "/cv-preview-fr.jpg" },
+  ],
+  // General cover letters (one page, same three languages as the CVs).
+  letters: [
+    { lang: "en" as Lang, label: "English", file: "/Shay_Acoca_Cover_Letter_EN.pdf" },
+    { lang: "he" as Lang, label: "עברית", file: "/Shay_Acoca_Cover_Letter_HE.pdf" },
+    { lang: "fr" as Lang, label: "Français", file: "/Shay_Acoca_Cover_Letter_FR.pdf" },
   ],
   spoken: [
     { en: "French — native", fr: "Français — langue maternelle", he: "צרפתית — שפת אם", ru: "Французский — родной" },
@@ -79,10 +85,10 @@ export const journey: { period: string; title: L10n; place: L10n; text: L10n }[]
     title: { en: "Full Stack Developer — personal projects", fr: "Développeur Full Stack — projets personnels", he: "מפתח Full Stack — פרויקטים אישיים", ru: "Full Stack-разработчик — личные проекты" },
     place: { en: "Portfolio & web creation", fr: "Portfolio et création web", he: "תיק עבודות ובניית אתרים", ru: "Портфолио и веб-разработка" },
     text: {
-      en: "Seven deployed applications: REST APIs, JWT auth, real-time 3D, tests, CI, free cloud hosting. Built or rebuilt in 2026 with AI-assisted development.",
-      fr: "Sept applications déployées : API REST, authentification JWT, 3D temps réel, tests, CI, hébergement cloud gratuit. Créées ou reconstruites en 2026 avec un développement assisté par IA.",
-      he: "שבע אפליקציות פרוסות: ממשקי REST, אימות JWT, תלת־ממד בזמן אמת, בדיקות, CI ואחסון ענן חינמי. נבנו או נבנו מחדש ב-2026 בפיתוח בסיוע AI.",
-      ru: "Семь развёрнутых приложений: REST API, JWT-аутентификация, 3D в реальном времени, тесты, CI, бесплатный хостинг. Созданы или переработаны в 2026 году с помощью ИИ.",
+      en: "Seven deployed applications: REST APIs, JWT auth, real-time 3D, tests, CI, free cloud hosting. FuturistCards began as my HackerU final project; the others followed, and in 2026 I added tests, security fixes and CI across all of them.",
+      fr: "Sept applications déployées : API REST, authentification JWT, 3D temps réel, tests, CI, hébergement cloud gratuit. FuturistCards a commencé comme mon projet final chez HackerU ; les autres ont suivi, et en 2026 j'ai ajouté tests, correctifs de sécurité et CI à chacun.",
+      he: "שבע אפליקציות פרוסות: ממשקי REST, אימות JWT, תלת־ממד בזמן אמת, בדיקות, CI ואחסון ענן חינמי. FuturistCards התחיל כפרויקט הגמר שלי ב-HackerU; האחרים הגיעו אחריו, וב-2026 הוספתי לכולם בדיקות, תיקוני אבטחה ו-CI.",
+      ru: "Семь развёрнутых приложений: REST API, JWT-аутентификация, 3D в реальном времени, тесты, CI, бесплатный облачный хостинг. FuturistCards начинался как мой выпускной проект в HackerU; остальные появились позже, а в 2026 году я добавил во все тесты, исправления безопасности и CI.",
     },
   },
 ]
@@ -98,6 +104,6 @@ export const skills: { key: string; title: L10n; items: string[]; note: L10n; wi
     note: { en: "Vitest, Jest and Playwright suites, GitHub Actions CI, JWT and rate limits, free hosting on Render.", fr: "Tests Vitest, Jest et Playwright, CI GitHub Actions, JWT et limites de débit, hébergement gratuit sur Render.", he: "בדיקות Vitest, ‏Jest ו-Playwright, ‏CI ב-GitHub Actions, ‏JWT והגבלת קצב, אחסון חינמי ב-Render.", ru: "Тесты Vitest, Jest и Playwright, CI в GitHub Actions, JWT и ограничение запросов, бесплатный хостинг на Render." } },
   { key: "design", title: { en: "Design", fr: "Design", he: "עיצוב", ru: "Дизайн" }, items: ["UI/UX", "Responsive", "Design systems", "Motion"],
     note: { en: "A background in web design and marketing shapes how my products look and read.", fr: "Mon parcours en web design et marketing guide l'apparence et le ton de mes produits.", he: "הרקע שלי בעיצוב אתרים ובשיווק משפיע על המראה והשפה של המוצרים שלי.", ru: "Опыт в веб-дизайне и маркетинге определяет внешний вид и тон моих продуктов." } },
-  { key: "ai", title: { en: "AI", fr: "IA", he: "בינה מלאכותית", ru: "ИИ" }, items: ["AI-assisted development", "Automation", "Assistant integration"],
-    note: { en: "I build with AI coding assistants and design explainable assistants, like Flavors AI.", fr: "Je développe avec des assistants de code IA et je conçois des assistants explicables, comme Flavors AI.", he: "אני מפתח עם עוזרי קוד מבוססי AI ומתכנן עוזרים שמסבירים את עצמם, כמו Flavors AI.", ru: "Работаю с ИИ-ассистентами для кода и создаю объяснимых ассистентов, как Flavors AI." } },
+  { key: "tools", title: { en: "Tools", fr: "Outils", he: "כלים", ru: "Инструменты" }, items: ["Git & GitHub", "npm · pip", "ESLint · Prettier", "Swagger / OpenAPI", "Figma", "AI coding assistants"],
+    note: { en: "My daily toolkit. AI coding assistants help me write and test code faster; I review, debug and test every change myself.", fr: "Mes outils de tous les jours. Les assistants de code IA m'aident à écrire et tester plus vite ; je relis, débogue et teste moi-même chaque changement.", he: "ארגז הכלים היומיומי שלי. כלי AI לפיתוח עוזרים לי לכתוב ולבדוק קוד מהר יותר; אני סוקר, מדבג ובודק בעצמי כל שינוי.", ru: "Мои повседневные инструменты. ИИ-ассистенты помогают быстрее писать и тестировать код; каждое изменение я сам проверяю, отлаживаю и тестирую." } },
 ]

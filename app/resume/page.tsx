@@ -49,6 +49,15 @@ export default function ResumePage() {
               </Reveal>
             ))}
           </div>
+
+          <div className="glass mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6">
+            <p className="text-lg font-semibold text-porcelain">{t.cv.letter} · PDF</p>
+            <div className="flex flex-wrap gap-2">
+              {profile.letters.map((l) => (
+                <a key={l.file} href={l.file} target="_blank" rel="noreferrer" className="btn-ghost" lang={l.lang}>{l.label}</a>
+              ))}
+            </div>
+          </div>
         </section>
       </main>
       <SiteFooter />

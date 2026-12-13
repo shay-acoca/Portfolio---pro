@@ -118,6 +118,14 @@ export function CV() {
               </div>
             </div>
           ))}
+          <div className="glass rounded-3xl p-6">
+            <p className="text-lg font-semibold text-porcelain">{t.cv.letter}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {profile.letters.map((l) => (
+                <a key={l.file} href={l.file} target="_blank" rel="noreferrer" className="btn-ghost" lang={l.lang}>{l.label}</a>
+              ))}
+            </div>
+          </div>
           <a href="/resume" className="inline-flex min-h-[44px] items-center text-sm text-titanium underline-offset-4 hover:text-porcelain hover:underline">{t.cv.print} →</a>
           <div className="flex gap-3 pt-2">
             <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">LinkedIn ↗</a>

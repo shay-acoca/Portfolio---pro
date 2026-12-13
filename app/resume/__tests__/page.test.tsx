@@ -17,4 +17,11 @@ describe('Resume Page', () => {
       expect(links.some((a) => a.hasAttribute('download'))).toBe(true)
     }
   })
+
+  it('offers the cover letter in English, Hebrew and French', () => {
+    renderPage()
+    for (const file of ['/Shay_Acoca_Cover_Letter_EN.pdf', '/Shay_Acoca_Cover_Letter_HE.pdf', '/Shay_Acoca_Cover_Letter_FR.pdf']) {
+      expect(screen.getAllByRole('link').some((a) => a.getAttribute('href') === file)).toBe(true)
+    }
+  })
 })
